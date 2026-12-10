@@ -1,0 +1,74 @@
+/*
+ * Bottom tab bar, shown only in the installed app (html[data-display=standalone]), at every width.
+ */
+.tabbar {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  inset-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+  display: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 30rem;
+  padding: .375rem
+}
+
+body .tabbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  min-height: 3.5rem;
+  padding: .25rem .125rem;
+  border-radius: 1rem;
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+}
+
+body .tabbar__item:hover:not([aria-current='page']) {
+  color: var(--color-text-primary)
+}
+
+body .tabbar__item:hover:not([aria-current='page']) i {
+  background: var(--color-surface-2)
+}
+
+body .tabbar__item:active {
+  transform: scale(.93)
+}
+
+.tabbar__item span {
+  max-width: 100%;
+  overflow-wrap: anywhere
+}
+
+.tabbar__item i {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  max-width: 100%;
+  height: 2rem;
+  border-radius: 999px;
+  font-size: 1.125rem;
+  line-height: 1;
+  transition: background-color var(--motion-base) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-base) var(--ease-spring)
+}
+
+body .tabbar__item[aria-current='page'] {
+  color: var(--color-brand-strong);
+  font-weight: 600
+}
+
+body .tabbar__item[aria-current='page'] i {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  box-shadow: 0 2px 8px rgb(var(--color-brand-rgb) / .3)
+}
+
+:root[data-display=standalone] .tabbar {
+  display: grid;
+  bottom: calc(.25rem + env(safe-area-inset-bottom) / 2)
+}

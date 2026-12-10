@@ -1,0 +1,122 @@
+/*
+ * Design tokens: color, type and spacing for light and dark themes.
+ * Theme: <html data-bs-theme="light|dark"> (shared with Bootstrap), set before first paint by
+ * boot/theme.js from the saved choice or the system. Without JavaScript the media query applies.
+ */
+:root {
+  --color-bg: #FFFDF8;
+  --color-surface: #F7F3EA;
+  --color-surface-2: #EFE8DA;
+  --color-surface-rgb: 247 243 234;
+  --color-text-primary: #1A2238;
+  --color-text-secondary: #4E5670;
+  --color-border: #DDD5C6;
+  --color-nav-border: color-mix(in srgb, var(--color-border) 65%, transparent);
+  --color-brand: #00C0F6;
+  --color-brand-rgb: 0 192 246;
+  --color-brand-strong: #006E96;
+  --color-on-brand: #FFFFFF;
+  /* The mark: slate on light surfaces, light gray on dark ones (the sibling IBMty keeps cyan). */
+  --color-logo-on-light: #4E5670;
+  --color-logo: var(--color-logo-on-light);
+  --color-whatsapp: #25D366;
+  --color-brand-hover: color-mix(in srgb, var(--color-brand) 78%, black);
+  --color-secondary: #1F3A93;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #E8A317;
+  --color-on-accent: #1A2238;
+  --color-accent-strong: #8E5F00;
+  /* ESCAPE's own palette: it does not change with the theme (the panel is a fixed brand surface). */
+  --escape-forest: #28341A;
+  --escape-olive: #5B6435;
+  --escape-ivory: #FCF9E0;
+  --escape-sand: #D49B54;
+  --escape-terracotta: #B66B22;
+  --color-focus: var(--color-secondary);
+  --color-shadow-rgb: 26 34 56;
+  --shadow-md: 0 4px 14px rgb(var(--color-shadow-rgb) / 0.08), 0 2px 4px rgb(var(--color-shadow-rgb) / 0.04);
+  --shadow-float: 0 4px 14px rgb(var(--color-shadow-rgb) / 0.06), 0 12px 32px rgb(var(--color-shadow-rgb) / 0.12);
+  --map-tile-filter: grayscale(1) contrast(.8) brightness(1.06);
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --navbar-clearance: calc(6rem + env(safe-area-inset-top));
+  --tabbar-clearance: 0px;
+  --gutter: 1.25rem;
+  caret-color: var(--color-secondary);
+  color-scheme: light
+}
+
+:root[data-bs-theme='dark'] {
+  --color-bg: #0F1626;
+  --color-surface: #172036;
+  --color-surface-2: #1F2A44;
+  --color-surface-rgb: 23 32 54;
+  --color-text-primary: #F3F5FA;
+  --color-text-secondary: #B6BFD3;
+  --color-border: #33405E;
+  --color-nav-border: color-mix(in srgb, var(--color-border) 80%, transparent);
+  --color-brand-strong: #5CD4FA;
+  --color-logo: #D9DEE7;
+  --color-secondary: #8FB4FF;
+  --color-on-secondary: #0F1626;
+  --color-accent: #F2C14E;
+  --color-on-accent: #0F1626;
+  --color-accent-strong: #F2C14E;
+  --color-shadow-rgb: 0 0 0;
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.4), inset 0 0 0 1px var(--color-border);
+  --shadow-float: 0 4px 16px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.55), inset 0 0 0 1px var(--color-border);
+  --map-tile-filter: invert(1) hue-rotate(180deg) grayscale(1) brightness(.75) contrast(.85);
+  color-scheme: dark
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-bs-theme]) {
+    --color-bg: #0F1626;
+    --color-surface: #172036;
+    --color-surface-2: #1F2A44;
+    --color-surface-rgb: 23 32 54;
+    --color-text-primary: #F3F5FA;
+    --color-text-secondary: #B6BFD3;
+    --color-border: #33405E;
+    --color-nav-border: color-mix(in srgb, var(--color-border) 80%, transparent);
+    --color-brand-strong: #5CD4FA;
+    --color-logo: #D9DEE7;
+    --color-secondary: #8FB4FF;
+    --color-on-secondary: #0F1626;
+    --color-accent: #F2C14E;
+    --color-on-accent: #0F1626;
+    --color-accent-strong: #F2C14E;
+    --color-shadow-rgb: 0 0 0;
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 0.4), inset 0 0 0 1px var(--color-border);
+    --shadow-float: 0 4px 16px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.55), inset 0 0 0 1px var(--color-border);
+    --map-tile-filter: invert(1) hue-rotate(180deg) grayscale(1) brightness(.75) contrast(.85);
+    color-scheme: dark
+  }
+}
+
+/* Installed app: the tab bar replaces the top pill at every width. */
+:root[data-display=standalone] {
+  --navbar-clearance: calc(env(safe-area-inset-top) + 1rem);
+  --tabbar-clearance: calc(6rem + env(safe-area-inset-bottom) / 2)
+}
+
+@media (max-width:767.98px) {
+  :root[data-display=standalone] {
+    --gutter: .75rem
+  }
+}
+
+@media (min-width:992px) {
+  :root {
+    --navbar-clearance: calc(6.5rem + env(safe-area-inset-top))
+  }
+}
+
+@media (min-width:768px) {
+  :root {
+    --gutter: 2.5rem
+  }
+}

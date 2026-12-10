@@ -1,0 +1,145 @@
+body[data-page='splash'] {
+  overflow: hidden;
+  background: var(--color-brand);
+  color: var(--color-on-brand)
+}
+
+.splash {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  position: relative;
+  min-height: 100svh;
+  padding: env(safe-area-inset-top) 1.25rem env(safe-area-inset-bottom);
+  background: radial-gradient(60% 45% at 50% 42%, rgb(255 255 255 / .22), transparent 70%);
+  text-align: center;
+  cursor: pointer
+}
+
+.splash__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 7.5rem
+}
+
+.splash__logo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 2rem;
+  background: var(--color-on-brand);
+  box-shadow: 0 10px 30px rgb(0 60 90 / .28), 0 2px 6px rgb(0 60 90 / .18)
+}
+
+.splash__logo .brand-mark {
+  /* The tile stays white in both themes. */
+  color: var(--color-logo-on-light);
+  width: 6rem;
+  height: 6rem
+}
+
+.splash__word {
+  position: absolute;
+  inset: auto 0 calc(2.75rem + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  color: var(--color-on-brand);
+  font: 600 1rem/1 'League Spartan', sans-serif;
+  letter-spacing: .4em;
+  text-indent: .4em;
+  opacity: .85
+}
+
+.splash__word span {
+  display: inline-block
+}
+
+body .splash__skip {
+  position: absolute;
+  inset: auto 0 calc(.75rem + env(safe-area-inset-bottom));
+  color: var(--color-on-brand);
+  font-size: .875rem;
+  font-weight: 600
+}
+
+.has-js .splash__skip {
+  visibility: hidden
+}
+
+/* Intro, about 1.2 s and CSS only: the logo drops and bounces, the letters rise, the page zooms out to Home. */
+@media (prefers-reduced-motion:no-preference) {
+  .splash__logo {
+    animation: splash-drop .75s cubic-bezier(.3, 0, .2, 1) both
+  }
+
+  .splash__word span {
+    animation: splash-letter .4s cubic-bezier(.2, .8, .2, 1) .45s both
+  }
+
+  .splash__word span:nth-child(2) {
+    animation-delay: .5s
+  }
+
+  .splash__word span:nth-child(3) {
+    animation-delay: .55s
+  }
+
+  .splash__word span:nth-child(4) {
+    animation-delay: .6s
+  }
+
+  .splash__word span:nth-child(5) {
+    animation-delay: .65s
+  }
+
+  .splash.is-leaving {
+    animation: splash-exit .25s ease-in forwards
+  }
+}
+
+@keyframes splash-drop {
+  0% {
+    transform: translateY(-16rem) rotate(-20deg)
+  }
+
+  55% {
+    transform: translateY(0) rotate(0)
+  }
+
+  68% {
+    transform: translateY(0) scale(1.15, .85)
+  }
+
+  80% {
+    transform: translateY(-1.25rem)
+  }
+
+  92% {
+    transform: translateY(0) scale(1.04, .96)
+  }
+
+  100% {
+    transform: none
+  }
+}
+
+@keyframes splash-letter {
+  from {
+    opacity: 0;
+    transform: translateY(.6rem)
+  }
+}
+
+@keyframes splash-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.12)
+  }
+}

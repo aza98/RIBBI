@@ -1,0 +1,61 @@
+/*
+ * Page shell: main content width, section spacing and anchors.
+ */
+.main-content {
+  flex: 1;
+  width: 100%;
+  padding-top: var(--navbar-clearance);
+  padding-bottom: var(--tabbar-clearance)
+}
+
+:root[data-display=standalone] body .main-content>:first-child {
+  padding-top: 0
+}
+
+:root[data-display=standalone] body .main-content:has(+.site-footer) {
+  padding-bottom: var(--tabbar-clearance)
+}
+
+.main-content:has(+.site-footer) {
+  padding-bottom: 3rem
+}
+
+body .main-content>:last-child {
+  padding-bottom: 0
+}
+
+.home-events,
+.network-story,
+.network-beliefs {
+  display: grid;
+  gap: 2rem;
+  border-top: 1px solid var(--color-border)
+}
+
+body .main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem
+}
+
+body .main-content>* {
+  margin-block: 0
+}
+
+body .main-content>:is(.page-intro, .content-section, .home-hero, .home-churches, .church-finder, .next-pages):not(.network-join) {
+  padding-block: 0
+}
+
+body .main-content>:is(.home-events, .network-story, .network-beliefs):not(.network-join) {
+  padding-top: 3.5rem
+}
+
+@media (min-width:768px) {
+  body .main-content {
+    gap: 5rem
+  }
+
+  body .main-content>:is(.home-events, .network-story, .network-beliefs):not(.network-join) {
+    padding-top: 5rem
+  }
+}

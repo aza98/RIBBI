@@ -1,0 +1,35 @@
+/*
+ * Local web fonts (vendor/poppins, vendor/league-spartan).
+ * League Spartan is a variable font: one file serves 600 and 700 (other weights clamp to them).
+ */
+@font-face {
+  font-family: 'League Spartan';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url(../../../vendor/league-spartan/2.002/league-spartan-700.woff2) format('woff2')
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../../../vendor/poppins/5.3.0/poppins-latin-400-normal.woff2) format('woff2')
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../../../vendor/poppins/5.3.0/poppins-latin-500-normal.woff2) format('woff2')
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../../../vendor/poppins/5.3.0/poppins-latin-600-normal.woff2) format('woff2')
+}

@@ -1,0 +1,326 @@
+/*
+ * Floating pill navigation. The installed app (html[data-display=standalone]) swaps it for the
+ * tab bar at every width, as IBMty does. Settings gear: left cell on phones, last control from 992px.
+ */
+body .tabbar__item:focus-visible,
+body .site-nav__link:focus-visible,
+body .site-nav__menu:focus-visible,
+body .site-nav__settings:focus-visible,
+body .site-nav__cta:focus-visible {
+  outline-offset: 2px
+}
+
+.site-nav,
+.tabbar {
+  position: fixed;
+  z-index: 10;
+  margin-inline: auto;
+  border: 1px solid var(--color-nav-border);
+  border-radius: 999px;
+  background: rgb(var(--color-surface-rgb) / .82);
+  box-shadow: var(--shadow-float);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4)
+}
+
+.site-nav {
+  top: calc(0.75rem + env(safe-area-inset-top));
+  inset-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  max-width: 30rem;
+  padding: .25rem;
+  border-radius: 1.75rem;
+  transition: border-radius var(--motion-base) var(--ease-standard), background var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard)
+}
+
+.site-nav.is-open {
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 16px 40px rgb(var(--color-shadow-rgb) / .18)
+}
+
+body .site-nav__menu {
+  grid-column: 3;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff0;
+  color: var(--color-text-primary);
+  font-size: 1.125rem;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+}
+
+body .site-nav__menu:hover {
+  background: var(--color-surface-2)
+}
+
+body .site-nav__menu:active {
+  transform: scale(.92)
+}
+
+.site-nav>.site-nav__brand {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center
+}
+
+/* Same place as IBMty: left cell of the pill on phones, last control of the pill from 992px. */
+.site-nav>.site-nav__settings {
+  grid-column: 1;
+  grid-row: 1
+}
+
+.site-nav.is-open .site-nav__links,
+.site-nav.is-open .site-nav__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .25rem;
+  padding: .5rem .25rem .25rem;
+  transition: opacity var(--motion-base) var(--ease-standard), translate var(--motion-base) var(--ease-standard)
+}
+
+@starting-style {
+
+  .site-nav.is-open .site-nav__links,
+  .site-nav.is-open .site-nav__actions {
+    opacity: 0;
+    translate: 0 -.5rem
+  }
+}
+
+.site-nav.is-open .site-nav__links {
+  margin-top: .25rem;
+  border-top: 1px solid var(--color-border)
+}
+
+.site-nav.is-open .site-nav__cta {
+  justify-content: center
+}
+
+.site-nav.is-open .site-nav__link {
+  justify-content: flex-start;
+  font-size: 1rem
+}
+
+body .site-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--color-text-primary);
+  font-family: 'League Spartan', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: opacity var(--motion-fast) var(--ease-standard)
+}
+
+body .site-nav__brand:hover {
+  opacity: .85
+}
+
+body .site-nav__brand:active {
+  transform: scale(.98)
+}
+
+.site-nav__brand .brand-mark {
+  width: 36px;
+  height: 36px;
+  transition: transform var(--motion-fast) var(--ease-spring)
+}
+
+body .site-nav__brand:hover .brand-mark {
+  transform: scale(1.06)
+}
+
+.site-nav__links,
+.site-nav__actions {
+  display: none
+}
+
+body .site-nav__link,
+body .site-nav__settings {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff0;
+  color: var(--color-text-secondary);
+  font: 500 0.875rem/1.2 'Poppins', sans-serif;
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+}
+
+.site-nav__link i,
+.site-nav__cta i {
+  font-size: .9375em
+}
+
+body .site-nav__link:hover,
+body .site-nav__settings:hover,
+body .site-nav:has(+.settings-popover:popover-open) .site-nav__settings {
+  background: var(--color-surface-2);
+  color: var(--color-text-primary)
+}
+
+body .site-nav__link:active,
+body .site-nav__settings:active {
+  transform: scale(.94)
+}
+
+body .site-nav__link[aria-current='page'] {
+  background: rgb(var(--color-brand-rgb) / .18);
+  color: var(--color-text-primary);
+  font-weight: 600
+}
+
+body .site-nav__link[aria-current='page']:hover {
+  background: rgb(var(--color-brand-rgb) / .28);
+  color: var(--color-text-primary)
+}
+
+body .site-nav__settings {
+  padding: 0;
+  width: 44px;
+  font-size: 1.125rem
+}
+
+body .site-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .625rem 1.125rem;
+  border-color: color-mix(in srgb, var(--color-brand-strong) 45%, transparent);
+  background: #fff0;
+  color: var(--color-brand-strong);
+  box-shadow: none;
+  font-size: .8125rem;
+  font-weight: 600;
+  text-decoration: none
+}
+
+body .site-nav__cta:hover {
+  border-color: var(--color-brand-strong);
+  background: rgb(var(--color-brand-rgb) / .1);
+  color: var(--color-brand-strong);
+  box-shadow: none
+}
+
+:root:not(.has-js) .site-nav:not(.is-enhanced) {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 2.5rem);
+  margin-top: calc(0.75rem + env(safe-area-inset-top));
+  padding: .75rem;
+  border-radius: 1.5rem
+}
+
+:root:not(.has-js) .site-nav:not(.is-enhanced) .site-nav__menu {
+  display: none
+}
+
+:root:not(.has-js) .site-nav:not(.is-enhanced) .site-nav__settings {
+  align-self: center
+}
+
+:root:not(.has-js) .site-nav:not(.is-enhanced) .site-nav__links,
+:root:not(.has-js) .site-nav:not(.is-enhanced) .site-nav__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem
+}
+
+:root:not(.has-js) .site-nav:not(.is-enhanced)~.main-content {
+  padding-top: 2rem
+}
+
+:root[data-display=standalone].has-js .site-nav,
+:root[data-display=standalone] body .site-footer {
+  display: none
+}
+
+@media (min-width:992px) {
+  /* The page's own primary action (Buscar iglesia…) leads; the header's «Formar parte» is an outline. */
+  body .site-nav__cta {
+    border-color: color-mix(in srgb, var(--color-brand-strong) 45%, transparent);
+    background: #fff0;
+    color: var(--color-brand-strong);
+    box-shadow: none
+  }
+
+  body .site-nav__cta:hover {
+    border-color: var(--color-brand-strong);
+    background: rgb(var(--color-brand-rgb) / .1);
+    color: var(--color-brand-strong);
+    box-shadow: none
+  }
+
+  .site-nav,
+  .site-nav.is-open {
+    top: calc(1rem + env(safe-area-inset-top));
+    inset-inline: max(2.5rem, env(safe-area-inset-left), calc((100% - 1200px) / 2 + 2.5rem)) max(2.5rem, env(safe-area-inset-right), calc((100% - 1200px) / 2 + 2.5rem));
+    display: flex;
+    justify-content: space-between;
+    border-radius: 999px;
+    width: auto;
+    max-width: none;
+    padding: .375rem .375rem .375rem .625rem
+  }
+
+  body .site-nav__menu {
+    display: none
+  }
+
+  .site-nav__links,
+  .site-nav__actions,
+  .site-nav.is-open .site-nav__links,
+  .site-nav.is-open .site-nav__actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    border: 0
+  }
+
+  .site-nav__actions {
+    gap: .5rem
+  }
+
+  body .site-nav .site-nav__links {
+    margin-inline: auto
+  }
+
+  .site-nav>.site-nav__settings {
+    margin-left: .25rem
+  }
+}
+
+/* High contrast drops background tints: outline the current page so it is not shown by color alone. */
+@media (forced-colors:active) {
+  body .site-nav__link[aria-current='page'],
+  body .tabbar__item[aria-current='page'] i {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px
+  }
+}

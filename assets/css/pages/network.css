@@ -1,0 +1,691 @@
+.principles {
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+.principles>li {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 2.25rem;
+  border-top: 1px solid var(--color-border)
+}
+
+.public-content .principles__ref {
+  margin-top: .375rem;
+  color: var(--color-secondary);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .01em
+}
+
+.network-join {
+  display: grid;
+  gap: 2.5rem;
+  padding: 2.25rem 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface-2);
+  box-shadow: 0 8px 30px rgb(var(--color-shadow-rgb) / .06)
+}
+
+.network-join__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem
+}
+
+.public-content .network-join__signature {
+  margin-top: 0;
+  color: var(--color-text-primary);
+  line-height: 1.5
+}
+
+.network-join__signature strong {
+  display: block;
+  font-family: 'League Spartan', sans-serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: .25rem
+}
+
+.signature-line {
+  display: block;
+  width: 16rem;
+  height: auto;
+  margin-top: .5rem
+}
+
+.signature-line path {
+  fill: var(--color-accent-strong)
+}
+
+.signature-line .signature-line__stroke {
+  fill: none;
+  stroke: #fff
+}
+
+/* Two flat paths split by a hairline: no cards inside the panel. */
+.network-join__path {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+  padding-block: 1.5rem
+}
+
+.network-join__path:first-child {
+  padding-top: 0
+}
+
+.network-join__path+.network-join__path {
+  border-top: 1px solid var(--color-border)
+}
+
+.public-content .network-join__path h3 {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.15
+}
+
+.public-content .network-join__path p {
+  margin-top: .25rem;
+  margin-bottom: .5rem
+}
+
+.network-join__path .action-link {
+  margin-top: .5rem
+}
+
+.network-join__contact:not([hidden])~.availability-note {
+  display: none
+}
+
+.network-join .availability-note {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .5rem;
+  padding: .625rem .875rem;
+  border-radius: .75rem;
+  background: rgb(var(--color-surface-rgb) / .8);
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+  line-height: 1.45
+}
+
+.network-join+.next-pages {
+  margin-top: 3.5rem
+}
+
+.section-intro {
+  max-width: 44rem;
+  margin-bottom: 2rem
+}
+
+.reading-copy p:first-child {
+  margin-top: 0
+}
+
+.red-hero {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center
+}
+
+.red-web__figure {
+  grid-area: visual;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: 0
+}
+
+.red-web {
+  width: min(100%, 26rem);
+  justify-self: center;
+  overflow: visible;
+  filter: drop-shadow(0 6px 20px rgb(var(--color-shadow-rgb) / .08))
+}
+
+.red-web__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem .875rem;
+  max-width: 26rem
+}
+
+.red-web__key {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.2
+}
+
+.red-web__key i {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: var(--ring);
+  color: var(--ink);
+  font: 700 .75rem/1 'League Spartan', sans-serif;
+  font-style: normal
+}
+
+.red-web__ring {
+  fill: none;
+  stroke: var(--ring, var(--color-border));
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+  stroke-opacity: .6;
+  stroke-width: 2;
+  transition: stroke-opacity var(--motion-base) var(--ease-standard), stroke-width var(--motion-base) var(--ease-standard)
+}
+
+.red-web__ring--3,
+.red-web__tag--3,
+.vision-step[data-ring='3'] {
+  --ring: var(--color-brand);
+  --ink: var(--color-on-brand)
+}
+
+.red-web__ring--5,
+.red-web__tag--5,
+.vision-step[data-ring='5'] {
+  --ring: var(--color-secondary);
+  --ink: var(--color-on-secondary)
+}
+
+.red-web__ring--7,
+.red-web__tag--7,
+.vision-step[data-ring='7'] {
+  --ring: var(--color-accent);
+  --ink: var(--color-on-accent)
+}
+
+.red-web__ring--10,
+.red-web__tag--10,
+.vision-step[data-ring='10'] {
+  --ring: var(--color-text-primary);
+  --ink: var(--color-bg)
+}
+
+.red-web__tag {
+  transform-box: fill-box;
+  transform-origin: center
+}
+
+.red-web__tag circle {
+  fill: var(--ring);
+  stroke: var(--color-bg);
+  stroke-width: 3
+}
+
+.red-web__tag text {
+  fill: var(--ink);
+  font: 700 15px 'League Spartan', sans-serif
+}
+
+.red-web__links path {
+  fill: none;
+  stroke: var(--color-secondary);
+  stroke-opacity: .45;
+  stroke-width: 2;
+  stroke-linecap: round
+}
+
+.red-web__node {
+  fill: var(--color-brand);
+  stroke: var(--color-bg);
+  stroke-width: 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 2px 6px rgb(var(--color-shadow-rgb) / .18));
+  transition: scale var(--motion-fast) var(--ease-spring)
+}
+
+.red-web__node:hover {
+  scale: 1.2
+}
+
+.red-web__node--core,
+.red-web__node--violet {
+  fill: var(--color-secondary)
+}
+
+.red-web__core-ring {
+  fill: none;
+  stroke: var(--color-on-secondary);
+  stroke-opacity: .75;
+  stroke-width: 2.5;
+  pointer-events: none
+}
+
+.red-web__node--coral {
+  fill: var(--color-accent)
+}
+
+.red-web__node--small {
+  fill: var(--color-brand-strong)
+}
+
+.story-visual {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start
+}
+
+.story-tree {
+  width: 100%;
+  max-width: 28rem;
+  overflow: visible;
+  filter: drop-shadow(0 4px 14px rgb(var(--color-shadow-rgb) / .06))
+}
+
+.public-content .story-tree__years {
+  display: flex;
+  justify-content: space-between;
+  max-width: 28rem;
+  margin: -.75rem 0 0;
+  color: var(--color-secondary);
+  font: 700 1.125rem/1.2 'League Spartan', sans-serif
+}
+
+.story-tree__years span:first-child {
+  color: var(--color-accent-strong)
+}
+
+.story-tree__branches path {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 3;
+  stroke-linecap: round
+}
+
+.story-tree__future path {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-opacity: .55;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round
+}
+
+.story-tree__dots circle {
+  fill: var(--color-secondary);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale var(--motion-fast) var(--ease-spring)
+}
+
+.story-tree__dots circle:hover {
+  scale: 1.35
+}
+
+.story-tree .story-tree__seed {
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-accent) 50%, transparent))
+}
+
+.reading-copy>p:first-child {
+  color: var(--color-text-primary);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  font-weight: 500
+}
+
+/* Icon, title and reference read as one group; from 768px the group stays beside the long copy. */
+.principle__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .25rem 1.25rem;
+  align-self: start
+}
+
+.principle__head h3 {
+  align-self: end
+}
+
+.public-content .principle__head .principles__ref {
+  align-self: start;
+  margin-top: 0
+}
+
+.principle-icon {
+  grid-row: span 2;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgb(var(--color-shadow-rgb) / .05);
+  padding: .625rem;
+  overflow: visible;
+  transition: transform var(--motion-base) var(--ease-spring), border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard)
+}
+
+.principle:hover .principle-icon {
+  transform: scale(1.06) rotate(1deg);
+  border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-border));
+  box-shadow: 0 6px 18px rgb(var(--color-shadow-rgb) / .08)
+}
+
+.principle-icon__line {
+  fill: none;
+  stroke: var(--color-secondary);
+  stroke-width: 4;
+  stroke-linecap: round
+}
+
+.principle-icon__fill {
+  fill: var(--color-brand);
+  transform-box: fill-box;
+  transform-origin: center
+}
+
+.principle:nth-child(3) .principle-icon__fill {
+  fill: var(--color-accent)
+}
+
+.principle__head h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.15
+}
+
+.beliefs-visual {
+  display: grid;
+  gap: 2rem;
+  align-content: start
+}
+
+.beliefs-balance {
+  width: 100%;
+  max-width: 26rem;
+  overflow: visible;
+  filter: drop-shadow(0 4px 16px rgb(var(--color-shadow-rgb) / .06))
+}
+
+.beliefs-balance__base,
+.beliefs-balance__beam,
+.beliefs-balance__pan path {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.beliefs-balance__pan path {
+  fill: color-mix(in srgb, var(--color-brand) 24%, transparent);
+  stroke: var(--color-brand-strong);
+  stroke-width: 2.5
+}
+
+.beliefs-balance text {
+  fill: var(--color-text-primary);
+  font: 600 14px 'Poppins', sans-serif;
+  letter-spacing: -.01em
+}
+
+.beliefs-balance__pedestal rect {
+  fill: var(--color-secondary)
+}
+
+.beliefs-balance .beliefs-balance__pedestal text {
+  fill: var(--color-on-secondary);
+  font-weight: 700
+}
+
+.beliefs-balance__pivot {
+  fill: var(--color-secondary);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-secondary) 40%, transparent))
+}
+
+@media (min-width:768px) {
+
+  .network-story,
+  .network-beliefs,
+  .principles>li {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem
+  }
+
+  .principles>li {
+    padding-block: 2.75rem
+  }
+
+  .network-join {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4rem;
+    padding: 3.5rem
+  }
+
+  .principle-icon {
+    width: 6.5rem;
+    height: 6.5rem
+  }
+
+  .principle__head {
+    position: sticky;
+    top: calc(var(--navbar-clearance) + 1.5rem)
+  }
+}
+
+.red-hero__copy {
+  grid-area: copy;
+  min-width: 0
+}
+
+/*
+ * 3.5.7.10: four circles that grow with their number on one colored line (cyan → navy → gold → ink),
+ * sized by the list width so they always fit four across.
+ */
+.red-vision {
+  display: grid;
+  gap: 2rem
+}
+
+.vision-steps {
+  --line: 1;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+/* The line runs through the circles' centers: half the tallest (n = 10) circle. */
+.vision-steps::before {
+  content: "";
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: center;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--color-brand), var(--color-secondary), var(--color-accent), var(--color-text-primary));
+  transform: scaleX(var(--line));
+  transform-origin: left
+}
+
+/* Each step is a two-row subgrid (circle, place) in an explicit column: the line already fills row 1,
+ * so auto-placement would push the steps past it. */
+.vision-step {
+  display: grid;
+  grid-area: 1 / 1 / span 2;
+  grid-template-rows: subgrid;
+  justify-items: center
+}
+
+.vision-step:nth-child(2) {
+  grid-column: 2
+}
+
+.vision-step:nth-child(3) {
+  grid-column: 3
+}
+
+.vision-step:nth-child(4) {
+  grid-column: 4
+}
+
+.vision-step__num {
+  --size: min(8cqi + var(--n) * 1.4cqi, 3rem + var(--n) * .8rem);
+  position: relative;
+  display: grid;
+  place-items: center;
+  place-self: center;
+  width: var(--size);
+  height: var(--size);
+  border: 4px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--ring);
+  color: var(--ink);
+  font: 700 clamp(1rem, var(--size) * .42, 4rem) / 1 'League Spartan', sans-serif;
+  box-shadow: 0 8px 20px rgb(var(--color-shadow-rgb) / .16);
+  transition: scale var(--motion-base) var(--ease-spring)
+}
+
+.vision-step:hover .vision-step__num {
+  scale: 1.08
+}
+
+.vision-step__place {
+  color: var(--color-text-secondary);
+  font-size: clamp(.6875rem, 3.6cqi, .8125rem);
+  overflow-wrap: normal;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance
+}
+
+.vision-verse {
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface)
+}
+
+.vision-verse blockquote {
+  margin: 0
+}
+
+.public-content .vision-verse p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  line-height: 1.7
+}
+
+.vision-verse figcaption {
+  margin-top: .75rem;
+  color: var(--color-secondary);
+  font-size: .875rem;
+  font-weight: 700
+}
+
+@media (max-width:479.98px) {
+  .vision-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem .75rem
+  }
+
+  .vision-steps::before {
+    display: none
+  }
+
+  .vision-step {
+    grid-area: auto;
+    grid-template-rows: auto auto;
+    gap: .5rem
+  }
+
+  .vision-step:nth-child(n) {
+    grid-column: auto
+  }
+
+  .vision-step__num {
+    --size: clamp(3.5rem, calc(2.75rem + var(--n) * .45rem), 5.75rem)
+  }
+
+  .vision-step__place {
+    font-size: .875rem
+  }
+}
+
+@media (min-width:768px) {
+  .red-vision {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 4rem;
+    align-items: center
+  }
+
+  .vision-steps {
+    grid-column: 1 / -1;
+    grid-row: 2
+  }
+
+  .vision-step__place {
+    font-size: 1rem
+  }
+
+  .public-content .vision-verse p {
+    font-size: 1.125rem
+  }
+}
+
+@media (min-width:992px) {
+  .red-hero {
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-areas: "copy visual";
+    gap: 3.5rem;
+    min-height: calc(100svh - var(--navbar-clearance) - 2rem)
+  }
+
+  .red-web__figure {
+    grid-area: visual;
+    width: 100%
+  }
+
+  .red-web {
+    width: min(100%, 32rem)
+  }
+}
+
+@media (max-width:991.98px) {
+  .red-hero {
+    grid-template-areas: "title" "visual" "lead";
+    gap: 1.25rem
+  }
+
+  .red-hero__copy {
+    display: contents
+  }
+
+  .red-hero h1 {
+    grid-area: title;
+    font-size: clamp(2.5rem, 11vw, 3.5rem)
+  }
+
+  .red-web__figure {
+    grid-area: visual
+  }
+
+  .red-web {
+    width: min(100%, 19rem, 36svh)
+  }
+
+  .public-content .red-hero .page-lead {
+    grid-area: lead;
+    margin-top: 0;
+    font-size: 1rem
+  }
+}

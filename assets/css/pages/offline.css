@@ -1,0 +1,133 @@
+/*
+ * Offline page: a centered card-less screen with the network motif missing one link,
+ * the retry action, a live status line and the pages already saved on the device.
+ */
+body .main-content.offline {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2.5rem;
+  min-height: 100svh;
+  padding-block: max(2rem, env(safe-area-inset-top)) max(2rem, env(safe-area-inset-bottom));
+  text-align: center
+}
+
+.offline .page-intro {
+  display: grid;
+  justify-items: center
+}
+
+.offline__art {
+  width: min(15rem, 70%);
+  height: auto;
+  margin-bottom: 1.5rem;
+  overflow: visible
+}
+
+.offline__link {
+  stroke: var(--color-border);
+  stroke-width: 3;
+  stroke-linecap: round
+}
+
+.offline__link--lost {
+  stroke-dasharray: 2 8
+}
+
+.offline__cut {
+  fill: none;
+  stroke: var(--color-accent-strong);
+  stroke-width: 3;
+  stroke-linecap: round
+}
+
+.offline__node {
+  fill: var(--color-brand);
+  stroke: var(--color-bg);
+  stroke-width: 4
+}
+
+.offline__node--gold {
+  fill: var(--color-accent)
+}
+
+.offline__node--hub {
+  fill: var(--color-secondary)
+}
+
+/* The node that lost its link: hollow, and it blinks while it waits. */
+.offline__node--lost {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 3;
+  stroke-dasharray: 4 4
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .offline__node--lost {
+    animation: offline-wait 2s ease-in-out infinite
+  }
+}
+
+@keyframes offline-wait {
+  50% {
+    opacity: .3
+  }
+}
+
+.public-content.offline p {
+  max-width: 46ch;
+  margin-inline: auto
+}
+
+.offline .page-actions {
+  justify-content: center
+}
+
+.public-content .offline__status {
+  max-width: 34ch;
+  margin-top: 1rem;
+  font-size: .875rem
+}
+
+.offline__pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  max-width: 32rem
+}
+
+.public-content .offline__pages h2 {
+  width: 100%;
+  max-width: none;
+  margin-bottom: .5rem;
+  color: var(--color-text-secondary);
+  font: 600 .875rem/1.4 'Poppins', sans-serif;
+  letter-spacing: 0
+}
+
+body .offline__pages a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard)
+}
+
+body .offline__pages a:hover {
+  border-color: var(--color-brand-strong);
+  background: var(--color-surface-2)
+}
+
+.offline__pages i {
+  color: var(--color-brand-strong)
+}

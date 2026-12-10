@@ -1,0 +1,357 @@
+# Status and pending work
+
+Source review: **2026-11-17**. Version 1.0.0 (pilot) is the first one meant for Git
+([repository](https://github.com/aza98/RIBBI)); earlier entries had no history, and nothing here
+confirms a deployment. The declared version is in [version.js](../assets/js/core/version.js).
+
+## Implemented
+
+| Area | Scope |
+| --- | --- |
+| Pages | Inicio, Conexión, Iglesias, Eventos, Privacidad; app screens splash, offline and settings ([architecture](architecture.md)) |
+| Shared interface | Theme (light, dark, automatic), Spanish/English, navigation for browser and installed app, settings popover, footer, WhatsApp button, notices |
+| Church finder | 26 churches and missionary records from `assets/data/`, clustered map, filter, card navigation, `#church-<id>` links |
+| Events | CIMA 2026 recap (photo gallery, speakers, playlist), EJES and ESCAPE with countdowns and Instagram embeds loaded on request |
+| Integrations | GA4 consent banner and switch (measurement ID set on 2026-11-27; collection in Analytics not tested); OneSignal push with opt-in card and bell in the installed app (App ID set on 2026-11-27; real delivery not tested) |
+| Privacy | Privacy notice under the 2025 federal law (`pages/privacy.html`), linked from the footer, settings and the cookie notice; ARCO email from `privacy.arcoEmail` |
+| PWA | Registration, generated precache, offline redirect, update prompt, install guidance, cached viewed map tiles |
+
+This describes implementation, not a full functional test.
+
+## Pending
+
+| Priority | Item | Evidence / done when |
+| --- | --- | --- |
+| Before publishing | Final brand-approved PWA icons, email, address, Instagram (production URL set on 2026-11-17: `https://www.ribbi.org/`) | Empty in [config.js](../assets/js/core/config.js) or not supplied; `contact.email` and `contact.address` show in the footer once set |
+| Before publishing | EJES and ESCAPE details; per-number explanations of 3·5·7·10 on Conexión | Owner content |
+| Before publishing | Legal review of the privacy notice (text, purposes split into necessary/additional, transfer clause, minors, directory of churches and missionaries) | Drafted on 2026-10-30 from the law text; not reviewed by a lawyer. Controller is Iglesia Bautista de Monterrey, A.R. (owner decision) |
+| Before publishing | Confirm permission of the pastors and missionaries published in the directory | `assets/data/churches.json`, `missionaries.json`; the notice offers ARCO correction/removal but does not claim their authorization |
+| Before publishing | Review the English texts | Written during the pairing (2026-10-24); pending owner review |
+| Owner decision | Church `zumpango` has no location (listed, no map pin) | Verifier warning |
+| Before claiming support | Test Safari/iOS, Firefox and installed mode on real devices | Only Chromium (headless) was exercised |
+| After the first upload | Check the response headers, the HTTPS redirect and the browser console for CSP reports; then switch `Content-Security-Policy-Report-Only` to `Content-Security-Policy` in `.htaccess`, adding the GA4 hosts if analytics is enabled | `.htaccess` was written from the code, never served |
+| At launch | Allow indexing: `robots.txt` and the `noindex` meta of the public pages; add `canonical`, `og:url` and `og:image` with absolute URLs on `https://www.ribbi.org/` | Indexing is off on purpose ([development](development.md#publishing)) |
+| Before publishing | Hosting for RIBBI: set the SFTP secrets and `FTP_SERVER_DIR` in the repository | [deploy.yml](../.github/workflows/deploy.yml) added on 2026-12-10; never run |
+| Before publishing | GA4 and OneSignal (ids set in [config.js](../assets/js/core/config.js) on 2026-11-27): on a staging copy at the production URL, subscribe and unsubscribe on Chrome/Android and on an installed iPhone, send a test notification, see the visit in GA4 reports, check that the console shows no CSP reports | Code ready (GA4 with Consent Mode, OneSignal v16); only exercised with OneSignal stubbed or blocked |
+
+## Pairing with IBMty — 2026-10-24
+
+RIBBI was reorganized to share IBMty's structure and conventions, keeping its content and
+behavior. Backups of every phase are in `../_respaldos/`; the plan and log are in
+`../_respaldos/emparejamiento/PLAN.md`.
+
+- Pages moved to `pages/` and `app/`; `css/`, `js/`, `config/`, `data/` moved under `assets/`;
+  compatibility redirects (`red.html`, `iglesias.html`, `eventos.html`) removed (the site was
+  not published). `manifest.json` → `manifest.webmanifest`.
+- Vendor versioned in `vendor/<name>/<version>/` with `vendor.json` hashes; fonts moved there.
+- `main.css` split into `core/` and `components/` with the cascade verified unchanged.
+- JavaScript moved to the module registry (`self.RIBBI`, `register/prepare/init`), with the
+  theme on `data-bs-theme` and storage keys `ribbi:*` (browsers used for testing lose their
+  saved preferences once). One-time cleanup for those browsers: `core/storage.js` removes the
+  old `ribbi-*` keys, and the `-v2` image and data caches make the worker drop the old ones.
+- Service worker split into `service-worker/*.js` with a generated precache, an offline
+  redirect and the same map-tile cache setting as IBMty; `workbox-window` and
+  `workbox-recipes` removed.
+- English dictionaries split per page; `tools/verify.mjs` shared with IBMty (replaces the
+  Python checks); `tools/package.sh` added; skills reinstalled at the latest upstream commit.
+- Evidence: pixel and computed-style comparison before/after each phase (all pages, 360–1440 px,
+  both themes, installed mode), rendered DOM identical in Spanish and English, 49 interaction
+  checks, worker install/offline/update checks, all in headless Chrome.
+
+## Privacy notice — 2026-10-30
+
+- New `pages/privacy.html` (12 folding panels plus a simplified summary), with
+  `assets/css/pages/privacy.css`, `components/disclosure.js` (same as IBMty) and
+  `pages/privacy.js`. The footer, the settings panel and the cookie card link to it;
+  «Próximamente» placeholders removed.
+- Text follows the Ley Federal de Protección de Datos Personales en Posesión de los Particulares
+  published in the DOF on 2025-03-20 (last reform 2025-11-14): arts. 7, 8, 11, 15, 16, 19, 28, 31,
+  34, 35, 40. Authority: Secretaría Anticorrupción y Buen Gobierno.
+- Parts that describe an integration (`[data-feature]`) show only while it is configured, so the
+  notice never describes a service that is off. Third-party content that loads without a choice
+  (OpenStreetMap tiles, Google Maps and Spotify embeds on Eventos) is listed.
+- `privacy.arcoEmail` in config holds the ARCO address; `config-bindings.js` gained
+  `data-config-pending` and a mailto subject/body.
+- Version 0.7.7.
+
+## Production readiness from IBMty — 2026-11-17
+
+Applied from IBMty 8.0.0–8.1.0 what fits RIBBI; deployment automation was left out (owner
+decision). Version 0.8.0.
+
+- `.htaccess` (Apache): HTTPS redirect to `https://www.ribbi.org`, no directory listing,
+  SSI or CGI, dotfiles answer 404 except `/.well-known/`, text compression, HSTS,
+  `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and a CSP in
+  report-only mode built from the hosts the code uses.
+- `robots.txt` disallows everything and public pages carry `noindex, nofollow` until launch.
+- `meta.productionBaseUrl` set to `https://www.ribbi.org/`.
+- `tools/package.sh` ships `.htaccess` and `robots.txt` and leaves source maps out.
+- Bootstrap: `assets/css/core/bootstrap-subset.css` (Reboot, `container`,
+  `visually-hidden`; 9 KB) replaces the 232 KB `bootstrap.min.css` on every page.
+- Font Awesome: `assets/css/core/icons.css` (the 63 icons in use) replaces the three vendor
+  sheets (88 KB), and the fonts in `vendor/fontawesome/7.3.1-subset/` go from 235 KB to 7.6 KB.
+- `assets/css/main.css` and its `@import` chain removed: each page links the shared sheets
+  directly, in the same order. Pages preload League Spartan 700, Poppins 400 and the JSON
+  they read on start.
+- Service worker: navigation preload disabled (as in IBMty 8.1.0).
+- `pages/privacy.html` added to the precache: it was left out when the notice was created
+  (2026-10-30), so offline it fell back to the offline page.
+- `tools/verify.project.mjs` gained IBMty's checks: shared sheets, `service-worker/config.js`,
+  Bootstrap and Font Awesome subsets, icon glyphs. Each was tested against a broken copy.
+- Evidence: computed styles of every element and full-page screenshots before and after
+  (8 pages; 390 px light and dark, 1280 px light; headless Chrome, reduced motion). Computed
+  styles are identical apart from the unused `--bs-*`/`--fa-*` variables; 19 of 24
+  screenshots are byte-identical and the other 5 differ only by the running countdown, which
+  also differs between two captures of the same code. Worker: installs, precaches 105 entries
+  (subsets in, `main.css` out); with the local server stopped, Inicio, Iglesias, Eventos,
+  Privacidad and Ajustes load complete and an unknown page redirects to `app/offline.html`.
+  Not tested: Safari, Firefox, real devices, the `.htaccess` on a real server.
+
+## Content and privacy fixes from the audit — 2026-11-27
+
+- Home showed EJES on 20 March 2027 while Eventos says 23–27 March: Home now uses Eventos' date,
+  and `tools/verify.project.mjs` fails when a Home countdown date is not on Eventos.
+- The Instagram reel on Eventos loaded with the page, which the privacy notice did not list. It
+  now sits behind a «Ver video» cover (`assets/js/pages/events.js`) and loads only on click. The
+  notice lists Instagram under «Servicios que tú activas» and drops the Spotify player it
+  described (Eventos only links to the playlist); last updated 27 November 2026. The legal
+  review in the pending table covers this text too. `.htaccess` no longer allows Spotify frames.
+- «Avisos de la Red» asked for notification permission although nothing can send one while
+  `onesignal.appId` is empty: the row now shows only when OneSignal is configured, and the
+  `ribbi:notifications` key is gone. Browsers that used the old switch keep a harmless leftover
+  value and the permission they granted.
+- The 2026-10-30 entry above mentions Google Maps and Spotify embeds; neither exists.
+
+## Offline data and photos — 2026-11-27
+
+Version 0.8.1 (includes the fixes above).
+
+- Since pages preload `assets/data/*.json` (2026-11-17), the generator had put the church data in the
+  precache, which answers before the network-first data route: a corrected record waited for a
+  release and the «Actualizar» prompt. `precache-manifest.js` now lists `assets/data/` under
+  `ignore`; the install still stores a copy, so the finder works offline (103 precache entries).
+- Same-origin images went from cache first to stale-while-revalidate: a photo replaced under the
+  same file name shows on the next view instead of after up to 30 days.
+- Evidence (headless Chrome, local server, no external network): a 0.8.0-style install with the data
+  precached updated through the prompt and dropped it from the precache; a changed record showed
+  on the first reload; a replaced pastor photo was in the cache after one view; offline, Iglesias
+  listed 28 cards with cached photos and unknown pages went to `app/offline.html`; every page loaded
+  without JS errors or CSP violations (CSP enforced). Not tested: Safari, Firefox, real devices.
+
+## Accessibility and English fixes — 2026-11-27
+
+Still version 0.8.1 (not published yet).
+
+- Church carousel (below 992px): when «Siguiente» or «Anterior» becomes disabled at an end, focus
+  moves to the other button instead of falling to the page; the «n de total» counter is a polite
+  status region, written only when the position changes and not announced on load.
+- CIMA pink `#EF1361` → `#E3115C`: white on it went from 4.25:1 to 4.67:1 («Concluido» chip on
+  Eventos, recap pill on Home). Defined in `cima-hero.css` and `events.css`.
+- English: the screen-reader labels «Horario:» and «Desde:» on the cards now translate (pattern in
+  `i18n/en/churches.js`), and missionary places render country and continent as separate texts so
+  «Eslovaquia · Europa» and «Oceanía» use their entries.
+- Evidence (headless Chrome, 390px): 27 Enter presses on «Siguiente» reach «28 de 28» with focus on
+  «Anterior», and back again with focus on «Siguiente»; the counter changed 27 times; the contrast
+  check finds only the white-on-cyan exception in both themes; no Spanish left on any page in English.
+  Not tested: a real screen reader.
+
+## Cleanup from the audit — 2026-11-27
+
+Still version 0.8.1 (not published yet).
+
+- `contact.email` and `contact.address` had no consumer: the footer now shows the email (in Redes)
+  and the address (under the network's name) once set; empty, they stay hidden as before.
+- Removed what nothing used: `components/cima-hero.js` (no page loaded it), `analytics.runReport()`,
+  `rows()` and `analytics.reportsEndpoint`, the worker routes for own CSS/JS and `vendor/` (every
+  linked file is precached; the activate cleanup drops their old caches), and the inline `onerror`
+  on missionary photos (an enforced CSP would block it; the verifier checks image paths).
+- League Spartan: one `@font-face` (weights 600–700) for the variable font; its byte-identical copy
+  `league-spartan-600.woff2` is gone. Rendering is unchanged (same text widths at 400–800).
+- `recibimiento.png` (281 KB) became `recibimiento.jpg` (37 KB). Images no page used (about 1.9 MB,
+  with that PNG) moved to `source-assets/site-images/` under their former paths; `package.sh`
+  does not ship them.
+
+## Integrations before enabling them — 2026-11-27
+
+Still version 0.8.1 (not published yet). Both integrations stay off (empty ids).
+
+- OneSignal ran inside the app worker (`service-worker/push.js` imported its worker SDK from the CDN
+  at install, for every visitor) and its page SDK loaded on every page as soon as an App ID was set,
+  while the privacy notice said it loaded only on the visitor's choice. Now OneSignal has its own
+  worker, `service-worker/onesignal-worker.js`, with the scope `service-worker/onesignal/` (no page
+  lives there), as OneSignal's documentation recommends next to an existing worker; `sw.js` no
+  longer loads OneSignal. The page SDK loads only when the visitor turns notifications on or off,
+  and then on each visit while they stay on (`ribbi:push`). The notice says so.
+- This also settles the audit's open question about the OneSignal SDK registering `sw.js` with its own
+  query parameters and replacing the app worker: the two workers have separate scopes and files.
+- `.htaccess` CSP: GA4 hosts from Google's CSP guide (Analytics without Ads features) added to
+  `img-src` and `connect-src`; the loader host was already in `script-src`.
+- Evidence (headless Chrome, CSP enforced, a local stand-in for OneSignal's CDN that registers its
+  worker with `?appId=&sdkVersion=`): with an App ID set nothing reached OneSignal before the choice;
+  turning notifications on loaded the SDK and registered its worker at its own scope while the app
+  worker stayed unchanged (no waiting worker, no update prompt, an explicit update found nothing);
+  the next visit loaded the SDK again; after turning them off nothing loaded. With a GA4 id, «Aceptar»
+  requested the gtag loader with no CSP report. Every page loaded and offline navigation still works.
+  Not tested: OneSignal's real SDK and dashboard, iPhone, the installed-app push card, GA4 collection.
+
+## UX review, high priority: install and push offers — 2026-11-27
+
+From the Laws of UX and design review (Impeccable, Interaction Design and Laws of UX skills).
+Of four patterns compared (current floating card; delayed floating card; in-flow card with a
+pause; Settings only), the in-flow one scored best on Selective attention, Flow, Peak-End,
+Fitts, Tesler and Zeigarnik while keeping the offer visible.
+
+- The install offer (web) and the push opt-in (installed app) are no longer floating cards on
+  every page: the same card sits in the page flow, after the content and before the onward
+  links, never over it (install on Inicio, Conexión, Iglesias, Eventos; push on Inicio and
+  Eventos). «Ahora no» is remembered for 30 days (`ribbi:install-prompt`, `ribbi:push-prompt`)
+  and leaves one line saying where to do it later; installing or turning push on confirms in
+  place. The floating «Instalar app» button and the push bell are gone. The gear popover adds
+  an «Instalar la app» row while the browser can install (the steps on iPhone and iPad), and
+  the floating WhatsApp button steps aside over the offer's buttons. `pwa/install.js` now
+  reports whether the person accepted. Recorded as D11 in [ecosystem design](ecosystem-design.md):
+  IBMty still follows D10 until its owner decides.
+- The privacy notice lists the new stored choice (only the date of «Ahora no»).
+- Evidence (headless Chrome, 390 and 1280 px, CSP enforced): the card appears in the flow on the
+  four pages and not on Privacidad or Ajustes; «Ahora no» leaves the note with focus on it, stores
+  the date and the next page shows no card; the popover row shows; the iPhone variant shows the
+  steps with one «Entendido» and the popover row reveals them; in the installed app the push card
+  shows only on Inicio and Eventos, clear of the tab bar, and «Activar» with OneSignal unreachable
+  returns to its buttons with focus kept; the WhatsApp button hides over the card; English notes
+  translate; no JS errors. Not tested: Safari/iOS and Android devices, the real install dialog and
+  the real OneSignal permission flow, a screen reader.
+
+## UX review, medium priority: church finder and event covers — 2026-11-27
+
+- Iglesias opened its map on the whole world (zoom 1), so 23 of 26 churches were a speck in Mexico.
+  It now opens on the Americas like Home's preview (one shared rule, `RIBBI.churchMap.frame` in
+  `components/church-map.js`); the Misioneros filter still frames the missionaries. (Tesler)
+- «Ir a una iglesia»: a native picker beside «Cerca de mí» lists the 26 churches by place
+  («Colosio · Acapulco») and jumps to the card and its pin; with the Misioneros filter on, it first
+  shows every card again. (Hick, Jakob: the phone's own picker)
+- Each church card gives its first contact a labeled ghost button under «Cómo llegar»: «WhatsApp»
+  (8 churches) or else «Llamar» (13); that icon leaves the contact row. (Von Restorff)
+- Event covers on Eventos are 16:9 in one column (170 px at 390 px, was about 375 px) and keep 4:5
+  beside the copy from 880px; a line says «Se carga desde Instagram». (Cognitive load)
+- Evidence (headless Chrome, 390 and 1280 px, both themes, English): the finder map opens at zoom 4
+  showing the Mexico clusters, the Misioneros filter frames the two missionaries and «Todos»
+  returns to the Americas; the picker lists 26 places and, from the Misioneros filter, «Puebla»
+  switched to Todos, selected and centered the card and zoomed the map to the church; 8 WhatsApp
+  and 13 Llamar buttons, none repeated as an icon, cards still one height; covers 170 px tall on
+  phones; English texts translate; no JS errors. Not tested: real phones (native picker), screen reader.
+
+## UX review, low priority: small fixes — 2026-11-27
+
+- Home's CIMA recap: «Concluido · ¡Gracias por ser parte!» is now the small chip used on Eventos, not
+  a large pill that read as a second button beside «Revive CIMA 2026». (Similarity)
+- From 992px the header's «Formar parte» is an outline, so each page's own primary action (Buscar
+  iglesia…) leads; the phone menu keeps it filled. (Von Restorff)
+- Eventos' jump strip is one row per event below 480px («Transformación» no longer breaks mid-word).
+- Conexión: the closing links drop «Ver iglesias», already the families' button just above.
+- Home's photo wall: church names wrap to a second line instead of being cut («Valle de Mé…»).
+- Installed app: the splash intro plays on the first launch only; later launches open Home at once
+  (`ribbi:splash`, listed in the privacy notice; D12 in [ecosystem design](ecosystem-design.md)). (Doherty)
+- «Conexión» as the label of the page about the Network stays: renaming it needs a short test with
+  visitors first (where would you read what RIBBI is?).
+- Home hero (found while checking the above): with reduced motion, or without scroll-driven
+  animations (Firefox), the photo wall is not clipped and, from 768px, the centered copy fell below
+  the first screen (headline at y=677 of 800). There the copy now starts at the top and stays pinned
+  while the photos scroll; the animated layout is unchanged. Checked at 1280 and 820 px: «Buscar
+  iglesia» visible on the first screen and after scrolling 700 px.
+
+
+## Integrations on, ESCAPE post and console cleanup — 2026-11-27
+
+Version 0.8.2 (not published yet).
+
+- OneSignal App ID and Safari web ID set in `config.js`; `push.js` passes `safari_web_id`. The SDK still
+  loads only after the visitor turns notifications on; OneSignal's floating bell is not used.
+- GA4 measurement ID `G-XY3S5L98NC` set (the only ID in the owner's container `GTM-WBPMP7DF`; Tag
+  Manager itself is not loaded). gtag.js loads only after «Aceptar».
+- ESCAPE on Eventos shows the post https://www.instagram.com/p/DYNDqTwky59/ behind a «Ver publicación»
+  cover, like the EJES reel; the privacy notice lists it. The old snapshot moved to `source-assets/`.
+- `service-worker/precache-manifest.js` had been reformatted, so `--write-precache` reported a rebuild
+  but wrote nothing; the closing `  };` is restored. Keep formatters off that file.
+- Chrome Issues: the CIMA images on Home declare their aspect ratio (lazy images sized only by
+  `height:auto` were flagged) and the church jump select has a `name`.
+- Evidence (headless Chrome 158, 1280 and 390 px, all 8 pages): no console errors or Issues from site
+  code; remaining Issues come from gtag.js (`document.cookie`) and Instagram's iframe cookies. The worker
+  installs on Live Server (port 5500) with 104 cache entries. Chrome's info line «Banner not shown:
+  beforeinstallpromptevent.preventDefault() called» is expected: `pwa/install.js` keeps the event for
+  its own install button. Not tested: real OneSignal delivery, GA4 reports, Safari/iOS, production.
+
+## Icons from the corrected mark — 2026-11-30
+
+Still version 0.8.2 (not published yet).
+
+- App icons (192, 512, maskable 256 and 512, Apple touch) rendered from `RIBBI-geometry.svg` (exact
+  45/90° angles) with the previous proportions. `logo.svg` replaces `logo.png` on every page, the footer
+  and the settings panel. New `favicon.svg` and `favicon.ico` (16, 32, 48) with a simplified drawing.
+- The previous PNG files are in `source-assets/site-images/icons/app/previous-2026-11-30/`.
+- Evidence: see the pixel and headless Chrome checks of this change. Not tested: installed icons on real
+  devices, Safari, production.
+
+## RIBBI mark color — 2026-11-30
+
+Still version 0.8.2 (not published yet). Owner decision: RIBBI's mark is no longer cyan.
+
+- Site logo: slate `#4E5670` in light theme, light gray `#D9DEE7` in dark (`--color-logo`), cross and waves
+  transparent; pages draw `logo.svg#mark` with `<use>`. Splash tile: slate.
+- App icons: opaque white background with the slate mark. IBMty was not changed (its icons already use
+  white with the cyan mark).
+- Favicon follows the browser color scheme; the `.ico` is middle gray.
+- Previous cyan files: `source-assets/site-images/icons/app/previous-2026-11-30-cyan/`.
+- Not tested: Safari, installed icons on real devices, iOS dark/tinted icon appearance, production.
+
+## Edits of 2026-12-02 (not recorded)
+
+`assets/icons/app/favicon.svg`, `index.html`, `pages/network.html`, `pages/events.html` and
+`app/offline.html` were edited on 2026-12-02 and the precache was regenerated; what changed was not
+recorded and, with no Git history or backup, cannot be reconstructed. The 2026-12-07 audit below found
+them consistent (verifier passes, no console errors).
+
+## Audit before the first commit — 2026-12-07
+
+Still version 0.8.2 (not published yet).
+
+- Push: «Activar» and the Ajustes switch now ask for the notification permission first, while the tap
+  still counts as a user gesture, and only then load OneSignal (`services/push.js`). Before, the request
+  waited for the SDK to download and start, and Safari can ignore a request made that late.
+- Files no page used moved to `source-assets/site-images/` under their former paths:
+  `assets/images/events/escape/logo.webp`, `assets/icons/app/icon-maskable-256.png` (the manifest only
+  lists the 512 maskable icon) and the README of the empty `assets/images/events/instagram/`.
+- `tools/package.sh` leaves out the full Bootstrap and Font Awesome copies (about 1.1 MB; only
+  `tools/verify.project.mjs` reads them); their LICENSE files still ship.
+- Git: `.gitignore` keeps the agent tools (`.agents/`, `.claude/`, `.codex/`, `.impeccable/`,
+  `.mcp.json`, `skills-lock.json`) and `source-assets/` (about 32 MB of originals) out of the repository.
+- Evidence (headless Chrome, local server): the verifier passes with the known Zumpango warning; seven
+  pages load with no console errors; the worker installs and Ajustes shows «Listo sin conexión»; a real
+  click on the Ajustes switch, with OneSignal blocked and a stub permission, asked for the permission
+  with user activation and before the SDK script was added; the package keeps the vendor LICENSE files
+  and none of the moved files. Not tested: real OneSignal and iPhone, Safari, Firefox, production.
+
+## WebP images — 2026-12-10
+
+- The 57 JPG and PNG files under `assets/images/` are now WebP (logos lossless, photos quality 82):
+  1.91 MB to 1.20 MB. App icons and the favicon stay PNG/ICO for the manifest and iOS.
+- The replaced files are in `source-assets/site-images/images/`, under their former paths.
+
+## Audit fixes — 2026-12-10
+
+- Eventos: the keyboard focus ring takes its colour from each event card (it was invisible on the
+  EJES, ESCAPE and CIMA panels).
+- Reduced motion: colour and fade transitions stay; movement and size changes are immediate.
+- 44 px targets: the «Inicio» breadcrumb on Privacidad and the Instagram links on Eventos.
+- `DESIGN.md` front matter now lists the dark theme, the event palettes and the radius scale.
+
+## Favicon drawing — 2026-12-10
+
+- `favicon.ico` still had the simplified drawing (plain cross, no fork). It now uses the `logo.svg` geometry;
+  the old file is in `source-assets/site-images/icons/app/previous-2026-12-10/`.
+- Small sizes: `favicon.svg` and the 16/32 px entries of `favicon.ico` are now pixel-grid drawings of the same
+  mark (cross, fork and wave stay separate). `logo.svg` and the app icons did not change.
+
+## Version 1.0.0, pilot — 2026-12-10
+
+Includes the entries of this date above. `.gitattributes` now keeps `vendor/` byte-identical: line-ending
+conversion broke the recorded hash of `leaflet.css` on a clean checkout. The pending items above still apply.

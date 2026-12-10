@@ -1,0 +1,162 @@
+/*
+ * Site footer.
+ */
+.site-footer {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 2.25rem max(1.25rem, env(safe-area-inset-right), calc((100% - 1200px) / 2 + 1.25rem)) calc(2rem + var(--tabbar-clearance)) max(1.25rem, env(safe-area-inset-left), calc((100% - 1200px) / 2 + 1.25rem));
+  border-top: 1px solid var(--color-border);
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--color-surface-2);
+  color: var(--color-text-secondary)
+}
+
+body .site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  color: var(--color-text-primary);
+  font-family: 'League Spartan', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: opacity var(--motion-fast) var(--ease-standard)
+}
+
+body .site-footer__brand:hover {
+  opacity: .88
+}
+
+.site-footer__brand .brand-mark {
+  width: 48px;
+  height: 48px
+}
+
+.site-footer .site-footer__name {
+  max-width: 18rem;
+  margin: .875rem 0 0;
+  font-size: .9375rem;
+  line-height: 1.5
+}
+
+/* Phones: the two short groups side by side, Redes full width below, so the footer stays short. */
+.site-footer__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem
+}
+
+.site-footer__group {
+  display: grid;
+  align-content: start;
+  gap: .125rem;
+  font-size: .9375rem
+}
+
+.site-footer__group:last-child {
+  grid-column: 1 / -1;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border)
+}
+
+.site-footer .site-footer__group h2 {
+  margin: 0 0 .375rem;
+  color: var(--color-text-primary);
+  font: 700 1.25rem/1.2 'League Spartan', sans-serif
+}
+
+body .site-footer .site-footer__group a {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  margin-inline: -.5rem;
+  padding-inline: .5rem;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+}
+
+.site-footer__group a i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgb(var(--color-brand-rgb) / .18);
+  color: var(--color-brand-strong);
+  font-size: .875rem;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
+}
+
+body .site-footer .site-footer__group a:hover {
+  background: var(--color-surface);
+  color: var(--color-text-primary)
+}
+
+body .site-footer .site-footer__group a:hover i {
+  background: var(--color-brand);
+  color: var(--color-on-brand)
+}
+
+body .site-footer .site-footer__group a:active {
+  transform: scale(.98)
+}
+
+body .site-footer a,
+body .whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px
+}
+
+.site-footer .site-footer__credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  text-align: center;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: .75rem;
+  border-top: 1px solid var(--color-border);
+  font-size: .75rem
+}
+
+.site-footer__credit i {
+  color: var(--color-accent-strong)
+}
+
+@media (min-width:768px) {
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    padding-block: 3rem calc(2rem + var(--tabbar-clearance));
+    padding-inline: max(2.5rem, env(safe-area-inset-left), calc((100% - 1200px) / 2 + 2.5rem)) max(2.5rem, env(safe-area-inset-right), calc((100% - 1200px) / 2 + 2.5rem));
+    border-radius: 2rem 2rem 0 0
+  }
+
+  .site-footer__groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem
+  }
+
+  .site-footer__group:last-child {
+    grid-column: auto;
+    padding-top: 0;
+    border-top: 0
+  }
+
+  .site-footer .site-footer__credit {
+    flex-direction: row;
+    justify-content: space-between
+  }
+}

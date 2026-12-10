@@ -1,0 +1,22 @@
+[
+  {
+    "id": "eslovaquia",
+    "family": null,
+    "name": "Loredana Rodríguez Sarmiento",
+    "country": "Eslovaquia",
+    "continent": "Europa",
+    "since": "Enero 2017",
+    "location": { "lat": 48.1486, "lng": 17.1077 },
+    "image": null
+  },
+  {
+    "id": "australia",
+    "family": "Brown Karam",
+    "name": "Kyle Alexander Brown",
+    "country": "Sydney, Australia",
+    "continent": "Oceanía",
+    "since": "Noviembre 2024",
+    "location": { "lat": -33.8688, "lng": 151.2093 },
+    "image": null
+  }
+]

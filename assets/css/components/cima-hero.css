@@ -1,0 +1,105 @@
+/*
+ * CIMA event highlight and hero.
+ */
+.cima-highlights,
+.network-join__paths {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+.cima {
+  --cima-navy: #0A1638;
+  --cima-card: #0F2761;
+  --cima-blue: #1C63C9;
+  --cima-mint: #2FE0B8;
+  --cima-mint-soft: rgb(47 224 184 / 0.14);
+  --cima-mint-line: rgb(47 224 184 / 0.25);
+  --cima-pink: #E3115C;
+  --cima-on-pink: #FFFFFF;
+  --cima-ink: #F3F6FF;
+  --cima-muted: #A9B8DD;
+  --cima-line: rgb(255 255 255 / 0.12);
+  --color-focus: var(--cima-mint);
+  overflow: hidden;
+  border: 1px solid var(--cima-line);
+  border-radius: 1.5rem;
+  background: var(--cima-navy);
+  color: var(--cima-ink);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--cima-navy) 28%, transparent), 0 4px 16px rgb(0 0 0 / .12)
+}
+
+.cima ::selection {
+  background: var(--cima-mint);
+  color: var(--cima-navy)
+}
+
+body .cima .action-link {
+  border-color: var(--cima-mint);
+  background: var(--cima-mint);
+  color: var(--cima-navy);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cima-mint) 30%, transparent)
+}
+
+body .cima .action-link:hover {
+  background: #fff0;
+  color: var(--cima-mint);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--cima-mint) 20%, transparent);
+  transform: translateY(-1px)
+}
+
+body .cima .action-link:active {
+  transform: scale(.97) translateY(0)
+}
+
+.cima-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 3rem 1.5rem 3.5rem;
+  background: radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--cima-blue) 60%, transparent), transparent 70%)
+}
+
+.cima-hero__globe {
+  position: absolute;
+  z-index: -1;
+  top: 1.5rem;
+  right: -3rem;
+  width: min(22rem, 80%);
+  height: auto;
+  /* Explicit ratio (the image's own): Chrome flags lazy images sized only by height:auto. */
+  aspect-ratio: 500 / 289;
+  opacity: .22
+}
+
+.cima-hero__title img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 190
+}
+
+.cima-hero__tagline span {
+  color: var(--cima-mint)
+}
+
+@media (min-width:768px) {
+  .cima-hero {
+    padding: 4.5rem 3rem
+  }
+}
+
+@media (min-width:1200px) {
+  .cima-hero {
+    padding: 6rem 4rem
+  }
+
+  .cima-hero__globe {
+    top: 50%;
+    right: 2rem;
+    width: 30rem;
+    opacity: .9;
+    transform: translateY(-50%)
+  }
+}

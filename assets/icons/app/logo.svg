@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages draw it with <use href=logo.svg#mark>, which takes the CSS color; on its own it is slate. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" color="#4E5670">
+  <title>RIBBI</title>
+  <path id="mark" fill="currentColor" fill-rule="evenodd" d="M512 0 1024 512 512 1024 0 512ZM472 119H552V159H592V239H552V326L649 423 592 480 512 400 432 480 375 423 472 326V239H432V159H472ZM512 618 732 398 882 548 825 605 732 512 512 732 292 512 199 605 142 548 292 398Z"/>
+</svg>

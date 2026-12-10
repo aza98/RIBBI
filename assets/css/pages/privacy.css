@@ -1,0 +1,291 @@
+/*
+ * Privacy notice: summary card, folding panels (components/disclosure.js) and document text.
+ */
+/* Breadcrumb: privacy is the one page the navbar does not mark, so it says where you are. Plain secondary
+ * text, a drawn chevron between the items, and the current page in primary ink. */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .625rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem
+}
+
+.crumbs li {
+  display: flex;
+  align-items: center;
+  gap: .625rem
+}
+
+.crumbs li+li::before {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border-top: 1.5px solid var(--color-text-secondary);
+  border-right: 1.5px solid var(--color-text-secondary);
+  transform: rotate(45deg)
+}
+
+body .crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  font-weight: 500
+}
+
+body .crumbs a[aria-current=page] {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-decoration: none
+}
+
+.privacy__date {
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+  font-weight: 600
+}
+
+.essentials {
+  padding: clamp(1.25rem, 2vw + .75rem, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface-2)
+}
+
+.public-content .essentials__title {
+  max-width: none;
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  line-height: 1.1
+}
+
+/* Four facts split by hairlines inside the one panel: no cards within the card. */
+.essentials__list {
+  display: grid;
+  margin: 1.25rem 0 0
+}
+
+.essentials__item {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-border)
+}
+
+.essentials__item dt {
+  color: var(--color-brand-strong);
+  font: 700 1.25rem/1.2 'League Spartan', sans-serif
+}
+
+.public-content .essentials__item dd {
+  margin: 0
+}
+
+.essentials .action-link {
+  margin-top: 1.5rem
+}
+
+.privacy-notice {
+  display: grid;
+  gap: 1rem
+}
+
+.public-content .privacy__intro {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--color-text-primary)
+}
+
+.privacy__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem
+}
+
+.public-content .privacy__contents {
+  max-width: none;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.1
+}
+
+.privacy__toggle i {
+  transition: transform var(--motion-slow) var(--ease-standard)
+}
+
+.privacy__toggle[aria-expanded="true"] i {
+  transform: rotate(180deg)
+}
+
+.disclosures {
+  border-top: 1px solid var(--color-border)
+}
+
+.disclosure {
+  border-bottom: 1px solid var(--color-border)
+}
+
+/* The heading's button spans the row; the chevron sits right before the label, closed it points to the
+ * text, open it points down. */
+.disclosure__summary {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 1.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer
+}
+
+.public-content .disclosure__title {
+  max-width: none;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.15
+}
+
+.disclosure__summary::before {
+  content: "";
+  flex: none;
+  width: .6rem;
+  height: .6rem;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--motion-slow) var(--ease-standard)
+}
+
+.disclosure__summary[aria-expanded=true]::before {
+  transform: rotate(45deg)
+}
+
+.disclosure__summary[aria-expanded=true],
+.disclosure__summary:hover {
+  color: var(--color-brand-strong)
+}
+
+.disclosure__summary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: .5rem
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .disclosure__body:not([hidden]) {
+    animation: disclosure-in var(--motion-slow) var(--ease-standard)
+  }
+}
+
+@keyframes disclosure-in {
+  from {
+    opacity: 0;
+    transform: translateY(-.5rem)
+  }
+}
+
+.disclosure__inner {
+  padding-bottom: 1.5rem
+}
+
+.public-content .doc h4 {
+  max-width: none;
+  margin: 1.5rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.3
+}
+
+.public-content .doc h4:first-child {
+  margin-top: 0
+}
+
+.public-content .doc p {
+  color: var(--color-text-primary)
+}
+
+.doc a {
+  overflow-wrap: anywhere
+}
+
+.doc-list {
+  display: grid;
+  gap: .625rem;
+  max-width: 68ch;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-primary);
+  line-height: 1.7
+}
+
+.doc-list li {
+  position: relative;
+  padding-left: 1.5rem
+}
+
+.doc-list li::before {
+  content: "";
+  position: absolute;
+  top: .7em;
+  left: .25rem;
+  width: .4rem;
+  height: .4rem;
+  background: var(--color-text-primary);
+  transform: rotate(45deg)
+}
+
+.doc .action-link {
+  margin-top: 1rem
+}
+
+.privacy__top {
+  justify-self: start;
+  margin-top: 1rem
+}
+
+@media (min-width:768px) {
+  .essentials__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem
+  }
+}
+
+@media print {
+
+  .site-nav,
+  .settings-popover,
+  .tabbar,
+  .site-footer,
+  .next-pages,
+  .privacy__tools,
+  .privacy__top,
+  .action-link {
+    display: none !important
+  }
+
+  .essentials {
+    padding: 0;
+    border: 0;
+    background: none
+  }
+
+  .disclosure__summary::before {
+    display: none
+  }
+
+  /* Links whose text is already the URL print once. */
+  .doc a[href^="http"]:not([href^="https://policies"]):not([href^="https://tools"]):not([href^="https://osmfoundation"]):not([href^="https://onesignal"]):not([href^="https://formspree"]):not([href^="https://www.spotify"]):not([href^="https://www.whatsapp"])::after {
+    content: " (" attr(href) ")"
+  }
+}

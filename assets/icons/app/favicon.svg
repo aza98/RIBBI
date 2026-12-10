@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>RIBBI</title>
+  <!-- logo.svg redrawn on a 32 px grid so the cross, fork and wave stay apart in a browser tab. -->
+  <style>path{fill:#4E5670}@media (prefers-color-scheme:dark){path{fill:#D9DEE7}}</style>
+  <path fill-rule="evenodd" d="M16 0 32 16 16 32 0 16ZM14 4H18V6H20V8H18V11L21 14 19 16 16 13 13 16 11 14 14 11V8H12V6H14ZM16 22 23 15 27 19 25 21 23 19 16 26 9 19 7 21 5 19 9 15Z"/>
+</svg>

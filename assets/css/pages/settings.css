@@ -1,0 +1,30 @@
+.settings-page__lead {
+  max-width: 34rem;
+  margin: .75rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.5
+}
+
+.settings-page__panel {
+  max-width: 30rem;
+  margin-top: 1.5rem
+}
+
+/* The floating chat button would sit over the switches; its own switch lives here and acts on the other pages. */
+body[data-page=settings] .whatsapp-button {
+  display: none
+}
+
+/* From 768px the page keeps two columns: Preferencias on the left, the app groups on the right. */
+@media (min-width:768px) {
+  .settings-page__panel {
+    max-width: 60rem
+  }
+
+  .settings-page .settings__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.5rem;
+    align-items: start
+  }
+}

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang=es>
+
+<head>
+    <meta charset=utf-8>
+    <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name=robots content="noindex, nofollow">
+    <meta name=theme-color content=#00C0F6>
+    <meta name=apple-mobile-web-app-title content=RIBBI>
+    <meta name=mobile-web-app-capable content=yes>
+    <title>Inicio · RIBBI</title>
+    <meta name=description content="Somos RIBBI, la Red de Iglesias Bíblicas Bautistas Interdependientes: iglesias autónomas que trabajan juntas para cumplir la Gran Comisión.">
+    <meta property=og:type content=website>
+    <meta property=og:site_name content=RIBBI>
+    <meta property=og:locale content=es_MX>
+    <meta property=og:title content="Inicio · RIBBI">
+    <meta property=og:description content="Somos RIBBI, la Red de Iglesias Bíblicas Bautistas Interdependientes: iglesias autónomas que trabajan juntas para cumplir la Gran Comisión.">
+    <meta name=twitter:card content=summary>
+    <script src=assets/js/boot/theme.js></script>
+    <script src=assets/js/boot/pwa-launch.js></script>
+    <link rel=icon href=assets/icons/app/favicon.ico sizes=32x32>
+    <link rel=icon href=assets/icons/app/favicon.svg type=image/svg+xml>
+    <link rel=apple-touch-icon sizes=180x180 href=assets/icons/app/apple-touch-icon.png>
+    <link rel=manifest href=manifest.webmanifest>
+    <link rel=preload as=font type=font/woff2 href=vendor/league-spartan/2.002/league-spartan-700.woff2 crossorigin>
+    <link rel=preload as=font type=font/woff2 href=vendor/poppins/5.3.0/poppins-latin-400-normal.woff2 crossorigin>
+    <link rel=preload as=fetch href=assets/data/churches.json crossorigin>
+    <link rel=stylesheet href=assets/css/core/bootstrap-subset.css>
+    <link rel=stylesheet href=assets/css/core/icons.css>
+    <link rel=stylesheet href=vendor/leaflet/1.9.4/leaflet.css>
+    <link rel=stylesheet href=vendor/leaflet-markercluster/1.5.3/MarkerCluster.css>
+    <link rel=stylesheet href=assets/css/core/tokens.css>
+    <link rel=stylesheet href=assets/css/core/fonts.css>
+    <link rel=stylesheet href=assets/css/core/base.css>
+    <link rel=stylesheet href=assets/css/core/layout.css>
+    <link rel=stylesheet href=assets/css/components/buttons.css>
+    <link rel=stylesheet href=assets/css/components/navbar.css>
+    <link rel=stylesheet href=assets/css/components/tabbar.css>
+    <link rel=stylesheet href=assets/css/components/settings-panel.css>
+    <link rel=stylesheet href=assets/css/components/notices.css>
+    <link rel=stylesheet href=assets/css/components/footer.css>
+    <link rel=stylesheet href=assets/css/components/whatsapp-button.css>
+    <link rel=stylesheet href=assets/css/components/content.css>
+    <link rel=stylesheet href=assets/css/components/next-pages.css>
+    <link rel=stylesheet href=assets/css/components/fruit-scale.css>
+    <link rel=stylesheet href=assets/css/components/church-map.css>
+    <link rel=stylesheet href=assets/css/components/cima-hero.css>
+    <link rel=stylesheet href=assets/css/components/countdown.css>
+    <link rel=stylesheet href=assets/css/pages/index.css>
+    <script defer src=vendor/leaflet/1.9.4/leaflet.js></script>
+    <script defer src=vendor/leaflet-markercluster/1.5.3/leaflet.markercluster.js></script>
+    <script defer src=assets/js/core/version.js></script>
+    <script defer src=assets/js/core/config.js></script>
+    <script defer src=assets/js/core/app.js></script>
+    <script defer src=assets/js/core/storage.js></script>
+    <script defer src=assets/js/core/i18n.js></script>
+    <script defer src=assets/js/i18n/en/common.js></script>
+    <script defer src=assets/js/i18n/en/home.js></script>
+    <script defer src=assets/js/services/analytics.js></script>
+    <script defer src=assets/js/services/push.js></script>
+    <script defer src=assets/js/services/churches.js></script>
+    <script defer src=assets/js/components/footer.js></script>
+    <script defer src=assets/js/components/whatsapp-button.js></script>
+    <script defer src=assets/js/components/settings-panel.js></script>
+    <script defer src=assets/js/components/countdown.js></script>
+    <script defer src=assets/js/components/config-bindings.js></script>
+    <script defer src=assets/js/components/navigation.js></script>
+    <script defer src=assets/js/components/hash-align.js></script>
+    <script defer src=assets/js/components/consent.js></script>
+    <script defer src=assets/js/components/notices.js></script>
+    <script defer src=assets/js/pwa/install.js></script>
+    <script defer src=assets/js/pwa/register.js></script>
+    <script defer src=assets/js/pwa/updates.js></script>
+    <script defer src=assets/js/components/church-map.js></script>
+    <script defer src=assets/js/pages/home.js></script>
+</head>
+
+<body data-page=home>
+    <a class=skip-link href=#main-content>Saltar al contenido</a>
+    <header class=site-nav>
+        <button class=site-nav__menu type=button aria-expanded=false aria-controls=site-nav-menu aria-label="Abrir menú"><i class="fa-solid fa-bars" aria-hidden=true></i></button>
+        <a class=site-nav__brand href=index.html><svg class=brand-mark viewBox="0 0 1024 1024" width=36 height=36 aria-hidden=true><use href=assets/icons/app/logo.svg#mark></use></svg><span data-config-text=brand.appShortName>RIBBI</span></a>
+        <nav class=site-nav__links id=site-nav-menu aria-label="Navegación principal">
+            <a class=site-nav__link href=index.html data-nav-id=home><i class="fa-solid fa-house" aria-hidden=true></i>Inicio</a>
+            <a class=site-nav__link href=pages/network.html data-nav-id=network><i class="fa-solid fa-people-group" aria-hidden=true></i>Conexión</a>
+            <a class=site-nav__link href=pages/churches.html data-nav-id=churches><i class="fa-solid fa-church" aria-hidden=true></i>Iglesias</a>
+            <a class=site-nav__link href=pages/events.html data-nav-id=events><i class="fa-solid fa-calendar" aria-hidden=true></i>Eventos</a>
+        </nav>
+        <div class=site-nav__actions>
+            <a class=site-nav__cta href=pages/network.html#colaborar><i class="fa-solid fa-handshake" aria-hidden=true></i>Formar parte</a>
+        </div>
+        <a class=site-nav__settings href=app/settings.html aria-label=Ajustes title=Ajustes><i class="fa-solid fa-gear" aria-hidden=true></i></a>
+    </header>
+    <div class=settings-popover id=settings-popover popover role=dialog aria-label=Ajustes>
+        <div data-settings-panel></div>
+    </div>
+    <main id=main-content class="main-content public-content container" tabindex=-1>
+        <section class=home-hero aria-labelledby=home-title>
+            <div class=home-hero__copy>
+                <h1 id=home-title>Crecer juntos empieza por <span>conocernos.</span></h1>
+                <p class=page-lead>Somos RIBBI, la Red de Iglesias Bíblicas Bautistas Interdependientes: iglesias autónomas que trabajan juntas para cumplir la Gran Comisión.</p>
+                <div class=page-actions>
+                    <a class=action-link href=pages/churches.html>Buscar iglesia <i class="fa-solid fa-location-dot" aria-hidden=true></i></a>
+                    <p class=home-hero__proof><strong id=home-proof-churches>Iglesias</strong> en la Red</p>
+                </div>
+            </div>
+            <figure class=photo-wall>
+                <div class=photo-wall__viewport>
+                    <ul class=photo-wall__column>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-ixtapaluca><img src=assets/images/instagram/ixtapaluca.webp width=640 height=640 alt="" fetchpriority=high decoding=async><span class=photo-tile__label aria-hidden=true>Ixtapaluca</span><span class=visually-hidden>Iglesia Bautista de Ixtapaluca</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-monterrey><img src=assets/images/instagram/monterrey.webp width=640 height=640 alt="" decoding=async><span class=photo-tile__label aria-hidden=true>Monterrey</span><span class=visually-hidden>Iglesia Bautista de Monterrey</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-santa-catarina><img src=assets/images/instagram/santa-catarina.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Santa Catarina</span><span class=visually-hidden>Iglesia Bautista de Santa Catarina</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-apodaca><img src=assets/images/instagram/apodaca.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Apodaca</span><span class=visually-hidden>Iglesia Bautista de Apodaca</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-saltillo><img src=assets/images/instagram/saltillo.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Saltillo</span><span class=visually-hidden>Iglesia Bautista de Saltillo</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-cumbres><img src=assets/images/instagram/cumbres.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Cumbres</span><span class=visually-hidden>Iglesia Bautista de Cumbres</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-chalco><img src=assets/images/instagram/chalco.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Chalco</span><span class=visually-hidden>Iglesia Bautista de Chalco</span></a>
+                        </li>
+                    </ul>
+                    <ul class=photo-wall__column>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-guadalupe><img src=assets/images/instagram/guadalupe.webp width=640 height=640 alt="" fetchpriority=high decoding=async><span class=photo-tile__label aria-hidden=true>Guadalupe</span><span class=visually-hidden>Iglesia Bautista de Guadalupe</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-santiago><img src=assets/images/instagram/santiago.webp width=640 height=640 alt="" decoding=async><span class=photo-tile__label aria-hidden=true>Santiago</span><span class=visually-hidden>Iglesia Bautista de Santiago</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-colosio><img src=assets/images/instagram/colosio.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Colosio</span><span class=visually-hidden>Iglesia Bautista de Colosio</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-acapulco><img src=assets/images/instagram/acapulco.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Acapulco</span><span class=visually-hidden>Iglesia Bautista de Acapulco</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-panama><img src=assets/images/instagram/panama.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Panamá</span><span class=visually-hidden>Iglesia Bautista de Panamá</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-puebla><img src=assets/images/instagram/puebla.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Puebla</span><span class=visually-hidden>Iglesia Bautista de Puebla</span></a>
+                        </li>
+                    </ul>
+                    <ul class=photo-wall__column>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-valle-de-mexico><img src=assets/images/instagram/valle-de-mexico.webp width=640 height=640 alt="" decoding=async><span class=photo-tile__label aria-hidden=true>Valle de México</span><span class=visually-hidden>Iglesia Bautista Valle de México Cuauhtémoc</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-san-luis-potosi><img src=assets/images/instagram/san-luis-potosi.webp width=640 height=640 alt="" decoding=async><span class=photo-tile__label aria-hidden=true>San Luis Potosí</span><span class=visually-hidden>Iglesia Bautista de San Luis Potosí</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-la-fe><img src=assets/images/instagram/la-fe.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>La Fe</span><span class=visually-hidden>Iglesia Bautista La Fe</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-cuautla><img src=assets/images/instagram/cuautla.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Cuautla</span><span class=visually-hidden>Iglesia Bautista de Cuautla</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-santo-domingo><img src=assets/images/instagram/santo-domingo.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>Santo Domingo</span><span class=visually-hidden>Iglesia Bautista de Santo Domingo</span></a>
+                        </li>
+                        <li>
+                            <a class=photo-tile href=pages/churches.html#church-san-nicolas><img src=assets/images/instagram/san-nicolas.webp width=640 height=640 alt="" loading=lazy decoding=async><span class=photo-tile__label aria-hidden=true>San Nicolás</span><span class=visually-hidden>Iglesia Bautista de San Nicolás</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <figcaption class=photo-wall__note><span>Así se ven los domingos en la Red.</span> <span>Elige una foto para conocer su iglesia.</span></figcaption>
+            </figure>
+        </section>
+        <section class=fruit-band id=historia aria-labelledby=home-network-title>
+            <figure class=fruit-scale>
+                <p><span>Fruto.</span> <span>Más fruto.</span> <span>Mucho fruto.</span></p>
+                <figcaption>Juan 15</figcaption>
+            </figure>
+            <div class=fruit-band__copy>
+                <h2 id=home-network-title>Desde 1988, de una sola familia a una Red de iglesias.</h2>
+                <p>La primera iglesia nació en San Pedro Garza García y comenzó a reproducirse, tal como nos manda la Biblia. Hoy nos une la Gran Comisión y una palabra que guía nuestro trabajo: fruto.</p>
+                <div class=page-actions><a class=action-link href=pages/network.html>Nuestra historia <i class="fa-solid fa-arrow-right" aria-hidden=true></i></a></div>
+            </div>
+        </section>
+        <section class=home-churches id=descubre aria-labelledby=home-churches-title>
+            <div>
+                <h2 id=home-churches-title>Hay una iglesia de la Red <span>cerca de ti.</span></h2>
+                <p>De Monterrey a Panamá y Santo Domingo: consulta horarios, pastores y cómo llegar a cada iglesia.</p>
+                <div class=page-actions><a class=action-link href=pages/churches.html>Abrir mapa <i class="fa-solid fa-map-location-dot" aria-hidden=true></i></a></div>
+            </div>
+            <div class=home-churches__map>
+                <div class=church-map id=home-church-map role=region aria-label="Vista previa del mapa de iglesias"></div>
+                <p class=home-churches__hint id=home-church-hint hidden></p>
+            </div>
+        </section>
+        <section class="home-events content-section" aria-labelledby=home-events-title>
+            <div>
+                <h2 id=home-events-title>Encontrarnos también hace <span>comunidad.</span></h2>
+                <p>Los siguientes encuentros de la Red ya tienen fecha. CIMA ya se vivió.</p>
+            </div>
+            <div class=home-events__upcoming>
+                <a class="event-countdown event-countdown--ejes home-event-mini" href=pages/events.html#ejes>
+                    <span class=home-event-mini__status>Siguiente</span>
+                    <h3>EJES <i class="fa-solid fa-arrow-right home-event-mini__go" aria-hidden=true></i></h3>
+                    <p class=event-countdown__date>
+                        <time datetime=2027-03-23>23 al 27 de marzo de 2027</time>
+                    </p>
+                    <div class=countdown data-countdown=2027-03-23T00:00:00-06:00 role=timer aria-label="Tiempo restante para EJES">
+                        <span><b data-unit=days>--</b>días</span>
+                        <span><b data-unit=hours>--</b>horas</span>
+                        <span><b data-unit=minutes>--</b>min</span>
+                        <span><b data-unit=seconds>--</b>seg</span>
+                    </div>
+                </a>
+                <a class="event-countdown event-countdown--escape home-event-mini" href=pages/events.html#escape>
+                    <span class=home-event-mini__status>Programado</span>
+                    <h3>ESCAPE <i class="fa-solid fa-arrow-right home-event-mini__go" aria-hidden=true></i></h3>
+                    <p class=event-countdown__date>
+                        <time datetime=2027-09-16>16 al 19 de septiembre de 2027</time>
+                    </p>
+                    <div class=countdown data-countdown=2027-09-16T00:00:00-06:00 role=timer aria-label="Tiempo restante para ESCAPE">
+                        <span><b data-unit=days>--</b>días</span>
+                        <span><b data-unit=hours>--</b>horas</span>
+                        <span><b data-unit=minutes>--</b>min</span>
+                        <span><b data-unit=seconds>--</b>seg</span>
+                    </div>
+                </a>
+            </div>
+            <article class="cima cima--recap" aria-labelledby=home-cima-title>
+                <div class=cima-hero>
+                    <img class=cima-hero__globe src=assets/images/events/cima/logo.webp width=500 height=289 alt="" loading=lazy>
+                    <div class=cima-hero__main>
+                        <h3 class=cima-hero__title id=home-cima-title><img src=assets/images/events/cima/cima-wordmark.webp width=900 height=190 alt="CIMA 2026 despliegue — SLP 13-16 NOV" loading=lazy></h3>
+                        <p class=cima-hero__tagline>Movilizados para <span>lo inexplorado.</span></p>
+                    </div>
+                    <div class=cima-hero__side>
+                        <p class=cima-hero__countdown>Concluido · ¡Gracias por ser parte!</p>
+                        <div class=page-actions>
+                            <a class=action-link href=pages/events.html#cima-fotos>Revive CIMA 2026 <i class="fa-solid fa-arrow-right" aria-hidden=true></i></a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer class=site-footer></footer>
+    <nav class=tabbar aria-label="Navegación de la app">
+        <a class=tabbar__item href=index.html data-nav-id=home><i class="fa-solid fa-house" aria-hidden=true></i><span>Inicio</span></a>
+        <a class=tabbar__item href=pages/network.html data-nav-id=network><i class="fa-solid fa-people-group" aria-hidden=true></i><span>Conexión</span></a>
+        <a class=tabbar__item href=pages/churches.html data-nav-id=churches><i class="fa-solid fa-church" aria-hidden=true></i><span>Iglesias</span></a>
+        <a class=tabbar__item href=pages/events.html data-nav-id=events><i class="fa-solid fa-calendar" aria-hidden=true></i><span>Eventos</span></a>
+        <a class=tabbar__item href=app/settings.html data-nav-id=settings><i class="fa-solid fa-gear" aria-hidden=true></i><span>Ajustes</span></a>
+    </nav>
+</body>
+
+</html>

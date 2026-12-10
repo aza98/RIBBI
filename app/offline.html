@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang=es>
+
+<head>
+    <meta charset=utf-8>
+    <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name=theme-color content=#00C0F6>
+    <meta name=apple-mobile-web-app-title content=RIBBI>
+    <meta name=mobile-web-app-capable content=yes>
+    <title>Sin conexión · RIBBI</title>
+    <meta name=robots content=noindex>
+    <meta name=description content="Esta página aún no está guardada en tu dispositivo. Revisa tu conexión e inténtalo de nuevo.">
+    <script src=../assets/js/boot/theme.js></script>
+    <script src=../assets/js/boot/pwa-launch.js></script>
+    <link rel=icon href=../assets/icons/app/favicon.ico sizes=32x32>
+    <link rel=icon href=../assets/icons/app/favicon.svg type=image/svg+xml>
+    <link rel=apple-touch-icon sizes=180x180 href=../assets/icons/app/apple-touch-icon.png>
+    <link rel=manifest href=../manifest.webmanifest>
+    <link rel=preload as=font type=font/woff2 href=../vendor/league-spartan/2.002/league-spartan-700.woff2 crossorigin>
+    <link rel=preload as=font type=font/woff2 href=../vendor/poppins/5.3.0/poppins-latin-400-normal.woff2 crossorigin>
+    <link rel=stylesheet href=../assets/css/core/bootstrap-subset.css>
+    <link rel=stylesheet href=../assets/css/core/icons.css>
+    <link rel=stylesheet href=../assets/css/core/tokens.css>
+    <link rel=stylesheet href=../assets/css/core/fonts.css>
+    <link rel=stylesheet href=../assets/css/core/base.css>
+    <link rel=stylesheet href=../assets/css/core/layout.css>
+    <link rel=stylesheet href=../assets/css/components/buttons.css>
+    <link rel=stylesheet href=../assets/css/components/navbar.css>
+    <link rel=stylesheet href=../assets/css/components/tabbar.css>
+    <link rel=stylesheet href=../assets/css/components/settings-panel.css>
+    <link rel=stylesheet href=../assets/css/components/notices.css>
+    <link rel=stylesheet href=../assets/css/components/footer.css>
+    <link rel=stylesheet href=../assets/css/components/whatsapp-button.css>
+    <link rel=stylesheet href=../assets/css/components/content.css>
+    <link rel=stylesheet href=../assets/css/components/next-pages.css>
+    <link rel=stylesheet href=../assets/css/components/fruit-scale.css>
+    <link rel=stylesheet href=../assets/css/components/church-map.css>
+    <link rel=stylesheet href=../assets/css/components/cima-hero.css>
+    <link rel=stylesheet href=../assets/css/components/countdown.css>
+    <link rel=stylesheet href=../assets/css/pages/offline.css>
+    <script defer src=../assets/js/core/app.js></script>
+    <script defer src=../assets/js/core/storage.js></script>
+    <script defer src=../assets/js/core/i18n.js></script>
+    <script defer src=../assets/js/i18n/en/common.js></script>
+    <script defer src=../assets/js/i18n/en/offline.js></script>
+    <script defer src=../assets/js/pages/offline.js></script>
+</head>
+
+<body data-page=offline>
+    <main class="main-content public-content container offline" id=main-content tabindex=-1>
+        <section class=page-intro aria-labelledby=offline-title>
+            <svg class=offline__art viewBox="0 0 200 120" aria-hidden=true focusable=false>
+                <path class=offline__link d="M100 60 40 38" />
+                <path class=offline__link d="M100 60 160 30" />
+                <path class="offline__link offline__link--lost" d="M100 60 134 79" />
+                <path class=offline__cut d="M142 78 152 90 M152 78 142 90" />
+                <circle class=offline__node cx=40 cy=38 r=9 />
+                <circle class="offline__node offline__node--gold" cx=160 cy=30 r=9 />
+                <circle class="offline__node offline__node--hub" cx=100 cy=60 r=14 />
+                <circle class="offline__node offline__node--lost" cx=166 cy=96 r=9 />
+            </svg>
+            <h1 id=offline-title>Sin <span>conexión.</span></h1>
+            <p>Esta página aún no está guardada en tu dispositivo. Revisa tu conexión e inténtalo de nuevo.</p>
+            <div class=page-actions>
+                <a class=action-link href="" data-retry>Reintentar</a>
+            </div>
+            <p class=offline__status role=status data-offline-status hidden>Volveremos a intentarlo en cuanto regrese la conexión.</p>
+        </section>
+        <nav class=offline__pages aria-labelledby=offline-pages-title>
+            <h2 id=offline-pages-title>Páginas guardadas en tu dispositivo</h2>
+            <a href=../index.html><i class="fa-solid fa-house" aria-hidden=true></i>Inicio</a>
+            <a href=../pages/network.html><i class="fa-solid fa-people-group" aria-hidden=true></i>Conexión</a>
+            <a href=../pages/churches.html><i class="fa-solid fa-church" aria-hidden=true></i>Iglesias</a>
+            <a href=../pages/events.html><i class="fa-solid fa-calendar" aria-hidden=true></i>Eventos</a>
+        </nav>
+    </main>
+</body>
+
+</html>

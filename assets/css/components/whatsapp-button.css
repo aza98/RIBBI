@@ -1,0 +1,39 @@
+/*
+ * Floating WhatsApp button.
+ */
+:root[data-whatsapp-hidden] .whatsapp-button {
+  display: none
+}
+
+body .whatsapp-button {
+  position: fixed;
+  z-index: 11;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(var(--tabbar-clearance) + 1rem);
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-whatsapp);
+  color: var(--color-on-brand);
+  font-size: 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .22), 0 1px 3px rgb(0 0 0 / .14);
+  transition: transform var(--motion-fast) var(--ease-spring), box-shadow var(--motion-fast) var(--ease-standard), opacity var(--motion-fast) var(--ease-standard), visibility var(--motion-fast)
+}
+
+body .whatsapp-button.is-tucked {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(.75rem) scale(.9)
+}
+
+body .whatsapp-button:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / .26), 0 2px 6px rgb(0 0 0 / .16)
+}
+
+body .whatsapp-button:active {
+  transform: scale(.95) translateY(0);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .2)
+}

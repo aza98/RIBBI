@@ -1,0 +1,14 @@
+# Text files use LF; images, fonts and archives are binary.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+*.gz binary
+*.zip binary
+
+# Vendored originals must stay byte-identical (vendor.json records their hashes): no
+# line-ending conversion, and no whitespace checks on code that is not ours.
+vendor/** -text -whitespace

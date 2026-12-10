@@ -1,0 +1,109 @@
+/*
+ * Animated fruit band and scale.
+ */
+/* A cyan poster (white short bold type only, no reading copy on cyan) beside copy on the page background. */
+.fruit-band {
+  display: grid;
+  gap: 2rem;
+  align-items: center
+}
+
+.fruit-band .fruit-scale {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 17rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  box-shadow: 0 12px 36px rgb(var(--color-brand-rgb) / .28)
+}
+
+.fruit-scale {
+  margin: 0;
+  container-type: inline-size
+}
+
+.fruit-scale span {
+  display: block;
+  white-space: nowrap;
+  transform-origin: left bottom
+}
+
+.fruit-scale span:nth-child(1) {
+  font-size: min(9cqi, 1.75rem)
+}
+
+.fruit-scale span:nth-child(2) {
+  font-size: min(13cqi, 2.75rem)
+}
+
+.fruit-scale span:nth-child(3) {
+  font-size: min(16cqi, 5.5rem)
+}
+
+.fruit-scale figcaption {
+  font-size: .875rem;
+  font-weight: 600
+}
+
+@supports ((animation-timeline:view()) and (animation-range:entry)) {
+  .fruit-scale span {
+    animation: fruit-pop linear both;
+    animation-timeline: view();
+    animation-range: cover 5% cover 35%;
+    will-change: transform, opacity
+  }
+
+  .fruit-scale span:nth-child(2) {
+    animation-range: cover 15% cover 42%
+  }
+
+  .fruit-scale span:nth-child(3) {
+    animation-range: cover 25% cover 50%
+  }
+}
+
+@keyframes fruit-pop {
+  from {
+    opacity: 0;
+    transform: translateY(.4em) scale(.5) rotate(-4deg)
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15) rotate(1deg)
+  }
+
+  80% {
+    transform: scale(.96) rotate(0)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .fruit-scale span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto
+  }
+}
+
+@media (min-width:768px) {
+  .fruit-band {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem
+  }
+
+  .fruit-band .fruit-scale {
+    min-height: 22rem;
+    padding: 2.5rem
+  }
+}

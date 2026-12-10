@@ -1,0 +1,67 @@
+/*
+ * "Keep exploring" links at the end of each page.
+ */
+.next-pages>div {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1.5rem
+}
+
+body .next-pages .text-link {
+  gap: 1rem;
+  min-height: 5rem;
+  padding: 1rem 1rem 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: 'League Spartan', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgb(var(--color-shadow-rgb) / .04);
+  transition: background-color var(--motion-base) var(--ease-standard), border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard), transform var(--motion-base) var(--ease-spring)
+}
+
+body .next-pages .text-link:hover {
+  background: var(--color-surface-2);
+  border-color: color-mix(in srgb, var(--color-brand) 50%, var(--color-border));
+  box-shadow: 0 8px 24px rgb(var(--color-shadow-rgb) / .08);
+  transform: translateY(-2px)
+}
+
+body .next-pages .text-link:active {
+  transform: scale(.98) translateY(0)
+}
+
+.next-pages .text-link i {
+  display: grid;
+  flex: 0 0 2.75rem;
+  place-items: center;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgb(var(--color-brand-rgb) / .3);
+  transition: transform var(--motion-base) var(--ease-spring), background-color var(--motion-fast) var(--ease-standard)
+}
+
+.next-pages .text-link:hover i {
+  transform: translateX(6px);
+  background: var(--color-brand-hover)
+}
+
+@media (min-width:768px) {
+  .next-pages>div {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem
+  }
+
+  body .next-pages .text-link {
+    min-height: 7rem;
+    padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+    font-size: 1.5rem
+  }
+}

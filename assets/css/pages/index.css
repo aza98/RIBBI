@@ -1,0 +1,622 @@
+/* Hero: headline and one action beside the church photo wall. */
+.home-hero {
+  display: grid;
+  gap: 2.5rem
+}
+
+.home-hero__copy {
+  min-width: 0
+}
+
+.public-content .home-hero__proof {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: .9375rem;
+  line-height: 1.4
+}
+
+.home-hero__proof strong {
+  color: var(--color-text-primary);
+  font-weight: 600
+}
+
+.photo-wall {
+  min-width: 0;
+  margin: 0
+}
+
+.photo-wall__viewport {
+  --wall-height: 28rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: .625rem
+}
+
+.photo-wall__column {
+  display: grid;
+  gap: .625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: translate var(--motion-slow) var(--ease-standard)
+}
+
+.photo-wall__column:nth-child(2) {
+  margin-top: 2.5rem
+}
+
+.photo-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-surface-2)
+}
+
+.photo-wall__column li:nth-child(3n+1) .photo-tile {
+  aspect-ratio: 4 / 5
+}
+
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--motion-slow) var(--ease-standard), opacity var(--motion-base) var(--ease-standard), filter var(--motion-base) var(--ease-standard)
+}
+
+.photo-tile:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px
+}
+
+/* The name turns cyan on hover and focus: the tile is a link, not a picture. */
+.photo-tile__label {
+  position: absolute;
+  inset: auto .375rem .375rem;
+  width: fit-content;
+  max-width: calc(100% - .75rem);
+  overflow: hidden;
+  padding: .25rem .5rem;
+  border-radius: .75rem;
+  background: rgb(var(--color-shadow-rgb) / .78);
+  color: var(--color-on-brand);
+  font-size: clamp(.65rem, 2.6vw, .75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
+  transition: background-color var(--motion-fast) var(--ease-standard)
+}
+
+.photo-tile:is(:hover, :focus-visible) .photo-tile__label {
+  background: var(--color-brand)
+}
+
+@media (hover:hover) {
+  .photo-tile:hover img {
+    transform: scale(1.06)
+  }
+
+  .photo-wall__viewport:has(.photo-tile:hover) .photo-tile:not(:hover) img {
+    opacity: .55;
+    filter: saturate(.4)
+  }
+}
+
+.photo-wall__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .375rem;
+  margin-top: .875rem;
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+  line-height: 1.5
+}
+
+/*
+ * Parallax: odd columns rise and even columns sink while the wall scrolls past, driven by a view timeline.
+ * The wall is clipped to a fixed height only here; without support or with reduced motion it stays a full static mosaic.
+ * Travel is "viewport height minus column height" (container query unit minus the column's own height).
+ */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion:no-preference) {
+    .photo-wall__viewport {
+      container-type: size;
+      overflow: clip;
+      height: var(--wall-height);
+      view-timeline: --wall;
+      -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent)
+    }
+
+    .photo-wall__column {
+      margin-top: 0;
+      animation: wall-sink linear both;
+      animation-timeline: --wall;
+      animation-range: contain 0% exit 100%
+    }
+
+    .photo-wall__column:nth-child(odd) {
+      animation-name: wall-rise
+    }
+  }
+}
+
+@keyframes wall-rise {
+  to {
+    transform: translateY(min(0px, calc(100cqh - 100%)))
+  }
+}
+
+@keyframes wall-sink {
+  from {
+    transform: translateY(min(0px, calc(100cqh - 100%)))
+  }
+}
+
+/* Map preview. */
+.home-churches {
+  display: grid;
+  align-items: center;
+  gap: 2rem
+}
+
+.home-churches__map {
+  position: relative
+}
+
+.home-churches .church-map {
+  height: clamp(20rem, 55svh, 26rem);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 30px rgb(var(--color-shadow-rgb) / .08);
+  transition: box-shadow var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard)
+}
+
+.home-churches__map:hover .church-map {
+  border-color: color-mix(in srgb, var(--color-brand) 50%, var(--color-border));
+  box-shadow: 0 12px 36px rgb(var(--color-shadow-rgb) / .12)
+}
+
+.home-churches .leaflet-container {
+  cursor: pointer
+}
+
+.public-content .home-churches__hint {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  left: 1rem;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: .5rem 1rem;
+  background: rgb(var(--color-surface-rgb) / .92);
+  box-shadow: var(--shadow-md);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: .875rem;
+  pointer-events: none
+}
+
+.home-churches__hint i {
+  color: var(--color-brand-strong)
+}
+
+/* Events: the dated gatherings lead; CIMA is a recap strip. */
+.home-events h2 span {
+  color: var(--color-accent-strong)
+}
+
+.home-events__upcoming {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem
+}
+
+.event-countdown--ejes {
+  border: 1px solid color-mix(in srgb, var(--color-on-secondary) 15%, transparent);
+  background: var(--color-secondary);
+  color: var(--color-on-secondary)
+}
+
+.event-countdown--escape {
+  border: 1px solid color-mix(in srgb, var(--escape-sand) 24%, transparent);
+  background: var(--escape-forest);
+  color: var(--escape-ivory)
+}
+
+.event-countdown--escape h3 {
+  color: var(--escape-sand)
+}
+
+.event-countdown--escape .countdown span {
+  border-color: color-mix(in srgb, var(--escape-ivory) 18%, transparent);
+  background: var(--escape-olive);
+  box-shadow: none
+}
+
+.public-content .event-countdown :is(h3, p) {
+  color: inherit
+}
+
+body .home-event-mini {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgb(var(--color-shadow-rgb) / .05);
+  transition: transform var(--motion-base) var(--ease-spring), box-shadow var(--motion-base) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard)
+}
+
+body .home-event-mini:hover {
+  transform: translateY(-4px)
+}
+
+body .home-event-mini:active {
+  transform: scale(.98) translateY(0)
+}
+
+body .event-countdown--ejes:hover {
+  border-color: var(--color-secondary);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-secondary) 18%, transparent)
+}
+
+body .event-countdown--escape:hover {
+  border-color: var(--escape-sand);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--escape-forest) 30%, transparent)
+}
+
+.public-content .home-event-mini h3 {
+  font-size: clamp(1.375rem, 7.5vw, 2.5rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+  white-space: nowrap
+}
+
+.home-event-mini__status {
+  align-self: flex-start;
+  margin-bottom: .5rem;
+  padding: .2rem .625rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .01em
+}
+
+.event-countdown--ejes .home-event-mini__status {
+  background: var(--color-accent);
+  color: var(--color-on-accent)
+}
+
+.event-countdown--escape .home-event-mini__status {
+  background: var(--escape-sand);
+  color: var(--escape-forest)
+}
+
+/* The whole card is the link; the arrow says so on touch screens, where there is no hover lift. */
+.home-event-mini__go {
+  margin-left: .125em;
+  font-size: .45em;
+  vertical-align: .35em;
+  opacity: .8;
+  transition: transform var(--motion-fast) var(--ease-spring), opacity var(--motion-fast) var(--ease-standard)
+}
+
+body .home-event-mini:is(:hover, :focus-visible) .home-event-mini__go {
+  opacity: 1;
+  transform: translateX(.2em)
+}
+
+.public-content .home-event-mini .event-countdown__date {
+  margin-top: .375rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.3
+}
+
+.home-event-mini .countdown {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+  gap: .375rem
+}
+
+.home-event-mini .countdown span {
+  padding: .5rem .25rem;
+  border-radius: .75rem
+}
+
+.home-event-mini .countdown span:nth-child(n+3) {
+  display: none
+}
+
+.home-event-mini .countdown b {
+  font-size: clamp(1.25rem, 20cqi, 1.75rem)
+}
+
+.cima--recap .cima-hero {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem
+}
+
+.cima--recap .cima-hero__globe {
+  top: 50%;
+  right: -1rem;
+  width: 11rem;
+  opacity: .2;
+  transform: translateY(-50%)
+}
+
+.public-content .cima--recap .cima-hero__title {
+  max-width: 20rem
+}
+
+.public-content .cima--recap .cima-hero__tagline {
+  margin-top: .75rem;
+  font-size: clamp(1.25rem, 5vw, 1.75rem)
+}
+
+.cima--recap .cima-hero__side {
+  display: grid;
+  justify-items: start;
+  gap: 1rem
+}
+
+.public-content .cima--recap .cima-hero__countdown,
+.cima--recap .page-actions {
+  margin-top: 0
+}
+
+@media (min-width:768px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem 2.5rem
+  }
+
+  .photo-tile__label {
+    font-size: .75rem
+  }
+
+  .photo-wall__viewport {
+    --wall-height: 34rem
+  }
+
+
+  .home-churches {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 3rem
+  }
+
+  .home-churches .church-map {
+    height: 30rem
+  }
+
+  .home-events__upcoming {
+    gap: 1.5rem
+  }
+
+  body .home-event-mini {
+    padding: 2.25rem;
+    border-radius: 1.5rem
+  }
+
+  .public-content .home-event-mini h3 {
+    font-size: clamp(3rem, 5vw, 4rem)
+  }
+
+  .public-content .home-event-mini .event-countdown__date {
+    margin-top: .5rem;
+    font-size: .9375rem
+  }
+
+  .home-event-mini .countdown {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 1.5rem;
+    gap: .5rem
+  }
+
+  .home-event-mini .countdown span {
+    padding: .75rem .375rem;
+    border-radius: 1rem
+  }
+
+  .home-event-mini .countdown span:nth-child(n+3) {
+    display: grid
+  }
+
+  .home-event-mini .countdown b {
+    font-size: clamp(1.25rem, 11cqi, 2.75rem)
+  }
+
+  .cima--recap .cima-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem 3rem;
+    padding: 2.5rem 3rem
+  }
+
+  .cima--recap .cima-hero__globe {
+    right: 30%;
+    width: 15rem
+  }
+
+}
+
+@media (min-width:992px) {
+  .home-hero {
+    gap: 3.5rem 4rem;
+    align-content: center;
+    min-height: calc(100svh - var(--navbar-clearance) - 2rem);
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr)
+  }
+
+  .home-hero h1 {
+    font-size: clamp(3.25rem, 5vw, 4.75rem);
+    line-height: 1.05
+  }
+
+  .photo-wall__viewport,
+  .photo-wall__column {
+    gap: .875rem
+  }
+
+  .photo-tile {
+    border-radius: 1.25rem
+  }
+
+  .photo-tile__label {
+    font-size: .8125rem
+  }
+
+  .photo-wall__viewport {
+    --wall-height: clamp(32rem, calc(100svh - var(--navbar-clearance) - 4rem), 46rem)
+  }
+}
+
+@media (max-width:767.98px) {
+  .home-hero h1 {
+    font-size: clamp(2.5rem, 11vw, 3.5rem)
+  }
+
+  .public-content .home-hero .page-lead {
+    margin-top: 1.25rem;
+    font-size: 1rem
+  }
+
+  .home-event-mini .countdown[data-urgent] span:nth-child(1) {
+    display: none
+  }
+
+  .home-event-mini .countdown[data-urgent] span:nth-child(3) {
+    display: grid
+  }
+}
+
+/*
+ * Motion for the map and events: scroll-driven (CSS only), compositor properties, off with reduced motion
+ * or without support (the content is then simply there).
+ */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion:no-preference) {
+    /* The map opens up as it enters, like a window. */
+    .home-churches__map {
+      animation: map-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%
+    }
+
+    /* Event cards rise from opposite sides; the recap grows from the center. */
+    .event-countdown--ejes,
+    .event-countdown--escape,
+    .cima--recap {
+      animation: card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%
+    }
+
+    .event-countdown--ejes {
+      --from-x: -3rem
+    }
+
+    .event-countdown--escape {
+      --from-x: 3rem
+    }
+
+    .cima--recap {
+      --from-x: 0rem;
+      --from-scale: .92
+    }
+
+    .cima--recap .cima-hero__globe {
+      animation: globe-sway 9s ease-in-out infinite alternate
+    }
+  }
+}
+
+/* Church pins pulse softly so the map reads as alive. */
+@media (prefers-reduced-motion:no-preference) {
+  .home-churches .church-marker__icon,
+  .home-churches .church-cluster span {
+    animation: pin-pulse 2.8s var(--ease-standard) infinite
+  }
+
+  .home-churches .church-cluster span {
+    animation-delay: .4s
+  }
+}
+
+@keyframes map-open {
+  from {
+    opacity: .4;
+    clip-path: inset(12% 8% 12% 8% round 2rem)
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 round 1.25rem)
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x, 0), 3rem) scale(var(--from-scale, 1))
+  }
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes globe-sway {
+  from {
+    rotate: -8deg
+  }
+  to {
+    rotate: 8deg
+  }
+}
+
+@keyframes pin-pulse {
+  0%, 100% {
+    scale: 1
+  }
+  50% {
+    scale: 1.14
+  }
+}
+
+/* The cards slide in from the sides (see the motion block above): clip that travel at the page edge so it
+ * never widens the page, which would shift the fixed navbar and WhatsApp button. clip, unlike hidden,
+ * is not a scroll container, so nothing sticky or scroll-driven changes. */
+body .main-content {
+  overflow-x: clip
+}
+
+/* Without the clipped, scroll-driven wall (reduced motion, or no animation-timeline as in Firefox) the
+   mosaic is full height: keep the headline and «Buscar iglesia» in the first screen, pinned while the
+   photos scroll by. */
+@media (min-width:768px) and (prefers-reduced-motion:reduce) {
+  .home-hero__copy {
+    position: sticky;
+    top: calc(var(--navbar-clearance) + 1.5rem);
+    align-self: start
+  }
+}
+
+@supports not ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (min-width:768px) {
+    .home-hero__copy {
+      position: sticky;
+      top: calc(var(--navbar-clearance) + 1.5rem);
+      align-self: start
+    }
+  }
+}

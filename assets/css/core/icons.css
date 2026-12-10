@@ -1,0 +1,324 @@
+/*!
+ * Subset of Font Awesome Free 7.3.1 (https://fontawesome.com): only the icons this site uses.
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2026 Fonticons, Inc.
+ * New icon: copy its `.fa-name{--fa:"..."}` rule from vendor/fontawesome/7.3.1/css/ (solid icons
+ * before the solid @font-face, brand icons after the brands one), then regenerate the fonts in
+ * vendor/fontawesome/7.3.1-subset/ (docs/development.md).
+ * tools/verify.project.mjs fails when a page uses an icon missing here or in those fonts.
+ */
+.fa-brands,
+.fa-solid {
+    --_fa-family: var(--fa-family, var(--fa-style-family, "Font Awesome 7 Free"));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: var(--fa-display, inline-block);
+    font-family: var(--_fa-family);
+    font-feature-settings: normal;
+    font-style: normal;
+    font-synthesis: none;
+    font-variant: normal;
+    font-weight: var(--fa-style, 900);
+    line-height: 1;
+    text-align: center;
+    text-rendering: auto;
+    width: var(--fa-width, 1.25em)
+}
+
+:is(.fa-solid, .fa-brands):before {
+    content: var(--fa)/""
+}
+
+@supports not (content:"" /"") {
+    :is(.fa-solid, .fa-brands):before {
+        content: var(--fa)
+    }
+}
+
+.fa-angles-down {
+    --fa: "\f103"
+}
+
+.fa-arrow-down {
+    --fa: "\f063"
+}
+
+.fa-arrow-pointer {
+    --fa: "\f245"
+}
+
+.fa-arrow-right {
+    --fa: "\f061"
+}
+
+.fa-arrow-up {
+    --fa: "\f062"
+}
+
+.fa-arrow-up-right-from-square {
+    --fa: "\f08e"
+}
+
+.fa-bars {
+    --fa: "\f0c9"
+}
+
+.fa-bell {
+    --fa: "\f0f3"
+}
+
+.fa-book-bible {
+    --fa: "\f647"
+}
+
+.fa-calendar {
+    --fa: "\f133"
+}
+
+.fa-calendar-days {
+    --fa: "\f073"
+}
+
+.fa-camera {
+    --fa: "\f030"
+}
+
+.fa-chalkboard-user {
+    --fa: "\f51c"
+}
+
+.fa-chart-simple {
+    --fa: "\e473"
+}
+
+.fa-check {
+    --fa: "\f00c"
+}
+
+.fa-chevron-down {
+    --fa: "\f078"
+}
+
+.fa-chevron-left {
+    --fa: "\f053"
+}
+
+.fa-chevron-right {
+    --fa: "\f054"
+}
+
+.fa-church {
+    --fa: "\f51d"
+}
+
+.fa-clock {
+    --fa: "\f017"
+}
+
+.fa-cookie-bite {
+    --fa: "\f564"
+}
+
+.fa-diamond-turn-right {
+    --fa: "\f5eb"
+}
+
+.fa-download {
+    --fa: "\f019"
+}
+
+.fa-earth-americas {
+    --fa: "\f57d"
+}
+
+.fa-envelope {
+    --fa: "\f0e0"
+}
+
+.fa-forward-step {
+    --fa: "\f051"
+}
+
+.fa-gear {
+    --fa: "\f013"
+}
+
+.fa-globe {
+    --fa: "\f0ac"
+}
+
+.fa-hand-pointer {
+    --fa: "\f25a"
+}
+
+.fa-handshake {
+    --fa: "\f2b5"
+}
+
+.fa-headphones {
+    --fa: "\f025"
+}
+
+.fa-heart {
+    --fa: "\f004"
+}
+
+.fa-house {
+    --fa: "\f015"
+}
+
+.fa-language {
+    --fa: "\f1ab"
+}
+
+.fa-layer-group {
+    --fa: "\f5fd"
+}
+
+.fa-location-dot {
+    --fa: "\f3c5"
+}
+
+.fa-map-location-dot {
+    --fa: "\f5a0"
+}
+
+.fa-microphone {
+    --fa: "\f130"
+}
+
+.fa-microphone-lines {
+    --fa: "\f3c9"
+}
+
+.fa-music {
+    --fa: "\f001"
+}
+
+.fa-pause {
+    --fa: "\f04c"
+}
+
+.fa-people-group {
+    --fa: "\e533"
+}
+
+.fa-person-running {
+    --fa: "\f70c"
+}
+
+.fa-phone {
+    --fa: "\f095"
+}
+
+.fa-play {
+    --fa: "\f04b"
+}
+
+.fa-quote-left {
+    --fa: "\f10d"
+}
+
+.fa-rotate {
+    --fa: "\f2f1"
+}
+
+.fa-screwdriver-wrench {
+    --fa: "\f7d9"
+}
+
+.fa-seedling {
+    --fa: "\f4d8"
+}
+
+.fa-shield-halved {
+    --fa: "\f3ed"
+}
+
+.fa-star {
+    --fa: "\f005"
+}
+
+.fa-user {
+    --fa: "\f007"
+}
+
+.fa-user-group {
+    --fa: "\f500"
+}
+
+.fa-users {
+    --fa: "\f0c0"
+}
+
+.fa-xmark {
+    --fa: "\f00d"
+}
+
+:root {
+    --fa-family-classic: "Font Awesome 7 Free";
+    --fa-font-solid: normal 900 1em/1 var(--fa-family-classic);
+    --fa-style-family-classic: var(--fa-family-classic)
+}
+
+@font-face {
+    font-family: "Font Awesome 7 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-display: block;
+    src: url(../../../vendor/fontawesome/7.3.1-subset/webfonts/fa-solid-900.woff2)
+}
+
+.fa-solid {
+    --fa-style: 900
+}
+
+:root {
+    --fa-family-brands: "Font Awesome 7 Brands";
+    --fa-font-brands: normal 400 1em/1 var(--fa-family-brands)
+}
+
+@font-face {
+    font-family: "Font Awesome 7 Brands";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(../../../vendor/fontawesome/7.3.1-subset/webfonts/fa-brands-400.woff2)
+}
+
+.fa-brands {
+    --fa-family: var(--fa-family-brands);
+    --fa-style: 400
+}
+
+.fa-apple {
+    --fa: "\f179"
+}
+
+.fa-facebook {
+    --fa: "\f09a"
+}
+
+.fa-facebook-f {
+    --fa: "\f39e"
+}
+
+.fa-instagram {
+    --fa: "\f16d"
+}
+
+.fa-linktree {
+    --fa: "\e7d8"
+}
+
+.fa-spotify {
+    --fa: "\f1bc"
+}
+
+.fa-whatsapp {
+    --fa: "\f232"
+}
+
+.fa-youtube {
+    --fa: "\f167"
+}

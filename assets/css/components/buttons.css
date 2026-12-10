@@ -1,0 +1,95 @@
+/*
+ * Shared buttons and links: .action-link (primary pill), .action-link--ghost (secondary pill),
+ * .text-link (inline onward link) and the settings button. Every pill-shaped control uses these.
+ */
+body .site-nav__cta,
+body .settings__button,
+body .action-link {
+  border: 1px solid #fff0;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  box-shadow: 0 2px 8px rgb(var(--color-brand-rgb) / .28);
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+}
+
+body .site-nav__cta:hover,
+body .settings__button:hover,
+body .action-link:hover {
+  background: var(--color-brand-hover);
+  color: var(--color-on-brand);
+  box-shadow: 0 4px 14px rgb(var(--color-brand-rgb) / .38);
+  transform: translateY(-1px)
+}
+
+body .site-nav__cta:active,
+body .settings__button:active {
+  transform: scale(.96) translateY(0);
+  box-shadow: 0 1px 4px rgb(var(--color-brand-rgb) / .2)
+}
+
+body .action-link,
+body .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .875rem;
+  max-width: 100%;
+  min-height: 44px;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em
+}
+
+body .action-link {
+  flex: none;
+  justify-content: center;
+  padding: .875rem 1.375rem;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow-wrap: normal
+}
+
+body .action-link:active {
+  transform: scale(.97) translateY(0);
+  box-shadow: 0 1px 4px rgb(var(--color-brand-rgb) / .2)
+}
+
+body .text-link {
+  padding-block: .5rem;
+  color: var(--color-brand-strong);
+  transition: color var(--motion-fast) var(--ease-standard), text-decoration-thickness var(--motion-fast) var(--ease-standard)
+}
+
+body .text-link:hover {
+  color: var(--color-text-primary);
+  text-decoration-thickness: 2px
+}
+
+.action-link i,
+.text-link i {
+  flex: 0 0 auto;
+  font-size: .875rem;
+  transition: transform var(--motion-fast) var(--ease-spring)
+}
+
+/* Only arrows nudge: leading icons (brand, envelope) stay put. */
+body .action-link:hover .fa-arrow-right,
+body .text-link:hover .fa-arrow-right {
+  transform: translateX(3px)
+}
+
+body .action-link--ghost,
+body .action-link--ghost:hover {
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  background: #fff0;
+  color: inherit;
+  box-shadow: none
+}
+
+body .action-link--ghost:hover {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent)
+}

@@ -1,0 +1,524 @@
+/*
+ * Settings popover and the settings form (theme picker, language, notifications).
+ */
+.settings-popover {
+  position: fixed;
+  /* Hangs under the gear: left edge of the pill below 992px, right edge from there. */
+  inset: calc(5.25rem + env(safe-area-inset-top)) auto auto max(1.25rem, calc((100vw - 30rem) / 2));
+  width: min(23rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 6.5rem - env(safe-area-inset-top));
+  margin: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 18px 48px rgb(var(--color-shadow-rgb) / .22), 0 2px 6px rgb(var(--color-shadow-rgb) / .1);
+  color: var(--color-text-primary);
+  opacity: 0;
+  transform: translateY(-6px) scale(.98);
+  transform-origin: top left;
+  transition: opacity var(--motion-base) var(--ease-standard), transform var(--motion-base) var(--ease-spring), overlay var(--motion-base) allow-discrete, display var(--motion-base) allow-discrete;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) #fff0
+}
+
+.settings-popover__head {
+  position: sticky;
+  top: -1.25rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -1.25rem -1.25rem .5rem;
+  padding: .75rem .75rem .5rem 1.25rem;
+  background: var(--color-surface)
+}
+
+.settings-popover__head h2 {
+  margin: 0;
+  font: 700 1.5rem/1.1 'League Spartan', sans-serif
+}
+
+body .settings-popover__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff0;
+  color: var(--color-text-secondary);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+}
+
+body .settings-popover__close:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text-primary)
+}
+
+body .settings-popover__close:active {
+  transform: scale(.92)
+}
+
+body .settings-popover__close:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px
+}
+
+.settings-popover::backdrop {
+  background: rgb(0 0 0 / .25);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px)
+}
+
+.settings-popover:popover-open {
+  opacity: 1;
+  transform: none
+}
+
+@media (min-width:992px) {
+  .settings-popover {
+    inset: calc(5.25rem + env(safe-area-inset-top)) max(1rem, calc((100vw - 1200px) / 2)) auto auto;
+    transform-origin: top right
+  }
+}
+
+@starting-style {
+  .settings-popover:popover-open {
+    opacity: 0;
+    transform: translateY(-6px) scale(.98)
+  }
+}
+
+.settings {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0
+}
+
+.settings__group {
+  display: grid;
+  gap: .625rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0
+}
+
+.settings .settings__title {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-primary);
+  font-family: 'League Spartan', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2
+}
+
+/* Same marker as IBMty's group titles: the brand diamond. */
+.settings .settings__title::before {
+  content: "";
+  flex: none;
+  width: .38em;
+  height: .38em;
+  border-radius: .06em;
+  background: var(--color-brand);
+  transform: rotate(45deg)
+}
+
+.settings .settings__text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+  line-height: 1.55
+}
+
+.settings__card {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--color-surface-2)
+}
+
+.settings-page .settings__card {
+  background: var(--color-surface)
+}
+
+.settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  margin: 0 1rem;
+  padding-block: .5rem;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  cursor: pointer
+}
+
+.settings__row:has(input:disabled) {
+  cursor: not-allowed
+}
+
+.settings__field+.settings__field,
+.settings__field+.settings__row,
+.settings__row+.settings__row {
+  border-top: 1px solid var(--color-border)
+}
+
+.settings__row>span {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem
+}
+
+.settings__row i {
+  width: 1.25rem;
+  color: var(--color-secondary);
+  text-align: center
+}
+
+/* Tinted tile behind each row icon, as in IBMty. */
+.settings__row>span>i:first-child {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: .5rem;
+  background: rgb(var(--color-brand-rgb) / .14);
+  color: var(--color-brand-strong);
+  font-size: .875rem
+}
+
+.settings__switch {
+  position: relative;
+  flex: none;
+  width: 3.25rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--color-border);
+  cursor: inherit;
+  appearance: none;
+  transition: background-color var(--motion-base) var(--ease-standard)
+}
+
+.settings__switch::before {
+  content: '';
+  position: absolute;
+  top: .1875rem;
+  left: .1875rem;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: var(--color-on-brand);
+  box-shadow: 0 2px 6px rgb(0 0 0 / .22), 0 1px 1px rgb(0 0 0 / .12);
+  transition: translate var(--motion-base) var(--ease-spring)
+}
+
+.settings__switch:checked {
+  background: var(--color-brand)
+}
+
+.settings__switch:checked::before {
+  translate: 1.25rem 0
+}
+
+.settings__switch:disabled {
+  opacity: .45
+}
+
+.settings__switch:focus-visible {
+  outline-offset: 2px
+}
+
+body .settings__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  justify-self: start;
+  min-height: 44px;
+  padding: .625rem 1.125rem;
+  font: 600 0.875rem/1.2 'Poppins', sans-serif
+}
+
+
+
+
+
+body .settings__row:is(a, div) {
+  cursor: default;
+  text-decoration: none
+}
+
+body a.settings__row {
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: opacity var(--motion-fast) var(--ease-standard)
+}
+
+body a.settings__row:hover {
+  opacity: .75
+}
+
+body a.settings__row:focus-visible {
+  outline-offset: 2px;
+  border-radius: .5rem
+}
+
+/* «Instalar la app» in the gear popover: a row that is a button. */
+body button.settings__row {
+  width: calc(100% - 2rem);
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  transition: opacity var(--motion-fast) var(--ease-standard)
+}
+
+body button.settings__row:hover {
+  opacity: .75
+}
+
+body button.settings__row:focus-visible {
+  outline-offset: 2px;
+  border-radius: .5rem
+}
+
+.settings__card details {
+  margin: 0 1rem
+}
+
+.settings__card details+details,
+.settings__card details+.settings__row {
+  border-top: 1px solid var(--color-border)
+}
+
+.settings__card summary.settings__row {
+  margin: 0;
+  list-style: none
+}
+
+.settings__card summary::-webkit-details-marker {
+  display: none
+}
+
+.settings__card summary>i:last-child {
+  transition: rotate var(--motion-fast) var(--ease-standard)
+}
+
+.settings__card details[open]>summary>i:last-child {
+  rotate: 180deg
+}
+
+.settings__card details>.settings__text {
+  margin-bottom: .75rem
+}
+
+.settings__card details>.settings__text a {
+  color: var(--color-text-primary);
+  text-underline-offset: .2em
+}
+
+.settings__row>i:last-child,
+.settings .settings__meta {
+  color: var(--color-text-secondary);
+  font-size: .875rem
+}
+
+
+/* Segmented control (Aspecto, Idioma): native radios, one tab stop per group, arrows move the choice. */
+.settings__field {
+  min-width: 0;
+  margin: 0 1rem;
+  padding: .875rem 0 1rem;
+  border: 0
+}
+
+.settings__field legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 .625rem;
+  padding: 0;
+  font: 600 1rem/1.5 'Poppins', sans-serif
+}
+
+.settings__seg {
+  clear: both;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text-primary) 8%, transparent)
+}
+
+.settings__seg label {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: .25rem .5rem;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: .9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
+}
+
+.settings__seg label:hover {
+  color: var(--color-text-primary)
+}
+
+.settings__seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none
+}
+
+.settings__seg label:has(input:checked) {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-md), inset 0 0 0 1.5px var(--color-brand)
+}
+
+.settings__seg label:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px
+}
+
+/* Swatch of the theme each Aspecto option applies. */
+.settings__swatch {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid var(--color-text-secondary);
+  border-radius: 50%
+}
+
+.settings__swatch--light {
+  background: #FFFDF8
+}
+
+.settings__swatch--dark {
+  background: #172036
+}
+
+.settings__swatch--auto {
+  background: linear-gradient(90deg, #FFFDF8 50%, #172036 50%)
+}
+
+/* Esta app: identity, status chips and its two actions. */
+.settings__app {
+  display: grid;
+  gap: .875rem;
+  padding: 1rem
+}
+
+.settings__app-id {
+  display: flex;
+  align-items: center;
+  gap: .875rem
+}
+
+.settings__app-id .brand-mark {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: .875rem;
+  background: var(--color-bg)
+}
+
+.settings .settings__app-id p {
+  display: grid;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: .875rem
+}
+
+.settings__app-id strong {
+  color: var(--color-text-primary);
+  font: 700 1.375rem/1.1 'League Spartan', sans-serif
+}
+
+.settings__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+.settings__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 500
+}
+
+.settings__chip::before {
+  content: '';
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--color-brand)
+}
+
+.settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem
+}
+
+
+/* Outline variant: dark text on the surface, cyan ring (the filled one stays for primary actions). */
+body .settings__button--outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--color-brand);
+  color: var(--color-text-primary)
+}
+
+body .settings__button--outline:hover {
+  background: rgb(var(--color-brand-rgb) / .14);
+  box-shadow: inset 0 0 0 1.5px var(--color-brand);
+  color: var(--color-text-primary)
+}
+
+.settings__app+details,
+.settings__app+.settings__row {
+  border-top: 1px solid var(--color-border)
+}
+
+/* Page: Preferencias on the left, the app groups on the right from 768px. */
+.settings__cols,
+.settings__col {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0
+}
+
+.settings__col {
+  align-content: start
+}

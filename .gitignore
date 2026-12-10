@@ -1,0 +1,20 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.env
+.env.*
+
+# AI agent tools stay local: installed skills and their lock, subagents, hooks, MCP servers,
+# personal settings and design-tool state. The site never uses them (tools/package.sh does
+# not ship them). AGENTS.md, CLAUDE.md and GEMINI.md stay tracked: they hold the project rules.
+.agents/
+.claude/
+.codex/
+.impeccable/
+.mcp.json
+skills-lock.json
+
+# Original photos, logo drafts and images the site no longer uses (about 32 MB): never
+# published (tools/package.sh) and kept out of Git. Back this folder up separately.
+source-assets/

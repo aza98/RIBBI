@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang=es>
+
+<head>
+    <meta charset=utf-8>
+    <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name=robots content="noindex, nofollow">
+    <meta name=theme-color content=#00C0F6>
+    <meta name=apple-mobile-web-app-title content=RIBBI>
+    <meta name=mobile-web-app-capable content=yes>
+    <title>Ajustes · RIBBI</title>
+    <meta name=description content="Ajustes de RIBBI: aspecto, notificaciones e instalación de la app.">
+    <meta property=og:type content=website>
+    <meta property=og:site_name content=RIBBI>
+    <meta property=og:locale content=es_MX>
+    <meta property=og:title content="Ajustes · RIBBI">
+    <meta property=og:description content="Ajustes de RIBBI: aspecto, notificaciones e instalación de la app.">
+    <meta name=twitter:card content=summary>
+    <script src=../assets/js/boot/theme.js></script>
+    <script src=../assets/js/boot/pwa-launch.js></script>
+    <link rel=icon href=../assets/icons/app/favicon.ico sizes=32x32>
+    <link rel=icon href=../assets/icons/app/favicon.svg type=image/svg+xml>
+    <link rel=apple-touch-icon sizes=180x180 href=../assets/icons/app/apple-touch-icon.png>
+    <link rel=manifest href=../manifest.webmanifest>
+    <link rel=preload as=font type=font/woff2 href=../vendor/league-spartan/2.002/league-spartan-700.woff2 crossorigin>
+    <link rel=preload as=font type=font/woff2 href=../vendor/poppins/5.3.0/poppins-latin-400-normal.woff2 crossorigin>
+    <link rel=stylesheet href=../assets/css/core/bootstrap-subset.css>
+    <link rel=stylesheet href=../assets/css/core/icons.css>
+    <link rel=stylesheet href=../assets/css/core/tokens.css>
+    <link rel=stylesheet href=../assets/css/core/fonts.css>
+    <link rel=stylesheet href=../assets/css/core/base.css>
+    <link rel=stylesheet href=../assets/css/core/layout.css>
+    <link rel=stylesheet href=../assets/css/components/buttons.css>
+    <link rel=stylesheet href=../assets/css/components/navbar.css>
+    <link rel=stylesheet href=../assets/css/components/tabbar.css>
+    <link rel=stylesheet href=../assets/css/components/settings-panel.css>
+    <link rel=stylesheet href=../assets/css/components/notices.css>
+    <link rel=stylesheet href=../assets/css/components/footer.css>
+    <link rel=stylesheet href=../assets/css/components/whatsapp-button.css>
+    <link rel=stylesheet href=../assets/css/components/content.css>
+    <link rel=stylesheet href=../assets/css/components/next-pages.css>
+    <link rel=stylesheet href=../assets/css/components/fruit-scale.css>
+    <link rel=stylesheet href=../assets/css/components/church-map.css>
+    <link rel=stylesheet href=../assets/css/components/cima-hero.css>
+    <link rel=stylesheet href=../assets/css/components/countdown.css>
+    <link rel=stylesheet href=../assets/css/pages/settings.css>
+    <script defer src=../assets/js/core/version.js></script>
+    <script defer src=../assets/js/core/config.js></script>
+    <script defer src=../assets/js/core/app.js></script>
+    <script defer src=../assets/js/core/storage.js></script>
+    <script defer src=../assets/js/core/i18n.js></script>
+    <script defer src=../assets/js/i18n/en/common.js></script>
+    <script defer src=../assets/js/i18n/en/settings.js></script>
+    <script defer src=../assets/js/services/analytics.js></script>
+    <script defer src=../assets/js/services/push.js></script>
+    <script defer src=../assets/js/components/footer.js></script>
+    <script defer src=../assets/js/components/whatsapp-button.js></script>
+    <script defer src=../assets/js/components/settings-panel.js></script>
+    <script defer src=../assets/js/components/config-bindings.js></script>
+    <script defer src=../assets/js/components/navigation.js></script>
+    <script defer src=../assets/js/components/hash-align.js></script>
+    <script defer src=../assets/js/components/consent.js></script>
+    <script defer src=../assets/js/components/notices.js></script>
+    <script defer src=../assets/js/pwa/install.js></script>
+    <script defer src=../assets/js/pwa/register.js></script>
+    <script defer src=../assets/js/pwa/updates.js></script>
+</head>
+
+<body data-page=settings>
+    <a class=skip-link href=#main-content>Saltar al contenido</a>
+    <header class=site-nav>
+        <button class=site-nav__menu type=button aria-expanded=false aria-controls=site-nav-menu aria-label="Abrir menú"><i class="fa-solid fa-bars" aria-hidden=true></i></button>
+        <a class=site-nav__brand href=../index.html><svg class=brand-mark viewBox="0 0 1024 1024" width=36 height=36 aria-hidden=true><use href=../assets/icons/app/logo.svg#mark></use></svg><span data-config-text=brand.appShortName>RIBBI</span></a>
+        <nav class=site-nav__links id=site-nav-menu aria-label="Navegación principal">
+            <a class=site-nav__link href=../index.html data-nav-id=home><i class="fa-solid fa-house" aria-hidden=true></i>Inicio</a>
+            <a class=site-nav__link href=../pages/network.html data-nav-id=network><i class="fa-solid fa-people-group" aria-hidden=true></i>Conexión</a>
+            <a class=site-nav__link href=../pages/churches.html data-nav-id=churches><i class="fa-solid fa-church" aria-hidden=true></i>Iglesias</a>
+            <a class=site-nav__link href=../pages/events.html data-nav-id=events><i class="fa-solid fa-calendar" aria-hidden=true></i>Eventos</a>
+        </nav>
+        <div class=site-nav__actions>
+            <a class=site-nav__cta href=../pages/network.html#colaborar><i class="fa-solid fa-handshake" aria-hidden=true></i>Formar parte</a>
+        </div>
+        <a class=site-nav__settings href=settings.html aria-label=Ajustes title=Ajustes><i class="fa-solid fa-gear" aria-hidden=true></i></a>
+    </header>
+    <div class=settings-popover id=settings-popover popover role=dialog aria-label=Ajustes>
+        <div data-settings-panel></div>
+    </div>
+    <main id=main-content class="main-content public-content container" tabindex=-1>
+        <section class="page-intro settings-page" aria-labelledby=settings-title>
+            <h1 id=settings-title>Ajustes.</h1>
+            <p class=settings-page__lead>Aspecto, notificaciones, enlaces y estado de la app.</p>
+            <div class=settings-page__panel data-settings-panel></div>
+        </section>
+    </main>
+    <nav class=tabbar aria-label="Navegación de la app">
+        <a class=tabbar__item href=../index.html data-nav-id=home><i class="fa-solid fa-house" aria-hidden=true></i><span>Inicio</span></a>
+        <a class=tabbar__item href=../pages/network.html data-nav-id=network><i class="fa-solid fa-people-group" aria-hidden=true></i><span>Conexión</span></a>
+        <a class=tabbar__item href=../pages/churches.html data-nav-id=churches><i class="fa-solid fa-church" aria-hidden=true></i><span>Iglesias</span></a>
+        <a class=tabbar__item href=../pages/events.html data-nav-id=events><i class="fa-solid fa-calendar" aria-hidden=true></i><span>Eventos</span></a>
+        <a class=tabbar__item href=settings.html data-nav-id=settings><i class="fa-solid fa-gear" aria-hidden=true></i><span>Ajustes</span></a>
+    </nav>
+</body>
+
+</html>
