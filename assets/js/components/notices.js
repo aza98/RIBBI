@@ -97,7 +97,7 @@
     function renderPush() {
         const card = shown('push');
         const denied = 'Notification' in window && Notification.permission === 'denied';
-        const wanted = RIBBI.install.standalone && RIBBI.push.configured && PUSH_PAGES.includes(page()) &&
+        const wanted = RIBBI.install.standalone && RIBBI.push?.configured && PUSH_PAGES.includes(page()) &&
             !RIBBI.push.active && !denied && !paused(KEYS().pushPrompt);
         if (card && card.dataset.state === 'offer' && !wanted) card.remove();
         if (wanted && !card) offer('push', 'fa-bell', STRINGS.pushText, ['later', STRINGS.pushLater], ['enable', STRINGS.pushEnable], choosePush);

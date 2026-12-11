@@ -4,7 +4,7 @@
 
 Red de Iglesias Bíblicas Bautistas Interdependientes.
 
-**Versión 1.0.0 — piloto**
+**Versión 1.0.1 — piloto**
 
 [![HTML](https://img.shields.io/badge/HTML-0F172A?logo=html5&logoColor=E34F26)](https://developer.mozilla.org/es/docs/Web/HTML)
 [![CSS](https://img.shields.io/badge/CSS-0F172A?logo=css&logoColor=1572B6)](https://developer.mozilla.org/es/docs/Web/CSS)

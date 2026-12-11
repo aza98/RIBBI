@@ -355,3 +355,11 @@ Still version 0.8.2 (not published yet).
 
 Includes the entries of this date above. `.gitattributes` now keeps `vendor/` byte-identical: line-ending
 conversion broke the recorded hash of `leaflet.css` on a clean checkout. The pending items above still apply.
+
+## Settings panel with blocked scripts — 2026-12-10
+
+Version 1.0.1. A content blocker that dropped `analytics.js`, `push.js`, `whatsapp-button.js` or
+`install.js` stopped `settings-panel.js` halfway: the gear opened `app/settings.html` instead of the
+popover and the theme did not change. The panel now wires its controls first and treats those modules
+as optional. Reproduced and checked in headless Chrome by blocking each script; the cause on the
+reporting device is not confirmed.

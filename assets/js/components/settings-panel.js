@@ -156,22 +156,22 @@
     }
 
     function renderWhatsapp() {
-        for (const input of inputs('whatsapp-button')) input.checked = !RIBBI.whatsappButton.hidden;
+        for (const input of inputs('whatsapp-button')) input.checked = !RIBBI.whatsappButton?.hidden;
     }
 
     function renderAnalytics() {
-        for (const row of document.querySelectorAll('[data-analytics-only]')) row.hidden = !RIBBI.analytics.enabled;
+        for (const row of document.querySelectorAll('[data-analytics-only]')) row.hidden = !RIBBI.analytics?.enabled;
         for (const input of inputs('analytics')) input.checked = RIBBI.storage.get(RIBBI.storage.KEYS.consent) === 'granted';
     }
 
     function renderNotifications() {
-        for (const row of document.querySelectorAll('[data-push-only]')) row.hidden = !RIBBI.push.configured;
+        for (const row of document.querySelectorAll('[data-push-only]')) row.hidden = !RIBBI.push?.configured;
         const supported = 'Notification' in window;
         const permission = supported ? Notification.permission : 'unsupported';
-        const message = !RIBBI.push.configured ? '' : !supported ? STRINGS.notificationsUnsupported : permission === 'denied' ? STRINGS.notificationsDenied : '';
+        const message = !RIBBI.push?.configured ? '' : !supported ? STRINGS.notificationsUnsupported : permission === 'denied' ? STRINGS.notificationsDenied : '';
         for (const input of inputs('notifications')) {
             input.disabled = !supported || permission === 'denied';
-            input.checked = RIBBI.push.active;
+            input.checked = Boolean(RIBBI.push?.active);
         }
         for (const status of document.querySelectorAll('[data-notifications-status]')) {
             status.textContent = message;
@@ -180,11 +180,11 @@
     }
 
     function renderInstall() {
-        const installed = RIBBI.install.standalone;
+        const installed = Boolean(RIBBI.install?.standalone);
         for (const row of document.querySelectorAll('[data-pwa-only]')) row.hidden = !installed;
         for (const row of document.querySelectorAll('[data-web-only]')) row.hidden = installed;
         // The install offer (notices.js) can be put off for 30 days; this row stays while the browser can install.
-        for (const row of document.querySelectorAll('[data-install-row]')) row.hidden = installed || !(RIBBI.install.available || RIBBI.install.ios);
+        for (const row of document.querySelectorAll('[data-install-row]')) row.hidden = installed || !(RIBBI.install?.available || RIBBI.install?.ios);
     }
 
     // Chromium installs from its own dialog; iPhone and iPad only have the Add to Home Screen steps.
@@ -205,7 +205,7 @@
     }
 
     function renderMode() {
-        setText('[data-display-label]', RIBBI.install.standalone ? STRINGS.modeApp : STRINGS.modeBrowser);
+        setText('[data-display-label]', RIBBI.install?.standalone ? STRINGS.modeApp : STRINGS.modeBrowser);
     }
 
     function renderOffline() {
@@ -233,16 +233,16 @@
 
     async function setNotifications(enabled) {
         await (enabled ? RIBBI.push.request() : RIBBI.push.disable());
-        RIBBI.notices.renderPush();
+        RIBBI.notices?.renderPush();
     }
 
     function onChange(event) {
         const input = event.target;
         if (input.name === 'language') RIBBI.i18n.set(input.value);
         else if (input.name === 'theme') RIBBI.theme.set(input.value);
-        else if (input.name === 'whatsapp-button') RIBBI.whatsappButton.setHidden(!input.checked);
-        else if (input.name === 'analytics') RIBBI.consent.set(input.checked ? 'granted' : 'denied');
-        else if (input.name === 'notifications') setNotifications(input.checked).catch(() => RIBBI.notices.renderPush());
+        else if (input.name === 'whatsapp-button') RIBBI.whatsappButton?.setHidden(!input.checked);
+        else if (input.name === 'analytics') RIBBI.consent?.set(input.checked ? 'granted' : 'denied');
+        else if (input.name === 'notifications') setNotifications(input.checked).catch(() => RIBBI.notices?.renderPush());
     }
 
     function onClick(event) {
@@ -272,6 +272,11 @@
     RIBBI.register('component:settings-panel', {
         init(app) {
             for (const panel of document.querySelectorAll('[data-settings-panel]')) panel.innerHTML = form(Boolean(panel.closest('.settings-page')));
+            // Wired before the renders: a content blocker can drop analytics, push or WhatsApp,
+            // and the popover, theme and language must keep working without them.
+            initPopover();
+            document.addEventListener('click', onClick);
+            document.addEventListener('change', onChange);
             renderTheme();
             renderLanguage();
             renderWhatsapp();
@@ -281,9 +286,6 @@
             renderNetwork();
             renderMode();
             renderOffline();
-            initPopover();
-            document.addEventListener('click', onClick);
-            document.addEventListener('change', onChange);
             app.on('theme-change', renderTheme);
             app.on('language-change', renderLanguage);
             app.on('whatsapp-change', renderWhatsapp);

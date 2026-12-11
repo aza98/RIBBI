@@ -6,7 +6,7 @@
 (function(scope) {
     'use strict';
     scope.RIBBI_RELEASE = Object.freeze({
-        version: '1.0.0',
+        version: '1.0.1',
         date: '2026-12-10'
     })
 })(self)
