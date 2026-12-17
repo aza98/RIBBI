@@ -363,3 +363,10 @@ Version 1.0.1. A content blocker that dropped `analytics.js`, `push.js`, `whatsa
 popover and the theme did not change. The panel now wires its controls first and treats those modules
 as optional. Reproduced and checked in headless Chrome by blocking each script; the cause on the
 reporting device is not confirmed.
+
+## Missions on the map and Monterrey photo — 2026-12-17
+
+Version 1.0.2. Panamá, Santo Domingo, Sevilla, San José de la Rinconada and Revolución (Houston) carry
+`"kind": "mission"` in `churches.json`: missionary pin, badge, filter and count, with their church card
+data kept (21 churches, 7 missionaries). Home's Monterrey photo was replaced. Counts and missionary cards
+checked in headless Chrome on a local server; English, the light theme and installed mode not tested.

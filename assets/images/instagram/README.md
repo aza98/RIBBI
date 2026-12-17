@@ -2,7 +2,7 @@
 
 Local snapshots of owner-selected posts (the post image as published in `og:image`, 640×640 center crop), retrieved 2026-10-19. Used by index.html; each tile links to its church card in Iglesias, and the post links below are kept as the source record.
 
-- `monterrey.webp`: https://www.instagram.com/p/DdW1QoklpiI/ (September 16, 2026)
+- `monterrey.webp`: https://www.instagram.com/p/DfAoxJnGo8k/ (carousel photo 3, supplied by the owner on December 17, 2026; 1080×1080 crop at x=450, resized to 640×640)
 - `acapulco.webp`: https://www.instagram.com/p/DdU8z6qlavv/ (September 15, 2026)
 - `cuautla.webp`: https://www.instagram.com/p/C_luzhBSN8U/ (September 6, 2024)
 - `panama.webp`: https://www.instagram.com/p/DQXpgJbkVaM/ (October 28, 2025)

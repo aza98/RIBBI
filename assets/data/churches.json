@@ -79,6 +79,7 @@
   },
   {
     "id": "panama",
+    "kind": "mission",
     "name": "Iglesia Bautista de Panamá",
     "pastor": "Eugenio Arreola",
     "pastorPhoto": "assets/images/pastors/eugenio-arreola.webp",
@@ -235,6 +236,7 @@
   },
   {
     "id": "santo-domingo",
+    "kind": "mission",
     "name": "Iglesia Bautista de Santo Domingo",
     "pastor": "Daniel Barbosa",
     "pastorPhoto": "assets/images/pastors/daniel-barbosa.webp",
@@ -596,6 +598,7 @@
   },
   {
     "id": "sevilla",
+    "kind": "mission",
     "name": "Esperanza Sevilla",
     "pastor": "Joel Zamarrón",
     "pastorPhoto": null,
@@ -622,6 +625,7 @@
   },
   {
     "id": "san-jose-rinconada",
+    "kind": "mission",
     "name": "Esperanza San José",
     "pastor": "Josué Zamarrón",
     "pastorPhoto": null,
@@ -648,6 +652,7 @@
   },
   {
     "id": "revolucion-houston",
+    "kind": "mission",
     "name": "Iglesia Bautista Revolución (Houston)",
     "pastor": "Pablo Gómez Villanueva",
     "pastorPhoto": "assets/images/pastors/pablo-gomez.webp",

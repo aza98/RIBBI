@@ -9,7 +9,7 @@
         const hint = document.getElementById('home-church-hint');
         try {
             const churches = await RIBBI.churches.list();
-            const count = RIBBI.churches.countLabel(churches.length);
+            const count = RIBBI.churches.countLabel(RIBBI.churches.countChurches(churches));
             document.getElementById('home-proof-churches').textContent = count;
             const result = RIBBI.churchMap.render(container, churches, function(id) {
                 location.href = 'pages/churches.html#church-' + encodeURIComponent(id)
@@ -21,7 +21,7 @@
                 result.map.on('click', function() {
                     location.href = 'pages/churches.html'
                 });
-                hint.innerHTML = '<i class="fa-solid fa-church" aria-hidden="true"></i><span aria-hidden="true">' + churches.length + '</span><span class="visually-hidden">' + count + '</span>';
+                hint.innerHTML = '<i class="fa-solid fa-church" aria-hidden="true"></i><span aria-hidden="true">' + RIBBI.churches.countChurches(churches) + '</span><span class="visually-hidden">' + count + '</span>';
                 hint.hidden = !1
             }
         } catch {

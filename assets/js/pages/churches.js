@@ -189,9 +189,11 @@
         // A family's first contact (WhatsApp, else a call) gets a labeled button; the rest stay as icons.
         const talk = whatsapp ? { href: whatsapp, icon: 'fa-brands fa-whatsapp', label: CHURCH_STRINGS.whatsapp, external: true } : phone ? { href: phone, icon: 'fa-solid fa-phone', label: CHURCH_STRINGS.call } : null;
         const contacts = renderContactLink(getSafeUrl(church.facebook), 'fa-brands fa-facebook', CHURCH_STRINGS.facebook) + renderContactLink(getSafeUrl(church.instagram), 'fa-brands fa-instagram', CHURCH_STRINGS.instagram) + renderContactLink(getSafeUrl(church.youtube), 'fa-brands fa-youtube', CHURCH_STRINGS.youtube) + renderContactLink(getSafeUrl(church.bible), 'fa-solid fa-book-bible', CHURCH_STRINGS.bible) + renderContactLink(getSafeUrl(church.spotify), 'fa-brands fa-spotify', CHURCH_STRINGS.spotify) + renderContactLink(getSafeUrl(church.linktree), 'fa-brands fa-linktree', CHURCH_STRINGS.linktree) + (talk && talk.href === whatsapp ? '' : renderContactLink(whatsapp, 'fa-brands fa-whatsapp', CHURCH_STRINGS.whatsapp)) + (talk && talk.href === phone ? '' : renderContactLink(phone, 'fa-solid fa-phone', CHURCH_STRINGS.call)) + renderContactLink(email, 'fa-solid fa-envelope', CHURCH_STRINGS.email) + renderContactLink(getSafeUrl(church.website), 'fa-solid fa-globe', CHURCH_STRINGS.website);
+        const mission = church.kind === 'mission';
         return `
-      <li class="church-card" id="church-${RIBBI.escapeHtml(church.id)}" data-church-id="${RIBBI.escapeHtml(church.id)}">
-        ${renderCover(church.photo, 'fa-church')}
+      <li class="church-card${mission ? ' church-card--mission' : ''}"${mission ? ' data-kind="mission"' : ''} id="church-${RIBBI.escapeHtml(church.id)}" data-church-id="${RIBBI.escapeHtml(church.id)}">
+        ${renderCover(church.photo, mission ? 'fa-earth-americas' : 'fa-church')}
+        ${mission ? `<span class="church-card__badge"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i>${CHURCH_STRINGS.missionary}</span>` : ''}
         ${renderChurchTitle(church)}
         ${church.city ? `<p class="church-card__place">${RIBBI.escapeHtml(church.city)}</p>` : ''}
         ${church.pastorPhoto ? `<p class="church-card__detail church-card__pastor"><img src="${RIBBI.escapeHtml(church.pastorPhoto)}" alt="" width="40" height="40" loading="lazy"><span><span class="visually-hidden">${CHURCH_STRINGS.pastor}:</span>${RIBBI.escapeHtml(church.pastor)}</span></p>` : renderChurchDetail('fa-solid fa-user', CHURCH_STRINGS.pastor, church.pastor)}
@@ -395,7 +397,7 @@
             document.getElementById('church-map').hidden = !0
         }
         layout.classList.toggle('church-finder__layout--list-only', !churchMap);
-        document.getElementById('church-status').textContent = missions.length ? CHURCH_STRINGS.count2(churches.length, missions.length) : churchMap ? CHURCH_STRINGS.count(churches.length, Object.keys(churchMarkers).length) : RIBBI.churches.countLabel(churches.length) + ' · ' + CHURCH_STRINGS.mapUnavailable;
+        document.getElementById('church-status').textContent = missions.length ? CHURCH_STRINGS.count2(RIBBI.churches.countChurches(churches), missions.length + churches.length - RIBBI.churches.countChurches(churches)) : churchMap ? CHURCH_STRINGS.count(churches.length, Object.keys(churchMarkers).length) : RIBBI.churches.countLabel(churches.length) + ' · ' + CHURCH_STRINGS.mapUnavailable;
         for (const button of list.querySelectorAll('.church-card__locate')) {
             button.hidden = !churchMap
         }
