@@ -18,5 +18,25 @@
     "since": "Noviembre 2024",
     "location": { "lat": -33.8688, "lng": 151.2093 },
     "image": null
+  },
+  {
+    "id": "belenguer",
+    "family": "Belenguer Puente",
+    "name": "Familia Belenguer Puente",
+    "country": "Sevilla, España",
+    "continent": "Europa",
+    "since": "Diciembre 2025",
+    "location": { "lat": 37.4046, "lng": -6.0083 },
+    "image": null
+  },
+  {
+    "id": "chaires",
+    "family": null,
+    "name": "Yeni Chaires Rodríguez",
+    "country": "Sevilla, España",
+    "continent": "Europa",
+    "since": "2026",
+    "location": { "lat": 37.3726, "lng": -5.9603 },
+    "image": null
   }
 ]

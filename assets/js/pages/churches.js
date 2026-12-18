@@ -103,14 +103,17 @@
     `
     }
 
+    // A mission church is both; only records from missionaries.json (`mision-` ids) are not churches.
+    const inFilter = (id, kind) => kind === 'all' || (kind === 'mission' ? churchKinds[id] === 'mission' : !id.startsWith('mision-'));
+
     function applyDirectoryFilter(kind) {
         for (const card of document.querySelectorAll('.church-card')) {
-            card.hidden = kind !== 'all' && (card.dataset.kind || 'church') !== kind
+            card.hidden = !inFilter(card.dataset.churchId, kind)
         }
         if (churchCluster) {
             const visible = [];
             for (const id of Object.keys(churchMarkers)) {
-                const show = kind === 'all' || churchKinds[id] === kind;
+                const show = inFilter(id, kind);
                 const host = churchKinds[id] === 'mission' ? churchMap : churchCluster;
                 if (show && !host.hasLayer(churchMarkers[id])) {
                     host.addLayer(churchMarkers[id])
@@ -397,7 +400,7 @@
             document.getElementById('church-map').hidden = !0
         }
         layout.classList.toggle('church-finder__layout--list-only', !churchMap);
-        document.getElementById('church-status').textContent = missions.length ? CHURCH_STRINGS.count2(RIBBI.churches.countChurches(churches), missions.length + churches.length - RIBBI.churches.countChurches(churches)) : churchMap ? CHURCH_STRINGS.count(churches.length, Object.keys(churchMarkers).length) : RIBBI.churches.countLabel(churches.length) + ' · ' + CHURCH_STRINGS.mapUnavailable;
+        document.getElementById('church-status').textContent = missions.length ? CHURCH_STRINGS.count2(churches.length, missions.length + churches.filter((church) => church.kind === 'mission').length) : churchMap ? CHURCH_STRINGS.count(churches.length, Object.keys(churchMarkers).length) : RIBBI.churches.countLabel(churches.length) + ' · ' + CHURCH_STRINGS.mapUnavailable;
         for (const button of list.querySelectorAll('.church-card__locate')) {
             button.hidden = !churchMap
         }

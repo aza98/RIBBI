@@ -262,7 +262,9 @@
     }
     async function showChurchCount() {
         try {
-            document.getElementById('story-count').textContent = RIBBI.churches.countLabel((await RIBBI.churches.list()).length)
+            const [churches, missionaries] = await Promise.all([RIBBI.churches.list(), RIBBI.churches.missionaries()]);
+            const missions = missionaries.length + churches.filter((church) => church.kind === 'mission').length;
+            document.getElementById('story-count').textContent = `${RIBBI.churches.countLabel(churches.length)} · ${missions} misioneros`
         } catch {}
     }
     RIBBI.register('page:network', {

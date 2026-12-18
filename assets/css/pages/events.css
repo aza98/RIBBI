@@ -14,15 +14,18 @@
 .head h1 { margin: 0; font: 700 clamp(2.5rem, 6vw, 4.5rem)/.95 'League Spartan', sans-serif; letter-spacing: -.035em; text-wrap: balance }
 .head h1 span { color: var(--color-brand-strong) }
 .head p { max-width: 36rem; margin: 1rem 0 0; color: var(--color-text-secondary); font-size: 1.0625rem }
+/* Jump strip: one row per event with aligned columns (name · edition over date · arrow), so the
+   eye compares the three in one scan; three tiles from 720px. The whole row is the target. */
 .jump { display: grid; gap: .5rem; margin: 2rem 0 0; padding: 0; list-style: none }
-.jump a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .25rem .625rem; min-height: 44px; padding: .625rem 1rem; border-radius: .875rem; color: #fff; text-decoration: none; transition: transform var(--motion-fast) var(--ease-spring) }
-.jump a span { justify-self: end; text-align: right }
-@media (min-width: 480px) { .jump { grid-template-columns: repeat(3, 1fr) } .jump a { grid-template-columns: 1fr auto; padding: .75rem 1rem } .jump a span { grid-column: 1; justify-self: start; text-align: left } .jump a i { grid-column: 2; grid-row: 1 / span 2 } }
-.jump a i { font-size: .875rem; opacity: .8; transition: transform var(--motion-fast) var(--ease-spring) }
-.jump a:hover i { transform: translateY(2px); opacity: 1 }
+.jump a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2.25rem; align-items: center; gap: .875rem; min-height: 4.25rem; padding: .625rem .75rem .625rem 1.125rem; border-radius: 1rem; color: #fff; text-decoration: none; transition: transform var(--motion-fast) var(--ease-spring) }
+.jump b { font: 700 1.25rem/1 'League Spartan', sans-serif; letter-spacing: .02em; white-space: nowrap }
+.jump__meta { display: grid; gap: .125rem; line-height: 1.25 }
+.jump__meta span { font-size: .875rem; font-weight: 600; overflow-wrap: normal; hyphens: auto }
+.jump__meta small { font-size: .75rem; opacity: .8 }
+.jump a i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); font-size: .8125rem; transition: transform var(--motion-fast) var(--ease-spring) }
 .jump a:hover { transform: translateY(-2px) }
-.jump b { font: 700 1.125rem/1 'League Spartan', sans-serif; letter-spacing: .02em }
-.jump span { font-size: .75rem; opacity: .85 }
+.jump a:hover i { transform: translateY(2px) }
+@media (min-width: 720px) { .jump { grid-template-columns: repeat(3, 1fr) } .jump a { grid-template-columns: minmax(0, 1fr) 2.25rem; grid-template-rows: auto auto; align-items: end; row-gap: .625rem; min-height: 6.5rem; padding: 1rem 1rem 1rem 1.25rem } .jump b { grid-column: 1; align-self: start } .jump__meta { grid-column: 1 } .jump a i { grid-column: 2; grid-row: 1 / span 2; align-self: end } }
 .jump .j-ejes { background: var(--ejes); color: var(--ejes-ink) }
 .jump .j-escape { background: var(--escape); color: var(--escape-ink) }
 .jump .j-cima { background: var(--cima) }

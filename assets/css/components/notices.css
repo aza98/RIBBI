@@ -1,5 +1,5 @@
 /*
- * Analytics consent card (floating), the install and push offers (the same card, in the page
+ * Analytics consent card and install offer (floating), the push offer (the same card, in the page
  * flow) and the update and offline toasts.
  */
 .consent,
@@ -108,5 +108,162 @@
 
   .consent__actions {
     grid-auto-columns: auto
+  }
+}
+
+/* Install offer: floating card with art, title and a close button (components/notices.js). */
+.install-card {
+  max-width: 26rem;
+  padding: 1.125rem 1.125rem 1rem
+}
+
+.install-card__close {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 1.125rem;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
+}
+
+.install-card__close:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text-primary)
+}
+
+.install-card__body {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 2rem
+}
+
+.install-card__art {
+  width: 100%;
+  height: auto
+}
+
+.install-card__title {
+  margin: 0 0 .25rem;
+  font: 700 1.25rem/1.1 'League Spartan', sans-serif;
+  color: var(--color-text-primary)
+}
+
+.install-card .install-card__body p {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: .9375rem
+}
+
+.install-card .install-card__body p strong {
+  color: var(--color-text-primary)
+}
+
+.install-card .consent__actions {
+  grid-auto-columns: 1fr
+}
+
+.install-card .consent__actions i {
+  margin-right: .5rem
+}
+
+.install-art__ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-brand) 45%, transparent);
+  stroke-width: 1.5
+}
+
+.install-art__ground {
+  fill: color-mix(in srgb, var(--color-brand) 12%, transparent)
+}
+
+.install-art__shadow {
+  fill: rgb(var(--color-shadow-rgb) / .18)
+}
+
+.install-art__phone {
+  fill: var(--color-surface);
+  stroke: var(--color-text-primary);
+  stroke-width: 2
+}
+
+.install-art__screen {
+  fill: color-mix(in srgb, var(--color-brand) 22%, transparent)
+}
+
+.install-art__arrow {
+  fill: var(--color-brand-strong)
+}
+
+.install-art__line {
+  fill: var(--color-border)
+}
+
+.install-art__spark {
+  fill: var(--color-accent)
+}
+
+/* Floats in one column at every width (the base card turns into a row from 768px). */
+@media (min-width:768px) {
+  .install-card {
+    grid-template-columns: 1fr;
+    gap: .875rem;
+    padding: 1.125rem 1.125rem 1rem
+  }
+}
+
+/* The closed install card, folded into a floating button at the bottom left, clear of WhatsApp's (Fitts: one large target). */
+.install-fab {
+  position: fixed;
+  z-index: 20;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: calc(max(var(--tabbar-clearance), env(safe-area-inset-bottom)) + 1rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;
+  padding: 0 1.125rem 0 1rem;
+  border: 1px solid var(--color-nav-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  color: var(--color-text-primary);
+  font-size: .9375rem;
+  font-weight: 600;
+  transition: opacity var(--motion-base) var(--ease-standard), translate var(--motion-base) var(--ease-spring), transform var(--motion-fast) var(--ease-spring)
+}
+
+.install-fab i {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-left: -.5rem;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: .875rem
+}
+
+.install-fab:hover {
+  transform: translateY(-2px)
+}
+
+.install-fab:active {
+  transform: scale(.96)
+}
+
+@starting-style {
+  .install-fab {
+    opacity: 0;
+    translate: 0 1rem
   }
 }

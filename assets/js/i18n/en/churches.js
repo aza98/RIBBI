@@ -6,6 +6,7 @@
 
   RIBBI.i18n.add('en', {
     texts: {
+      "Nuestros 9 misioneros: Arreola, Barbosa, Danka, Gómez, Brown Karam, Zamarrón Carmona, Zamarrón López, Belenguer y Yeni Chaires.": "Our 9 missionaries: Arreola, Barbosa, Danka, Gómez, Brown Karam, Zamarrón Carmona, Zamarrón López, Belenguer and Yeni Chaires.",
       "Iglesias · RIBBI": "Churches · RIBBI",
       "Encuentra una iglesia": "Find a church",
       "Directorio de iglesias": "Churches directory",

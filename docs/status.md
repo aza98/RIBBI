@@ -370,3 +370,28 @@ Version 1.0.2. Panamá, Santo Domingo, Sevilla, San José de la Rinconada and Re
 `"kind": "mission"` in `churches.json`: missionary pin, badge, filter and count, with their church card
 data kept (21 churches, 7 missionaries). Home's Monterrey photo was replaced. Counts and missionary cards
 checked in headless Chrome on a local server; English, the light theme and installed mode not tested.
+
+## 28 churches, 9 missionaries — 2026-12-18
+
+Arteaga and Tulancingo added with no data (no pin). Belenguer Puente and Yeni Chaires added to
+`missionaries.json` from https://www.ibmty.com/ (no photos); "Danka" is taken to be the Slovakia record.
+The five mission churches count in both totals. Iglesias names the 9 missionaries in a hard-coded line.
+Acts 1:8 is KJV in English and both languages name the version.
+
+## Install card, tab bar, event jump and Instagram buttons — 2026-12-18
+
+- The install offer floats (like the analytics card, which it waits for) with art, title, a close
+  button (also Escape) and one action; «Ahora no» still pauses it 30 days.
+- The tab bar's current-page indicator is a 2.5rem circle instead of a pill.
+- Eventos' jump strip shows three tall tiles side by side at every width (Spanish hyphenation).
+- EJES and ESCAPE keep one Instagram button each, the media cover, which names the account; «Seguir»
+  is gone and the caption link shows only without JavaScript, when the cover cannot.
+- Evidence: headless Chrome at 320, 360 and 390px, light and dark. Not tested: the iPhone variant of the
+  card on a real device, the English overlay of the new strings in a browser, installed mode on a device.
+- Follow-up the same day: closing the install card (X, Escape or «Entendido») folds it into an «Instalar app»
+  floating button at the bottom left (WhatsApp's is at the right) for the 30-day pause; it installs on tap,
+  or reopens the steps on iPhone/iPad. The jump strip became one aligned row per event (name · edition over
+  date · round arrow) below 720px, three tiles from there. «El Saucillo» moved under the Instagram post.
+  Checked in headless Chrome at 320, 390 and 1024px, light and dark.
+
+Version 1.1.0 includes the 2026-12-18 entries above.

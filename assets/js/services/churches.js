@@ -4,8 +4,8 @@
  * pages in subfolders can use them as they are.
  * Missionaries share the church shape (id, name, location) so the map and cards treat
  * them alike; `kind: 'mission'` tells them apart. A record in churches.json may carry
- * `kind: 'mission'` too: it keeps its church card but shows and counts as a missionary.
- * RIBBI.churches { list(), missionaries(), countChurches(records), countLabel(total) }.
+ * `kind: 'mission'` too: it keeps its church card and counts as both a church and a missionary.
+ * RIBBI.churches { list(), missionaries(), countLabel(total) }.
  */
 (function(RIBBI) {
     'use strict';
@@ -33,9 +33,6 @@
                 id: `mision-${missionary.id}`,
                 kind: 'mission'
             }));
-        },
-        countChurches(records) {
-            return records.filter((record) => record.kind !== 'mission').length;
         },
         countLabel(total) {
             return `${total} iglesias`;

@@ -95,7 +95,7 @@ root. Every church shares one shape; missing values are `null`: `id` (unique slu
 country code), `phone`, `email`, `website`, `address`, `city`, `location {lat, lng}`,
 `mapsUrl`, `facebook`, `instagram`, `youtube`, `linktree`, `bible`, `spotify`.
 Missionaries share `id`, `name` and `location` and get `kind: 'mission'`; a church record with
-`"kind": "mission"` keeps its church fields but gets the missionary pin, badge, filter and count. Cards omit null
+`"kind": "mission"` keeps its church fields but gets the missionary pin and badge and counts as both a church and a missionary. Cards omit null
 fields; churches without location appear only in the list; card URLs accept http(s) only.
 If the map fails, the list stays usable. `tools/verify.mjs` checks ids, names, locations
 and image paths.
