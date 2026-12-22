@@ -14,23 +14,27 @@
             navigator.serviceWorker.addEventListener('controllerchange', () => {
                 if (accepted) location.reload();
             });
-            const offer = (worker) => app.notices.showUpdate(() => {
-                accepted = !0;
-                worker.postMessage({
-                    type: 'SKIP_WAITING'
-                })
-            });
             app.on('pwa:registered', ({
                 detail: registration
             }) => {
-                const hasController = () => Boolean(navigator.serviceWorker.controller);
-                if (registration.waiting && hasController()) offer(registration.waiting);
-                registration.addEventListener('updatefound', () => {
-                    const worker = registration.installing;
-                    worker.addEventListener('statechange', () => {
-                        if (worker.state === 'installed' && hasController()) offer(worker);
+                // Read on the tap: since the toast opened, a newer release may have replaced that worker,
+                // or another tab may have applied it already.
+                const accept = () => {
+                    if (!registration.waiting) return location.reload();
+                    accepted = !0;
+                    registration.waiting.postMessage({
+                        type: 'SKIP_WAITING'
                     })
+                };
+                const offer = () => {
+                    if (registration.waiting && navigator.serviceWorker.controller) app.notices.showUpdate(accept)
+                };
+                offer();
+                registration.addEventListener('updatefound', () => {
+                    registration.installing.addEventListener('statechange', offer)
                 });
+                // The offline toast takes the same place, so the offer waits until it leaves.
+                window.addEventListener('online', offer);
                 document.addEventListener('visibilitychange', () => {
                     if (document.visibilityState === 'visible' && navigator.onLine) registration.update().catch(() => {})
                 })

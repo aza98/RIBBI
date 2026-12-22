@@ -26,15 +26,14 @@
         linktree: 'Linktree',
         bible: 'Bible.com',
         spotify: 'Spotify',
-        filters: 'Filtrar el directorio',
-        all: 'Todos',
-        churches: 'Iglesias',
-        missionaries: 'Misioneros',
         missionary: 'Misionero',
         missionaryFamily: 'Familia',
         since: 'Desde',
         count2: function(churches, missionaries) {
             return RIBBI.churches.countLabel(churches) + ' · ' + missionaries + (missionaries === 1 ? ' misionero' : ' misioneros')
+        },
+        missionaries: function(names) {
+            return 'Nuestros ' + names.length + ' misioneros: ' + new Intl.ListFormat('es').format(names) + '.'
         },
         position: function(current, total) {
             return current + ' de ' + total
@@ -232,10 +231,13 @@
             churchMap.setView(churchMarkers[id].getLatLng(), 15, {
                 animate: behavior === 'smooth'
             });
-            churchMap.getContainer().scrollIntoView({
-                behavior: behavior,
-                block: 'nearest'
-            })
+            // Only the card's own pin button asks for the map; a picked or linked church must stay on its card.
+            if (source === 'list') {
+                churchMap.getContainer().scrollIntoView({
+                    behavior: behavior,
+                    block: 'nearest'
+                })
+            }
         }
     }
 
@@ -400,7 +402,8 @@
             document.getElementById('church-map').hidden = !0
         }
         layout.classList.toggle('church-finder__layout--list-only', !churchMap);
-        document.getElementById('church-status').textContent = missions.length ? CHURCH_STRINGS.count2(churches.length, missions.length + churches.filter((church) => church.kind === 'mission').length) : churchMap ? CHURCH_STRINGS.count(churches.length, Object.keys(churchMarkers).length) : RIBBI.churches.countLabel(churches.length) + ' · ' + CHURCH_STRINGS.mapUnavailable;
+        const missionaries = churches.filter((church) => church.kind === 'mission').map((church) => church.pastor || church.name).concat(missions.map((mission) => mission.family || mission.name));
+        document.getElementById('church-status').textContent = !churchMap ? RIBBI.churches.countLabel(churches.length) + ' · ' + CHURCH_STRINGS.mapUnavailable : missions.length ? CHURCH_STRINGS.count2(churches.length, missionaries.length) : CHURCH_STRINGS.count(churches.length, Object.keys(churchMarkers).length);
         for (const button of list.querySelectorAll('.church-card__locate')) {
             button.hidden = !churchMap
         }
@@ -410,7 +413,10 @@
             initJump(churches)
         }
         if (missions.length) {
-            initDirectoryFilter()
+            initDirectoryFilter();
+            const note = document.getElementById('church-missionaries');
+            note.textContent = CHURCH_STRINGS.missionaries(missionaries);
+            note.hidden = !1
         }
         const linkedChurch = churches.find(function(church) {
             return location.hash === '#church-' + encodeURIComponent(church.id)

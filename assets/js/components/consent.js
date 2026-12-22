@@ -51,12 +51,13 @@
             const banner = card('consent', STRINGS.title, 'fa-cookie-bite', text, 'consent', ['denied', STRINGS.reject], ['granted', STRINGS.accept]);
             banner.addEventListener('click', (event) => {
                 const choice = event.target.closest('[data-consent]');
-                if (choice) {
-                    set(choice.dataset.consent);
-                    banner.remove();
-                    RIBBI.notices.renderPush();
-                    RIBBI.notices.renderInstall();
-                }
+                if (choice) set(choice.dataset.consent);
+            });
+            // The switch under the gear answers the same question.
+            app.on('consent-change', () => {
+                banner.remove();
+                RIBBI.notices.renderPush();
+                RIBBI.notices.renderInstall();
             });
             document.body.appendChild(banner);
         }

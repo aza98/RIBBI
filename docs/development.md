@@ -28,8 +28,8 @@ node tools/verify.mjs --write-precache  # rebuilds service-worker/precache-manif
 node tools/verify.mjs --write-hashes    # updates vendor/vendor.json hashes (deliberate vendor updates only)
 ```
 
-`tools/verify.mjs` is byte-identical in RIBBI and IBMty; project settings and checks live
-in `tools/verify.project.mjs`. It checks:
+`tools/verify.mjs` is shared with IBMty (its copy also accepts folders in `extra`): carry a fix in
+one to the other. Project settings and checks live in `tools/verify.project.mjs`. It checks:
 
 - the vendor inventory: declared files, licenses, sha384 integrity, no undeclared files;
 - local references with exact letter case in HTML, CSS `url()`, path strings in JS,
@@ -68,9 +68,10 @@ browser and installed mode) and record browser, sizes and results.
    separately.
 4. Serve over HTTPS with relative paths and the worker at the site root (a sub-path works).
    `.htaccess` (Apache) redirects to `https://www.ribbi.org`, hides dotfiles, compresses
-   text and sets security headers with a report-only CSP; another server needs the same
-   rules in its own configuration. Check installation, update, offline recovery and the
-   browser console (CSP reports) after publishing.
+   text, makes browsers ask before reusing a stored file (`Cache-Control: no-cache`, no ETag) so
+   corrections show on the next visit, and sets security headers with a report-only CSP; another
+   server needs the same rules in its own configuration. Check installation, update, offline
+   recovery and the browser console (CSP reports) after publishing.
 5. Indexing is off: `robots.txt` disallows everything and public pages carry
    `noindex, nofollow`. To open the site to search engines, change both (the app screens
    `app/splash.html`, `app/offline.html` and `app/settings.html` keep `noindex`).
@@ -84,8 +85,10 @@ Every push to `main` runs [deploy.yml](../.github/workflows/deploy.yml): the ver
 a check of its contents and an `lftp` upload. It needs the repository secrets `FTP_SERVER`,
 `FTP_USERNAME` and `FTP_PASSWORD` and the repository variable `FTP_SERVER_DIR` (remote folder ending
 in `/`); never commit them. While `FTP_SERVER_DIR` is empty nothing is uploaded. Files are added or
-updated only: remove deleted files from the server by hand. After setting the values, push again or
-use «Re-run all jobs» in the Actions tab.
+updated only: remove deleted files from the server by hand. The upload runs in two passes: the site
+first, then `sw.js` and `service-worker/`, and only if the first pass finished. Keep that order: a
+worker that arrives before the files it lists stores the old ones as the new release. After setting
+the values, push again or use «Re-run all jobs» in the Actions tab.
 
 ## Agent skills
 

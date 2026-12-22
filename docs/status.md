@@ -10,9 +10,9 @@ confirms a deployment. The declared version is in [version.js](../assets/js/core
 | --- | --- |
 | Pages | Inicio, Conexión, Iglesias, Eventos, Privacidad; app screens splash, offline and settings ([architecture](architecture.md)) |
 | Shared interface | Theme (light, dark, automatic), Spanish/English, navigation for browser and installed app, settings popover, footer, WhatsApp button, notices |
-| Church finder | 26 churches and missionary records from `assets/data/`, clustered map, filter, card navigation, `#church-<id>` links |
+| Church finder | 28 churches and missionary records from `assets/data/`, clustered map, filter, card navigation, `#church-<id>` links |
 | Events | CIMA 2026 recap (photo gallery, speakers, playlist), EJES and ESCAPE with countdowns and Instagram embeds loaded on request |
-| Integrations | GA4 consent banner and switch (measurement ID set on 2026-11-27; collection in Analytics not tested); OneSignal push with opt-in card and bell in the installed app (App ID set on 2026-11-27; real delivery not tested) |
+| Integrations | GA4 consent banner and switch (measurement ID set on 2026-11-27; collection in Analytics not tested); OneSignal push with opt-in card in the installed app (App ID set on 2026-11-27; real delivery not tested) |
 | Privacy | Privacy notice under the 2025 federal law (`pages/privacy.html`), linked from the footer, settings and the cookie notice; ARCO email from `privacy.arcoEmail` |
 | PWA | Registration, generated precache, offline redirect, update prompt, install guidance, cached viewed map tiles |
 
@@ -27,9 +27,9 @@ This describes implementation, not a full functional test.
 | Before publishing | Legal review of the privacy notice (text, purposes split into necessary/additional, transfer clause, minors, directory of churches and missionaries) | Drafted on 2026-10-30 from the law text; not reviewed by a lawyer. Controller is Iglesia Bautista de Monterrey, A.R. (owner decision) |
 | Before publishing | Confirm permission of the pastors and missionaries published in the directory | `assets/data/churches.json`, `missionaries.json`; the notice offers ARCO correction/removal but does not claim their authorization |
 | Before publishing | Review the English texts | Written during the pairing (2026-10-24); pending owner review |
-| Owner decision | Church `zumpango` has no location (listed, no map pin) | Verifier warning |
+| Owner decision | Churches `zumpango`, `arteaga` and `tulancingo` have no location (listed, no map pin) | Verifier warnings |
 | Before claiming support | Test Safari/iOS, Firefox and installed mode on real devices | Only Chromium (headless) was exercised |
-| After the first upload | Check the response headers, the HTTPS redirect and the browser console for CSP reports; then switch `Content-Security-Policy-Report-Only` to `Content-Security-Policy` in `.htaccess`, adding the GA4 hosts if analytics is enabled | `.htaccess` was written from the code, never served |
+| After the first upload | Check the response headers, the HTTPS redirect and the browser console for CSP reports; then switch `Content-Security-Policy-Report-Only` to `Content-Security-Policy` in `.htaccess`, adding the GA4 hosts if analytics is enabled | `.htaccess` was written from the code; served only by a local Apache 2.4 so far (2026-12-22) |
 | At launch | Allow indexing: `robots.txt` and the `noindex` meta of the public pages; add `canonical`, `og:url` and `og:image` with absolute URLs on `https://www.ribbi.org/` | Indexing is off on purpose ([development](development.md#publishing)) |
 | Before publishing | Hosting for RIBBI: set the SFTP secrets and `FTP_SERVER_DIR` in the repository | [deploy.yml](../.github/workflows/deploy.yml) added on 2026-12-10; never run |
 | Before publishing | GA4 and OneSignal (ids set in [config.js](../assets/js/core/config.js) on 2026-11-27): on a staging copy at the production URL, subscribe and unsubscribe on Chrome/Android and on an installed iPhone, send a test notification, see the visit in GA4 reports, check that the console shows no CSP reports | Code ready (GA4 with Consent Mode, OneSignal v16); only exercised with OneSignal stubbed or blocked |
@@ -395,3 +395,50 @@ Acts 1:8 is KJV in English and both languages name the version.
   Checked in headless Chrome at 320, 390 and 1024px, light and dark.
 
 Version 1.1.0 includes the 2026-12-18 entries above.
+
+## Review fixes — 2026-12-22
+
+Version 1.1.1 includes the entries below. Committed, not published yet.
+
+- Server: `.htaccess` sends `Cache-Control: no-cache` and no ETag, so a corrected record shows on the next
+  visit; the SFTP upload sends the worker last ([development](development.md#sftp-deployment)).
+- Privacy: the gear popover has the «Estadísticas de uso» switch; the notice uses that name and carries this date.
+- Updates: «Actualizar» works after two releases in a row, after updating in another tab and after opening offline.
+- Iglesias: nothing jumps while the list loads (CLS 0.53 → 0, phone size on emulated slow 4G); a picked or linked church stays
+  on its card; WhatsApp no longer covers the arrows; a map that fails is explained; phones carry `+` and country code.
+- Eventos and Inicio: at zero the countdown says «Ya comenzó». The state chip, dates and next edition are still
+  edited by hand after each event. The three title logos are precached (CIMA's: 164 → 51 KB, shown at the same
+  size; original in `source-assets/site-images/images/events/cima/`).
+- Notices: cancelling the install on Android no longer leads to the iPhone steps; notifications can be tried
+  again after a failed download; «Instalar la app» is translated.
+- Evidence: headless Chrome at 320, 360, 375, 390, 412 and 1366 px, light and dark, both languages: 46 checks and
+  7 update/offline scenarios with the real worker, each one compared with the previous code; two visits
+  against a local Apache 2.4.67 with this `.htaccess`. Not tested: the real host and SFTP upload, real
+  iPhone and Android devices, Firefox, real GA4 and OneSignal (OneSignal was simulated).
+
+Church data, same day (owner-supplied): new schedules for Colosio, San Nicolás and La Fe; La Fe's pastor is
+Jesús Escamilla (no photo yet); new email for Revolución; Tulancingo has pastor, schedule, phone, email and
+address but no location (no map pin) and no photo.
+
+Second round, same day (rest of the review):
+
+- Weight of a first visit without scrolling: Inicio 624 → 380 KB and no map tiles (before, 12 on a phone and 20 on
+  a desktop); Eventos 406 → 189 KB. Home's map is created 400 px before it shows; the photo wall is 400 px
+  (606 → 297 KB); every image below the first event loads lazily.
+- Motion: nothing moves on its own for more than 5 s. The endless loops of the network drawing are gone, the map
+  pins pulse once, the offline node blinks twice and the CIMA globe turns with the scroll.
+- Eventos for screen readers: the countdowns are no longer broken lists, the video buttons say that they load from
+  Instagram and the «Qué vivirás» sections have their own names (axe: 11 failures → 0).
+- Iglesias: the line with the missionaries is built from the records (full names, as on the cards), so a new record
+  is enough; it hides if `missionaries.json` fails. «Danka» and the surnames Carmona and López are not in the data.
+- Robustness: Privacidad stays complete and the offline notice shows when another script fails to load; «Buscar
+  actualizaciones» says when the download ends or fails; `--write-precache` fails when it cannot write the list.
+- Removed: DrawSVGPlugin (the signature uses the same line drawing as the rest), 16 icons and their glyphs, old
+  styles and strings, `GET_VERSION`, and the clean-up of the old `ribbi-*` keys. `RIBBI.root` and `i18n.locale` are
+  unused here but stay: the `core/` modules are shared with IBMty, which uses `root` (`locale` is unused there too).
+- Evidence: headless Chrome at 360, 390, 1080, 1366 and 1920 px, both languages: 45 checks (28 of them fail on the
+  previous code), the 46 checks and 7 update/offline scenarios of the first round again, and 4 update checks from
+  Ajustes with the real worker. Pixel comparison of 7 pages, phone and desktop, light and dark: only the photo wall,
+  the missionaries line and image resampling differ. Map tiles were simulated. Not tested: the same list as above,
+  plus Safari and a real screen reader.
+- Inicio: «Revive CIMA 2026» now lands on the CIMA card (it pointed to an id that did not exist).

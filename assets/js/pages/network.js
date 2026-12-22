@@ -93,23 +93,6 @@
                     start: 'top 85%'
                 }
             });
-            const loops = [gsap.to('.red-web__rings', {
-                rotation: 360,
-                svgOrigin: '200 200',
-                duration: 120,
-                repeat: -1,
-                ease: 'none',
-                paused: !0
-            }), gsap.to('.red-web__node:not(.red-web__node--core)', {
-                y: 'random(-6, 6)',
-                x: 'random(-4, 4)',
-                duration: 'random(2.5, 4)',
-                repeat: -1,
-                yoyo: !0,
-                ease: 'sine.inOut',
-                delay: 1.4,
-                paused: !0,
-            }), ];
             const web = document.querySelector('.red-web');
             const nodes = web.querySelector('.red-web__nodes');
             const moveX = gsap.quickTo(nodes, 'x', {
@@ -130,9 +113,6 @@
             ScrollTrigger.create({
                 trigger: web,
                 onToggle: function(self) {
-                    loops.forEach(function(loop) {
-                        loop.paused(!self.isActive)
-                    });
                     if (self.isActive) {
                         window.addEventListener('pointermove', onPointer)
                     } else {
@@ -241,20 +221,19 @@
                     start: 'top 85%'
                 },
             });
-            if (window.DrawSVGPlugin) {
-                gsap.registerPlugin(DrawSVGPlugin);
-                gsap.from('.signature-line__stroke', {
-                    drawSVG: 0,
-                    duration: 0.9,
-                    stagger: 0.55,
-                    ease: 'power1.inOut',
-                    scrollTrigger: {
-                        trigger: '.signature-line',
-                        start: 'top 80%',
-                        once: !0
-                    }
-                })
-            }
+            const strokes = gsap.utils.toArray('.signature-line__stroke');
+            drawFrom(strokes);
+            gsap.to(strokes, {
+                strokeDashoffset: 0,
+                duration: 0.9,
+                stagger: 0.55,
+                ease: 'power1.inOut',
+                scrollTrigger: {
+                    trigger: '.signature-line',
+                    start: 'top 80%',
+                    once: !0
+                }
+            });
             return function() {
                 window.removeEventListener('pointermove', onPointer)
             }

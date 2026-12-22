@@ -1,9 +1,19 @@
 /*
- * Home: church count and map preview (from the church service) and keyboard focus
- * for the photo wall (its parallax is CSS). Countdowns run in components/countdown.js.
+ * Home: church count and map preview (from the church service; the map and its tiles wait until
+ * the reader comes near) and keyboard focus for the photo wall (its parallax is CSS). Countdowns
+ * run in components/countdown.js.
  */
 (function(RIBBI) {
     'use strict';
+    const near = (element) => new Promise((resolve) => {
+        new IntersectionObserver((entries, observer) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+            resolve()
+        }, {
+            rootMargin: '400px'
+        }).observe(element)
+    });
     async function initIndexPage() {
         const container = document.getElementById('home-church-map');
         const hint = document.getElementById('home-church-hint');
@@ -11,6 +21,7 @@
             const churches = await RIBBI.churches.list();
             const count = RIBBI.churches.countLabel(churches.length);
             document.getElementById('home-proof-churches').textContent = count;
+            await near(container);
             const result = RIBBI.churchMap.render(container, churches, function(id) {
                 location.href = 'pages/churches.html#church-' + encodeURIComponent(id)
             }, {

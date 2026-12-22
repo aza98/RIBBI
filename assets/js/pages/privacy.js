@@ -8,8 +8,8 @@
     RIBBI.register('page:privacy', {
         init(app) {
             const active = {
-                analytics: app.analytics.enabled,
-                push: app.push.configured
+                analytics: app.config.analytics.measurementId,
+                push: app.config.onesignal.appId
             };
             document.querySelectorAll('[data-feature]').forEach((element) => {
                 element.hidden = !active[element.dataset.feature]

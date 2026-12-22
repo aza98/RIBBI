@@ -55,7 +55,7 @@ body .main-content.offline {
   fill: var(--color-secondary)
 }
 
-/* The node that lost its link: hollow, and it blinks while it waits. */
+/* The node that lost its link: hollow, and it blinks twice (nothing may move on its own for more than 5 s: WCAG 2.2.2). */
 .offline__node--lost {
   fill: none;
   stroke: var(--color-text-secondary);
@@ -65,7 +65,7 @@ body .main-content.offline {
 
 @media (prefers-reduced-motion:no-preference) {
   .offline__node--lost {
-    animation: offline-wait 2s ease-in-out infinite
+    animation: offline-wait 2s ease-in-out 2
   }
 }
 

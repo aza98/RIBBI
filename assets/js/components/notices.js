@@ -1,11 +1,13 @@
 /*
  * Notices:
- * - Offers that sit in the page flow, after the content and before the onward links, so they never
- *   cover it: the push opt-in (installed app, OneSignal configured, push off) on Inicio and Eventos,
- *   where the reader is already looking at events, and the install offer (web, while the browser
- *   can install or on iPhone/iPad) on the public pages, which floats like the analytics card. «Ahora no» is remembered for 30 days and
- *   leaves a one-line note on where to do it later (Ajustes); then the offer returns once more.
- *   Installing or turning push on shows a short confirmation in its place.
+ * - Push opt-in (installed app, OneSignal configured, push off) on Inicio and Eventos, where the
+ *   reader is already looking at events. It sits in the page flow, after the content and before the
+ *   onward links, so it never covers them. «Ahora no» is remembered for 30 days and leaves a
+ *   one-line note on where to do it later (Ajustes).
+ * - Install offer (web, while the browser can install or on iPhone/iPad) on the public pages: a card
+ *   that floats like the analytics one, and waits for it. Closing it (X, Escape or «Entendido»)
+ *   folds it for 30 days into the floating «Instalar app» button.
+ * - Turning push on or installing shows a short confirmation in the card's place.
  * - Update toast from pwa/updates.js when a new version is waiting.
  * - Offline toast while the connection is down (same message and behavior as IBMty); it also
  *   mirrors the state on <html data-network="online|offline">.
@@ -131,7 +133,7 @@
     function renderPush() {
         const card = shown('push');
         const denied = 'Notification' in window && Notification.permission === 'denied';
-        const wanted = RIBBI.install.standalone && RIBBI.push?.configured && PUSH_PAGES.includes(page()) &&
+        const wanted = RIBBI.install?.standalone && RIBBI.push?.configured && PUSH_PAGES.includes(page()) &&
             !RIBBI.push.active && !denied && !paused(KEYS().pushPrompt);
         if (card && card.dataset.state === 'offer' && !wanted) card.remove();
         if (wanted && !card) offer('push', 'fa-bell', STRINGS.pushText, ['later', STRINGS.pushLater], ['enable', STRINGS.pushEnable], choosePush);
@@ -147,7 +149,8 @@
         const hadFocus = card.contains(document.activeElement);
         RIBBI.storage.set(KEYS().installPrompt, Date.now());
         card.remove();
-        showFab(hadFocus);
+        // A cancelled install leaves nothing to offer on Android until the browser allows it again.
+        if (RIBBI.install.available || RIBBI.install.ios) showFab(hadFocus);
     }
 
     function cardFor() {
@@ -176,7 +179,7 @@
     function renderInstall() {
         const card = shown('install');
         const fab = document.querySelector('.install-fab');
-        const eligible = !RIBBI.install.standalone && (RIBBI.install.available || RIBBI.install.ios) && INSTALL_PAGES.includes(page());
+        const eligible = !RIBBI.install?.standalone && (RIBBI.install?.available || RIBBI.install?.ios) && INSTALL_PAGES.includes(page());
         const folded = paused(KEYS().installPrompt);
         if (card && card.dataset.state === 'offer' && (!eligible || folded)) card.remove();
         if (fab && !eligible) fab.remove();

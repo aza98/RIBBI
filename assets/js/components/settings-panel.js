@@ -1,7 +1,8 @@
 /*
  * Settings form, mounted in every [data-settings-panel]:
  * - the navbar popover (#settings-popover) on every page: web visitors only get Preferencias
- *   (Aspecto, Idioma, and Avisos de la Red while OneSignal is configured) as a small dropdown under the gear;
+ *   (Aspecto, Idioma, Avisos de la Red while OneSignal is configured and Estadísticas de uso while
+ *   analytics is) as a small dropdown under the gear;
  * - inline on app/settings.html, which the installed app reaches from the tab bar: the same
  *   Preferencias plus Esta app (version, status, update check, help) and Privacidad
  *   y enlaces, as in IBMty's page.
@@ -63,6 +64,8 @@
     const segment = (name, value, label, swatch = '') => `<label>${swatch}${label}<input type="radio" name="${name}" value="${value}"></label>`;
     const switchRow = (icon, label, name, attributes = '') => `<label class="settings__row"${attributes}><span><i class="${icon}" aria-hidden="true"></i>${label}</span><input class="settings__switch" type="checkbox" role="switch" name="${name}"></label>`;
     const external = `<span class="visually-hidden">${STRINGS.opensNewTab}</span>`;
+    // On the settings page and in the web popover: the privacy notice promises it can be turned off at any time.
+    const analyticsSwitch = switchRow('fa-solid fa-chart-simple', STRINGS.analyticsRow, 'analytics', ' data-analytics-only hidden');
 
     const preferences = (page) => `
                 <section class="settings__group">${page ? `
@@ -85,6 +88,7 @@
                         </fieldset>
                         ${switchRow('fa-solid fa-bell', STRINGS.notificationsRow, 'notifications', ' data-push-only hidden')}
                         ${switchRow('fa-brands fa-whatsapp', STRINGS.whatsappButton, 'whatsapp-button', ' data-pwa-only hidden')}${page ? '' : `
+                        ${analyticsSwitch}
                         <button class="settings__row" type="button" data-install-row hidden><span><i class="fa-solid fa-download" aria-hidden="true"></i>${STRINGS.installApp}</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>`}
                     </div>
                     <p class="settings__text">${STRINGS.themeAutoHint}</p>
@@ -128,7 +132,7 @@
                 <section class="settings__group">
                     <h2 class="settings__title">${STRINGS.privacyLinks}</h2>
                     <div class="settings__card">
-                        ${switchRow('fa-solid fa-chart-simple', STRINGS.analyticsRow, 'analytics', ' data-analytics-only hidden')}
+                        ${analyticsSwitch}
                         <a class="settings__row" data-config-href="links.saucillo" target="_blank" rel="noopener"><span><i class="fa-solid fa-globe" aria-hidden="true"></i>${STRINGS.saucillo}${external}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         <a class="settings__row" href="${RIBBI.url('pages/privacy.html')}"><span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>${STRINGS.privacy}</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
                     </div>
@@ -224,6 +228,11 @@
         try {
             await registration.update();
             setText('[data-update-status]', registration.waiting ? STRINGS.updateReady : registration.installing ? STRINGS.updateDownloading : STRINGS.updateNone);
+            registration.installing?.addEventListener('statechange', ({
+                target
+            }) => setText('[data-update-status]', target.state === 'redundant' ? STRINGS.updateFailed : STRINGS.updateReady), {
+                once: true
+            });
         } catch {
             setText('[data-update-status]', STRINGS.updateFailed);
         } finally {

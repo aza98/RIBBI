@@ -31,7 +31,6 @@
   --escape-olive: #5B6435;
   --escape-ivory: #FCF9E0;
   --escape-sand: #D49B54;
-  --escape-terracotta: #B66B22;
   --color-focus: var(--color-secondary);
   --color-shadow-rgb: 26 34 56;
   --shadow-md: 0 4px 14px rgb(var(--color-shadow-rgb) / 0.08), 0 2px 4px rgb(var(--color-shadow-rgb) / 0.04);

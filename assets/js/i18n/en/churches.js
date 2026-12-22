@@ -6,7 +6,6 @@
 
   RIBBI.i18n.add('en', {
     texts: {
-      "Nuestros 9 misioneros: Arreola, Barbosa, Danka, Gómez, Brown Karam, Zamarrón Carmona, Zamarrón López, Belenguer y Yeni Chaires.": "Our 9 missionaries: Arreola, Barbosa, Danka, Gómez, Brown Karam, Zamarrón Carmona, Zamarrón López, Belenguer and Yeni Chaires.",
       "Iglesias · RIBBI": "Churches · RIBBI",
       "Encuentra una iglesia": "Find a church",
       "Directorio de iglesias": "Churches directory",
@@ -45,6 +44,7 @@
       "Pastor de planta": "Resident pastor"
     },
     patterns: [
+      [/^Nuestros (\d+) misioneros: (.+) [ye] (.+)\.$/, 'Our $1 missionaries: $2 and $3.'],
       [/^a ([\d,]+) km$/, '$1 km away'],
       // Screen-reader labels on the cards ("Horario:", "Desde:") reuse the word's own entry.
       [/^(.+):$/, (match, label) => (RIBBI.i18n.translate(label) ?? label) + ':']

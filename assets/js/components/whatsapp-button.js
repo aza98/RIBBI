@@ -3,7 +3,7 @@
  * app layout). It stays hidden until config-bindings.js fills its number, and it can
  * be switched off in Settings (html[data-whatsapp-hidden], stored per device).
  * It steps aside while it would cover the footer (which already lists WhatsApp),
- * the onward links, a map's zoom controls or the buttons of an install or push offer
+ * the onward links, a map's zoom controls, the church arrows or the buttons of an install or push offer
  * (components/notices.js places those after the content and emits ribbi:offer-change).
  * RIBBI.whatsappButton { hidden, setHidden(hidden) }; emits ribbi:whatsapp-change.
  */
@@ -37,7 +37,7 @@
             }, {
                 rootMargin: `${-top}px ${-right}px ${-bottom}px ${-left}px`
             });
-            for (const target of document.querySelectorAll('.site-footer, .next-pages, .church-map, .consent--inline')) observer.observe(target)
+            for (const target of document.querySelectorAll('.site-footer, .next-pages, .church-map, .church-nav, .consent--inline')) observer.observe(target)
         };
         watch();
         window.addEventListener('resize', watch);

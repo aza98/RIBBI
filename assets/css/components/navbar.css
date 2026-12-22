@@ -200,6 +200,7 @@ body .site-nav__settings {
   font-size: 1.125rem
 }
 
+/* The page's own primary action (Buscar iglesia…) leads; the header's «Formar parte» is an outline. */
 body .site-nav__cta {
   display: inline-flex;
   align-items: center;
@@ -259,21 +260,6 @@ body .site-nav__cta:hover {
 }
 
 @media (min-width:992px) {
-  /* The page's own primary action (Buscar iglesia…) leads; the header's «Formar parte» is an outline. */
-  body .site-nav__cta {
-    border-color: color-mix(in srgb, var(--color-brand-strong) 45%, transparent);
-    background: #fff0;
-    color: var(--color-brand-strong);
-    box-shadow: none
-  }
-
-  body .site-nav__cta:hover {
-    border-color: var(--color-brand-strong);
-    background: rgb(var(--color-brand-rgb) / .1);
-    color: var(--color-brand-strong);
-    box-shadow: none
-  }
-
   .site-nav,
   .site-nav.is-open {
     top: calc(1rem + env(safe-area-inset-top));

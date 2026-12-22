@@ -332,8 +332,7 @@ body button.settings__row:focus-visible {
   text-underline-offset: .2em
 }
 
-.settings__row>i:last-child,
-.settings .settings__meta {
+.settings__row>i:last-child {
   color: var(--color-text-secondary);
   font-size: .875rem
 }

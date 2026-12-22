@@ -117,6 +117,7 @@
       "Avisos de la Red": "Network announcements",
       "Muestra un botón flotante para escribirnos por WhatsApp desde cualquier pantalla.": "Shows a floating button to write to us on WhatsApp from any screen.",
       "Instalar y abrir la app": "Install and open the app",
+      "Instalar la app": "Install the app",
       "Guía de instalación para iPhone": "Installation guide for iPhone",
       "Guía de instalación para Chrome": "Installation guide for Chrome",
       "Qué funciona sin conexión": "What works offline",
@@ -149,11 +150,9 @@
       "Iglesia Bautista": "Baptist Church"
     },
     patterns: [
-      [/^Falta 1 día$/, 'Only 1 day left'],
-      [/^Faltan (\d+) días$/, '$1 days left'],
       [/^(\d+) iglesias · (\d+) en el mapa$/, '$1 churches · $2 on the map'],
       [/^(\d+) iglesias · (\d+) misioneros?$/, (match, churches, missionaries) => `${churches} churches · ${missionaries}${missionaries === '1' ? ' missionary' : ' missionaries'}`],
-      [/^(\d+) iglesias · Mapa no disponible\. (.*)$/, (match, count, rest) => `${count} churches · ${translate(rest)}`],
+      [/^(\d+) iglesias · (Mapa no disponible\. .*)$/, (match, count, rest) => `${count} churches · ${translate(rest)}`],
       [/^(\d+) iglesias$/, '$1 churches'],
       [/^(\d+) de (\d+)$/, '$1 of $2'],
       [/^Pastor de planta: (.*)$/, 'Resident pastor: $1'],

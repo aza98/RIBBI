@@ -27,12 +27,12 @@ node tools/verify.mjs
 
 In `precache-manifest.js`, edit `pages`, `extra` and `ignore` by hand; `files` is generated
 with a content hash per file. The generator follows the `link`/`script` tags of the listed
-pages, `url()` and `@import` inside their stylesheets, the manifest and its icons, plus
-`extra`. **It does not follow `img`, `srcset` or URLs built in JS**: images that are not in
-`extra` are cached only once viewed. RIBBI precaches the eight pages, the app logo and the
-CIMA images. `ignore` lists `assets/data/`: pages preload the church data, and a precached
-copy would be served before the network-first route below, so corrected records would wait
-for a release.
+pages, `url()` inside their stylesheets, the manifest and its icons, plus
+`extra`. **It does not follow `@import`, `img`, `srcset` or URLs built in JS**: images that are not in
+`extra` are cached only once viewed. RIBBI precaches the eight pages, the app logo, the
+CIMA images and the logos that are the event titles on Eventos. `ignore` lists
+`assets/data/`: pages preload the church data, and a precached copy would be served before
+the network-first route below, so corrected records would wait for a release.
 
 ## Runtime strategies
 
@@ -57,14 +57,15 @@ the connection coming back.
    also checked when the app returns to the foreground.
 2. A new worker installs its precache and waits. The page shows «Hay una nueva versión de
    RIBBI.» with «Actualizar».
-3. Accepting sends `SKIP_WAITING`; the page reloads once the new worker controls it.
-   `GET_VERSION` answers `{ type: 'VERSION', version }`.
+3. Accepting sends `SKIP_WAITING` to the worker waiting at that moment (a newer release may have
+   replaced the first one); the page reloads once it takes control, or at once if another tab
+   already applied the update. A page opened offline shows the offer when the connection returns.
 4. On the very first install there is no previous worker: it activates and claims pages.
 
 `pwa/install.js` keeps `beforeinstallprompt`; `prompt()` resolves to the person's choice. The install
-offer is a card in the page flow on the public pages (`components/notices.js`), remembered for 30 days
-after «Ahora no»; the gear popover keeps an «Instalar la app» row (iPhone/iPad: the Add to Home
-Screen steps) while the browser can install.
+offer is a floating card on the public pages (`components/notices.js`); closed, it folds for 30 days
+into the floating «Instalar app» button. The gear popover keeps an «Instalar la app» row (iPhone/iPad:
+the Add to Home Screen steps) while the browser can install.
 
 ## Identity and limits
 

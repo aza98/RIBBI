@@ -156,7 +156,7 @@ export default {
                 const font = section.match(/src:\s*url\(([^)]+)\)/)[1];
                 const points = woff2Codepoints(resolve(ROOT, 'assets/css/core', font));
                 for (const [, name, hex] of section.matchAll(/\.(fa-[a-z0-9-]+)\s*\{\s*--fa:\s*"\\([0-9a-f]+)"/g)) {
-                    if (!points.has(parseInt(hex, 16))) fail(`icon fonts: .${name} has no glyph in ${font.replace(/^(\.\.\/)+/, '')}; regenerate the subset (docs/development.md)`);
+                    if (!points.has(parseInt(hex, 16))) fail(`icon fonts: .${name} has no glyph in ${font.replace(/^(\.\.\/)+/, '')}; regenerate the subset (docs/licensing.md)`);
                 }
             }
         },

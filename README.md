@@ -4,7 +4,7 @@
 
 Red de Iglesias Bíblicas Bautistas Interdependientes.
 
-**Versión 1.1.0 — piloto**
+**Versión 1.1.1 — piloto**
 
 [![HTML](https://img.shields.io/badge/HTML-0F172A?logo=html5&logoColor=E34F26)](https://developer.mozilla.org/es/docs/Web/HTML)
 [![CSS](https://img.shields.io/badge/CSS-0F172A?logo=css&logoColor=1572B6)](https://developer.mozilla.org/es/docs/Web/CSS)
@@ -16,7 +16,7 @@ Red de Iglesias Bíblicas Bautistas Interdependientes.
 Sitio y app instalable (PWA) de una red de iglesias que se fortalece mediante la
 colaboración. Incluye Inicio, Conexión (la Red), Iglesias y Eventos, más ajustes
 de aspecto e idioma. Está dirigido a personas y familias que buscan una iglesia y a
-pastores y líderes que quieren conocer la Red: 26 fichas de iglesias y fichas de
+pastores y líderes que quieren conocer la Red: 28 fichas de iglesias y fichas de
 misioneros con mapa, información de CIMA, fechas y cuentas regresivas de EJES y
 ESCAPE, y contacto por WhatsApp. Los detalles de EJES y ESCAPE aún no están publicados.
 

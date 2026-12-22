@@ -246,12 +246,7 @@
   stroke-width: 4;
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 2px 6px rgb(var(--color-shadow-rgb) / .18));
-  transition: scale var(--motion-fast) var(--ease-spring)
-}
-
-.red-web__node:hover {
-  scale: 1.2
+  filter: drop-shadow(0 2px 6px rgb(var(--color-shadow-rgb) / .18))
 }
 
 .red-web__node--core,
@@ -320,12 +315,7 @@
 .story-tree__dots circle {
   fill: var(--color-secondary);
   transform-box: fill-box;
-  transform-origin: center;
-  transition: scale var(--motion-fast) var(--ease-spring)
-}
-
-.story-tree__dots circle:hover {
-  scale: 1.35
+  transform-origin: center
 }
 
 .story-tree .story-tree__seed {

@@ -36,10 +36,4 @@
             }
         }
     };
-
-    try {
-        Object.keys(localStorage).filter((key) => key.startsWith('ribbi-')).forEach((key) => localStorage.removeItem(key));
-    } catch {
-        // Blocked storage: there is nothing to clean.
-    }
 })(self.RIBBI = self.RIBBI || {});

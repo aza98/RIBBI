@@ -22,6 +22,15 @@ Options -Indexes -Includes -ExecCGI
   </IfModule>
 </IfModule>
 
+# Without Cache-Control each browser guesses how long to keep a file (about 10 % of its age), so a
+# corrected church record took days to show. no-cache keeps the copy but asks first: an unchanged
+# file answers 304 and is not downloaded again. No ETag: compression changes it, and Apache would
+# then send the whole file every time; the modification date is enough.
+FileETag None
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+</IfModule>
+
 # Dotfiles and dot-folders (.git*, .env, deploy state) are never served;
 # /.well-known/ stays reachable for certificate validation.
 RedirectMatch 404 "/\.(?!well-known/)"

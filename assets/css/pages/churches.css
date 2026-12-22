@@ -9,6 +9,11 @@ body .main-content>.church-intro+.church-finder {
   margin-top: -2rem
 }
 
+/* While the list loads, the onward links and the footer wait below the screen instead of jumping down. */
+.has-js .church-finder[aria-busy=true] {
+  min-height: 100vh
+}
+
 .public-content .church-finder__status {
   margin: 0 0 1.25rem;
   padding: .375rem .875rem;

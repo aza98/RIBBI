@@ -92,8 +92,9 @@ worker. Empty values stay empty until supplied. `version.js` holds `RIBBI_RELEAS
 `services/churches.js` reads `assets/data/*.json` and resolves image paths from the site
 root. Every church shares one shape; missing values are `null`: `id` (unique slug),
 `name`, `pastor`, `pastorPhoto`, `residentPastor`, `schedule`, `whatsapp` (digits with
-country code), `phone`, `email`, `website`, `address`, `city`, `location {lat, lng}`,
-`mapsUrl`, `facebook`, `instagram`, `youtube`, `linktree`, `bible`, `spotify`.
+country code), `phone` (`+` and country code, so it dials from any country), `email`,
+`website`, `address`, `city`, `location {lat, lng}`, `mapsUrl`, `facebook`, `instagram`,
+`youtube`, `linktree`, `bible`, `spotify`.
 Missionaries share `id`, `name` and `location` and get `kind: 'mission'`; a church record with
 `"kind": "mission"` keeps its church fields but gets the missionary pin and badge and counts as both a church and a missionary. Cards omit null
 fields; churches without location appear only in the list; card URLs accept http(s) only.
@@ -116,8 +117,7 @@ the system and is the default. `RIBBI.theme { mode, resolved, set() }`.
 
 Persisted keys are declared in `core/storage.js` (JSON values): `ribbi:theme`, `ribbi:lang`,
 `ribbi:whatsapp-button`, `ribbi:analytics-consent`,
-`ribbi:push-prompt`, `ribbi:install-prompt` (dates of «Ahora no» on the offers), `ribbi:push`. Storage may be blocked; every caller tolerates it. Keys from before the
-pairing (`ribbi-<name>`) are removed once by `core/storage.js`.
+`ribbi:push-prompt`, `ribbi:install-prompt` (dates of «Ahora no» on the offers), `ribbi:push`. Storage may be blocked; every caller tolerates it.
 
 ## Manifest
 

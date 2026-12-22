@@ -1,6 +1,6 @@
 {
   "description": "Inventory of third-party code, fonts and services. Source of truth for tools/verify.mjs and THIRD_PARTY_NOTICES.md.",
-  "reviewed": "2026-11-18",
+  "reviewed": "2026-12-22",
   "packages": [
     {
       "name": "bootstrap",
@@ -38,10 +38,10 @@
       "licenseFile": "LICENSE.txt",
       "source": "https://www.npmjs.com/package/@fortawesome/fontawesome-free/v/7.3.1",
       "homepage": "https://fontawesome.com",
-      "notes": "The 7.3.1 webfonts cut to the glyphs in assets/css/core/icons.css with fontTools pyftsubset (command in docs/development.md); outlines unchanged, name table kept. 7.3.1 stays as the source.",
+      "notes": "The 7.3.1 webfonts cut to the glyphs in assets/css/core/icons.css with fontTools pyftsubset (command in docs/licensing.md); outlines unchanged, name table kept. 7.3.1 stays as the source.",
       "files": {
-        "webfonts/fa-brands-400.woff2": "sha384-CIYoFqG1NTfx3HgiVrEgzg1mcwtC5iAosbXCqQOfNKXe7SV8ZpC0SMGdsbGOPRhb",
-        "webfonts/fa-solid-900.woff2": "sha384-BDbPUkFjbHSLMPYCZXYCu7dlaZMhmWih0xUvvG3QVV39ffq4WAqDthc1W4sWhqlD"
+        "webfonts/fa-brands-400.woff2": "sha384-2Fv/ROKXwItBP1jjLJ/7h/t3NHbdXYjpGdiI0pnbM2whKDKmxb2yFuTvDDCqtSlj",
+        "webfonts/fa-solid-900.woff2": "sha384-QpltyiXFKOZo1HJOo17cE1LLkkwjzvFtSb2ff5Rw9IY6c1somKxuFWlmpV+AqQhO"
       }
     },
     {
@@ -51,9 +51,8 @@
       "licenseFile": "LICENSE.md",
       "source": "https://www.npmjs.com/package/gsap/v/3.15.0",
       "homepage": "https://gsap.com/standard-license",
-      "notes": "Not MIT. Core, ScrollTrigger and DrawSVGPlugin are vendored. LICENSE.md copied from the identical IBMty package on 2026-10-24.",
+      "notes": "Not MIT. Core and ScrollTrigger are vendored; DrawSVGPlugin was removed on 2026-12-22 (no longer used). LICENSE.md copied from the identical IBMty package on 2026-10-24.",
       "files": {
-        "DrawSVGPlugin.min.js": "sha384-pfZbCpJUiv0Y8664JafRbiKcx2uJmjNjVCoPXGwaxvTSbO11M0htzeEeTC6KSaqa",
         "ScrollTrigger.min.js": "sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF",
         "gsap.min.js": "sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly"
       }

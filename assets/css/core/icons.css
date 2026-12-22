@@ -4,7 +4,7 @@
  * Copyright 2026 Fonticons, Inc.
  * New icon: copy its `.fa-name{--fa:"..."}` rule from vendor/fontawesome/7.3.1/css/ (solid icons
  * before the solid @font-face, brand icons after the brands one), then regenerate the fonts in
- * vendor/fontawesome/7.3.1-subset/ (docs/development.md).
+ * vendor/fontawesome/7.3.1-subset/ (docs/licensing.md).
  * tools/verify.project.mjs fails when a page uses an icon missing here or in those fonts.
  */
 .fa-brands,
@@ -43,10 +43,6 @@
     --fa: "\f063"
 }
 
-.fa-arrow-pointer {
-    --fa: "\f245"
-}
-
 .fa-arrow-right {
     --fa: "\f061"
 }
@@ -73,14 +69,6 @@
 
 .fa-calendar {
     --fa: "\f133"
-}
-
-.fa-calendar-days {
-    --fa: "\f073"
-}
-
-.fa-camera {
-    --fa: "\f030"
 }
 
 .fa-chalkboard-user {
@@ -135,10 +123,6 @@
     --fa: "\f0e0"
 }
 
-.fa-forward-step {
-    --fa: "\f051"
-}
-
 .fa-gear {
     --fa: "\f013"
 }
@@ -147,16 +131,8 @@
     --fa: "\f0ac"
 }
 
-.fa-hand-pointer {
-    --fa: "\f25a"
-}
-
 .fa-handshake {
     --fa: "\f2b5"
-}
-
-.fa-headphones {
-    --fa: "\f025"
 }
 
 .fa-heart {
@@ -165,10 +141,6 @@
 
 .fa-house {
     --fa: "\f015"
-}
-
-.fa-language {
-    --fa: "\f1ab"
 }
 
 .fa-layer-group {
@@ -183,20 +155,8 @@
     --fa: "\f5a0"
 }
 
-.fa-microphone {
-    --fa: "\f130"
-}
-
-.fa-microphone-lines {
-    --fa: "\f3c9"
-}
-
 .fa-music {
     --fa: "\f001"
-}
-
-.fa-pause {
-    --fa: "\f04c"
 }
 
 .fa-people-group {
@@ -211,20 +171,8 @@
     --fa: "\f095"
 }
 
-.fa-play {
-    --fa: "\f04b"
-}
-
-.fa-quote-left {
-    --fa: "\f10d"
-}
-
 .fa-rotate {
     --fa: "\f2f1"
-}
-
-.fa-screwdriver-wrench {
-    --fa: "\f7d9"
 }
 
 .fa-seedling {
@@ -245,10 +193,6 @@
 
 .fa-user-group {
     --fa: "\f500"
-}
-
-.fa-users {
-    --fa: "\f0c0"
 }
 
 .fa-xmark {
@@ -291,16 +235,8 @@
     --fa-style: 400
 }
 
-.fa-apple {
-    --fa: "\f179"
-}
-
 .fa-facebook {
     --fa: "\f09a"
-}
-
-.fa-facebook-f {
-    --fa: "\f39e"
 }
 
 .fa-instagram {

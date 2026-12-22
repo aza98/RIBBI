@@ -532,20 +532,23 @@ body .home-event-mini:is(:hover, :focus-visible) .home-event-mini__go {
 
     .cima--recap {
       --from-x: 0rem;
-      --from-scale: .92
+      --from-scale: .92;
+      view-timeline: --recap
     }
 
+    /* The globe turns while its card scrolls past. */
     .cima--recap .cima-hero__globe {
-      animation: globe-sway 9s ease-in-out infinite alternate
+      animation: globe-sway linear both;
+      animation-timeline: --recap
     }
   }
 }
 
-/* Church pins pulse softly so the map reads as alive. */
+/* Church pins pulse once as the map appears: nothing may move on its own for more than 5 s (WCAG 2.2.2). */
 @media (prefers-reduced-motion:no-preference) {
   .home-churches .church-marker__icon,
   .home-churches .church-cluster span {
-    animation: pin-pulse 2.8s var(--ease-standard) infinite
+    animation: pin-pulse 2.8s var(--ease-standard)
   }
 
   .home-churches .church-cluster span {

@@ -59,7 +59,9 @@ jobs:
 
       # SFTP (SSH, port 22): credentials and files travel encrypted. lftp comes from the
       # Ubuntu repositories, so no third-party action receives the secrets. Files are
-      # added or updated; nothing is deleted on the server.
+      # added or updated; nothing is deleted on the server. The service worker goes last, and only
+      # if the rest arrived: with its new file list up first, a visitor would store the old files
+      # as if they were the new ones and keep them.
       - name: Deploy over SFTP
         if: vars.FTP_SERVER_DIR != ''
         env:
@@ -72,6 +74,8 @@ jobs:
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "sftp://$FTP_SERVER" <<EOF
           set sftp:auto-confirm yes
           set net:max-retries 2
+          set cmd:fail-exit yes
+          mirror --reverse --verbose --parallel=2 --exclude-glob sw.js --exclude-glob service-worker/ build/site/ "$FTP_SERVER_DIR"
           mirror --reverse --verbose --parallel=2 build/site/ "$FTP_SERVER_DIR"
           bye
           EOF

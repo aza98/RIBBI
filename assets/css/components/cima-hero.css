@@ -1,7 +1,6 @@
 /*
  * CIMA event highlight and hero.
  */
-.cima-highlights,
 .network-join__paths {
   display: grid;
   gap: 1.25rem;

@@ -9,7 +9,7 @@
  */
 (function(RIBBI) {
     'use strict';
-    const SDK = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+    const CDN = 'https://cdn.onesignal.com/sdks/web/v16/';
     let active = null;
     let ready = null;
     const appId = () => RIBBI.config.onesignal.appId;
@@ -50,12 +50,23 @@
             OneSignal.User.PushSubscription.addEventListener('change', refresh)
         });
         const script = document.createElement('script');
+        // The SDK file loads a second one and either can fail; load errors do not bubble, so they are captured.
         ready = Promise.race([ready, new Promise((resolve, reject) => {
-            script.onerror = () => reject(new Error('OneSignal SDK unavailable'))
+            document.addEventListener('error', ({
+                target
+            }) => {
+                if (String(target.src).startsWith(CDN)) reject(new Error('OneSignal SDK unavailable'))
+            }, !0)
         })]);
-        ready.catch(() => {});
+        ready.catch(() => {
+            // Once loaded, the SDK only starts once per page. Before that, the next try starts over, without
+            // this try's callback, or OneSignal would start twice.
+            if (window.OneSignal) return;
+            ready = null;
+            window.OneSignalDeferred = []
+        });
         script.defer = !0;
-        script.src = SDK;
+        script.src = CDN + 'OneSignalSDK.page.js';
         document.head.appendChild(script);
         return ready
     }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Dependency-free project checks. Requires Node.js 18+.
-// This file is identical in RIBBI and IBMty; project-specific checks live in
+// Shared with IBMty, whose copy also accepts folders in `extra`; project-specific checks live in
 // tools/verify.project.mjs, which exports { namespace, checks: { name: (ctx) => count? } }.
 //
 //   node tools/verify.mjs                   Run every check.
@@ -227,10 +227,15 @@ function checkPrecache() {
     const expected = collectPrecache(manifest.pages, manifest.extra, manifest.ignore);
     if (writePrecache) {
         const source = readFileSync(PRECACHE_MANIFEST, 'utf8');
+        const list = /SW\.precacheManifest = \{[\s\S]*?\n {2}\};/;
+        if (!list.test(source)) {
+            fail('precache: nothing written, service-worker/precache-manifest.js has no «SW.precacheManifest = { … };» block in the generated format');
+            return 0
+        }
         const block = (name, value) => `    ${name}: ${JSON.stringify(value, null, 2).replace(/\n/g, '\n    ')}`;
         const keys = ['pages', 'extra', ...(manifest.ignore ? ['ignore'] : [])];
         const body = [...keys.map((key) => block(key, manifest[key])), block('files', expected)].join(',\n');
-        writeFileSync(PRECACHE_MANIFEST, source.replace(/SW\.precacheManifest = \{[\s\S]*?\n {2}\};/, `SW.precacheManifest = {\n${body}\n  };`));
+        writeFileSync(PRECACHE_MANIFEST, source.replace(list, `SW.precacheManifest = {\n${body}\n  };`));
         console.log(`service-worker/precache-manifest.js rebuilt (${Object.keys(expected).length} files).`);
         return Object.keys(expected).length
     }

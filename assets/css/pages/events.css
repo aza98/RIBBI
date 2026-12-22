@@ -42,17 +42,10 @@
 .ev__lead { max-width: 34rem; margin: 0; font-size: 1.0625rem }
 .ev__date { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums }
 .ev__date small { display: block; font-weight: 400; opacity: .8 }
-.count { display: flex; gap: .5rem; margin: 0; padding: 0; list-style: none }
-.count li { display: grid; min-width: 4rem; padding: .5rem .25rem; border-radius: .75rem; text-align: center; font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em }
+.count { display: flex; gap: .5rem }
+.count span { display: grid; min-width: 4rem; padding: .5rem .25rem; border-radius: .75rem; text-align: center; font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em }
+.count span:only-child { padding-inline: .75rem }
 .count b { font: 700 1.75rem/1 'League Spartan', sans-serif; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums }
-details { border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 22%, transparent); padding-top: .875rem }
-summary { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; font-size: .9375rem; cursor: pointer; list-style: none }
-summary::-webkit-details-marker { display: none }
-summary i { font-size: .75rem; transition: rotate var(--motion-base) var(--ease-standard) }
-details[open] summary i { rotate: 180deg }
-details ul { display: grid; gap: .5rem; margin: .875rem 0 0; padding: 0; list-style: none; font-size: .9375rem }
-details li { display: flex; gap: .625rem; align-items: baseline }
-details li i { width: 1.25rem; text-align: center }
 .actions { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: auto; padding-top: .5rem }
 body .ev .action-link { box-shadow: none }
 body .ev .action-link--ghost { border-width: 1.5px; border-color: color-mix(in srgb, currentColor 55%, transparent) }
@@ -62,7 +55,7 @@ body .ev .action-link--ghost { border-width: 1.5px; border-color: color-mix(in s
 @media (min-width: 880px) { .ev { display: grid; grid-template-columns: 1.2fr .8fr; column-gap: 2.5rem; row-gap: 1rem; align-content: start } .ev > :not(.side, .steps) { grid-column: 1 } .ev > .side { grid-column: 2; grid-row: 1 / span 8 }  .ev--escape { grid-template-columns: .8fr 1.2fr } .ev--escape > :not(.side, .steps) { grid-column: 2 } .ev--escape > .side { grid-column: 1 } }
 .ev--ejes .chip--cat { background: var(--ejes-cyan); color: var(--ejes-coral) }
 .ev--ejes .chip--state { background: rgb(122 42 38 / .12) }
-.ev--ejes .count li { background: rgb(122 42 38 / .1) }
+.ev--ejes .count span { background: rgb(122 42 38 / .1) }
 .ev--ejes h2 { letter-spacing: .02em }
 .ev--ejes .action-link:not(.action-link--ghost), .ev--ejes .action-link:not(.action-link--ghost):hover { background: var(--ejes-cyan); color: var(--ejes-coral) }
 .ev--ejes::before { content: ""; position: absolute; z-index: -1; right: -3rem; top: -3rem; width: 14rem; height: 14rem; border-radius: 50%; border: 2px solid rgb(122 42 38 / .3) }
@@ -75,7 +68,7 @@ body .ev .action-link--ghost { border-width: 1.5px; border-color: color-mix(in s
 .ev--escape { --color-focus: var(--escape-ink); background: var(--escape); color: var(--escape-ink) }
 .ev--escape .chip--cat { background: var(--escape-sand); color: var(--escape) }
 .ev--escape .chip--state { background: rgb(252 249 224 / .12) }
-.ev--escape .count li { background: rgb(252 249 224 / .08) }
+.ev--escape .count span { background: rgb(252 249 224 / .08) }
 .ev--escape .action-link:not(.action-link--ghost), .ev--escape .action-link:not(.action-link--ghost):hover { background: var(--escape-sand); color: var(--escape) }
 .steps { position: absolute; z-index: -1; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 4px; opacity: .55 }
 .steps span { width: 1.5rem; height: calc(var(--i) * 1.4rem); border-radius: 4px 4px 0 0; background: var(--escape-olive) }
@@ -105,19 +98,13 @@ body .ev .action-link--ghost { border-width: 1.5px; border-color: color-mix(in s
 .voices q { color: var(--cima-mint); font-size: .75rem; font-weight: 600 }
 .ident { display: grid; gap: .35rem }
 .ident h2 { margin: .25rem 0 0 }
-.edition { display: flex; align-items: baseline; gap: .6rem; margin: .5rem 0 0; font: 700 clamp(1.5rem, 3vw, 2rem)/1 'League Spartan', sans-serif; letter-spacing: .01em; text-transform: uppercase }
-.edition span { padding: .2rem .5rem; border: 1.5px solid currentColor; border-radius: .4rem; font-size: .55em; letter-spacing: .08em; opacity: .8 }
 .slogan { margin: 0; font-size: 1.125rem; font-style: italic; font-weight: 600 }
 .ident .ev__full { margin: .25rem 0 0 }
-.ev--ejes .edition, .ev--ejes .slogan { color: var(--ejes-cyan) }
-.ev--escape .edition, .ev--escape .slogan { color: var(--escape-sand) }
-.ev--cima .edition, .ev--cima .slogan { color: var(--cima-mint) }
+.ev--ejes .slogan { color: var(--ejes-cyan) }
+.ev--escape .slogan { color: var(--escape-sand) }
+.ev--cima .slogan { color: var(--cima-mint) }
 .media { position: relative; margin: 0 0 1.5rem }
 .media .photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.25rem; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .6) }
-.media .badge { position: absolute; left: -.75rem; bottom: 3.25rem; width: 58%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; padding: .5rem .75rem; border-radius: .875rem; box-shadow: 0 12px 30px -12px rgb(0 0 0 / .6) }
-.badge--ejes { background: var(--ejes) }
-.badge--escape { background: var(--escape-olive) }
-.badge--cima { background: var(--cima); bottom: auto; top: 1rem; width: 62% }
 .cima-media .photo.big { aspect-ratio: 4 / 3 }
 .media figcaption { display: flex; align-items: center; gap: .4rem; margin-top: .75rem; font-size: .8125rem; opacity: .85 }
 .logo { display: block; width: auto; height: clamp(4.5rem, 9vw, 7rem); max-width: 100% }
