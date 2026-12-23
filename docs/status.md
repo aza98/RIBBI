@@ -1,8 +1,8 @@
 # Status and pending work
 
-Source review: **2026-12-22**. The code is version **2.0.2** ([version.js](../assets/js/core/version.js)), not
-published yet. <https://www.ribbi.org> serves 2.0.1 (tag `v2.0.1`) as a pilot that search engines cannot index; «launch»
-below means opening it to them. The [repository](https://github.com/aza98/RIBBI) starts at 1.0.0: earlier entries have no
+Source review: **2026-12-22**. The code is version **2.0.2** ([version.js](../assets/js/core/version.js)), published
+on 2026-12-22 (tag `v2.0.2`) at <https://www.ribbi.org> as a pilot that search engines cannot index; «launch» below
+means opening it to them. The [repository](https://github.com/aza98/RIBBI) starts at 1.0.0: earlier entries have no
 history there.
 
 ## Implemented
@@ -545,7 +545,7 @@ Owner changes. Published on 2026-12-22 (tag `v2.0.1`).
 
 ## Version 2.0.2 — 2026-12-22
 
-Owner changes. Not published yet.
+Owner changes. Published on 2026-12-22 (tag `v2.0.2`).
 
 - The notification offer floats above the installed tab bar on Inicio and Eventos (it was inline).
 - While the analytics choice is open, the next offer (install on the web, notifications in the installed app) peeks
@@ -557,3 +557,5 @@ Owner changes. Not published yet.
   app, four sizes, light and dark, both languages, keyboard, reduced motion; two that need a visible tab were rerun
   one tab at a time), the 70 interface, 82 content, 86 notice and 43 worker checks (update from 2.0.1) and the
   verifier. Not tested: real devices, Safari, Firefox, real install and notification prompts, real safe areas.
+- After publishing, the 113 live files compared (precache list and worker) matched the repository. Uploads never delete
+  server files: the unused `assets/images/events/escape-camp.svg` is still there and can be removed by hand.
