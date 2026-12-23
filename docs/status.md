@@ -1,7 +1,7 @@
 # Status and pending work
 
-Source review: **2026-12-23**. The code is version **2.0.3** ([version.js](../assets/js/core/version.js)), published
-on 2026-12-23 (tag `v2.0.3`) at <https://www.ribbi.org> as a pilot that search engines cannot index; «launch» below
+Source review: **2026-12-23**. The code is version **2.0.4** ([version.js](../assets/js/core/version.js)), published
+on 2026-12-23 (tag `v2.0.4`) at <https://www.ribbi.org> as a pilot that search engines cannot index; «launch» below
 means opening it to them. The [repository](https://github.com/aza98/RIBBI) starts at 1.0.0: earlier entries have no
 history there.
 
@@ -571,3 +571,16 @@ Owner changes. Published on 2026-12-23 (tag `v2.0.3`); the 113 live files compar
   eight pages in Spanish and English, the update from 2.0.2 and offline use), the folder case on a copy, the verifier
   and the package; the new map link opens on the new coordinates. The wider interface, content and notice suites of
   earlier versions were not rerun. Not tested: real devices, Safari, Firefox, calls, WhatsApp and email delivery.
+
+## Version 2.0.4 — 2026-12-23
+
+Fix for a reported bug: church links did not open on phones. Published on 2026-12-23 (tag `v2.0.4`).
+
+- Cause, present since 2.0.0: Safari does not focus a tapped link, so focus jumped from «Más formas de contacto» to
+  `<main>`. The tray took that as leaving, closed before the click and swallowed it. It affected Safari's engine, in the
+  browser and in the installed app; Chrome focuses the link and worked.
+- The tray now ignores focus that moves to an ancestor, and a tap elsewhere in the church list closes it.
+- «Llamar» and «Correo» in the tray no longer ask for a new tab (preventive: no failure was reproduced).
+- Evidence: real clicks in macOS WebKit on the 145 links of the 32 cards (in 2.0.3, 27 of 38 on the first six cards did
+  not open), the same 145 with touch in headless Chrome plus keyboard and closing, 72 checks of the pages, the update
+  from 2.0.3 and offline use, the verifier and the package. Not tested: a real iPhone or Android phone, real calls or email.

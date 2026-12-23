@@ -79,8 +79,10 @@
   }
 
   function renderContactLink(href, icon, label) {
+    // Calls and email open their app: a new tab would stay blank.
+    const tab = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
     return href
-      ? `<a class="church-card__contact" href="${RIBBI.escapeHtml(href)}" target="_blank" rel="noopener">${RIBBI.icon(icon)}<span>${label}</span></a>`
+      ? `<a class="church-card__contact" href="${RIBBI.escapeHtml(href)}"${tab}>${RIBBI.icon(icon)}<span>${label}</span></a>`
       : '';
   }
 
@@ -466,15 +468,20 @@
       churchKinds[item.id] = item.kind || 'church';
     }
     list.addEventListener('click', function (event) {
+      for (const panel of list.querySelectorAll('details[open]')) {
+        if (!panel.contains(event.target)) panel.open = false;
+      }
       const button = event.target.closest('.church-card__locate');
       if (button) {
         selectChurch(button.closest('.church-card').dataset.churchId, 'list');
       }
     });
-    // Close the tray before focus moves back to the links it covers.
+    // Close the tray before focus moves back to the links it covers. Safari does not focus a tapped
+    // link: focus jumps to an ancestor (<main>), and closing then would swallow the tap.
     list.addEventListener('focusout', (event) => {
       const panel = event.target.closest('details[open]');
-      if (panel && event.relatedTarget && !panel.contains(event.relatedTarget)) panel.open = false;
+      const next = event.relatedTarget;
+      if (panel && next && !panel.contains(next) && !next.contains(panel)) panel.open = false;
     });
     list.addEventListener('keydown', (event) => {
       const panel = event.target.closest('details[open]');

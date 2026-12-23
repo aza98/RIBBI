@@ -1,6 +1,6 @@
 # Context — RIBBI
 
-Short entry point to resume work. Reviewed **2026-12-23**, for version 2.0.3.
+Short entry point to resume work. Reviewed **2026-12-23**, for version 2.0.4.
 Code and configuration take precedence over any description.
 
 ## Purpose and scope
