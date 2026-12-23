@@ -1,6 +1,3 @@
-/*
- * Leaflet church map, markers, clusters and map navigation buttons.
- */
 body .church-nav__button {
   display: grid;
   place-items: center;
@@ -55,7 +52,7 @@ body .church-nav__button:active:not(:disabled) {
 }
 
 .church-map .leaflet-bar {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-text-secondary);
   border-radius: 999px;
   background: rgb(var(--color-surface-rgb) / .88);
   box-shadow: var(--shadow-float);
@@ -104,66 +101,95 @@ body .church-nav__button:active:not(:disabled) {
   transform: none
 }
 
+/* Cover the hairline between tiles at fractional zooms without moving their origins. */
+.church-map img.leaflet-tile {
+  mix-blend-mode: normal;
+  width: 257px !important;
+  height: 257px !important
+}
+
 .church-map .leaflet-tile-pane {
   filter: var(--map-tile-filter)
 }
 
+/* The tip of the pin marks the coordinate. */
 .church-marker__icon {
-  width: 100%;
-  height: 100%;
   display: grid;
   place-items: center;
-  border: 2px solid var(--color-on-brand);
-  border-radius: 50%;
-  background: var(--color-brand);
-  box-shadow: 0 2px 8px rgb(0 0 0 / .28);
-  color: var(--color-on-brand);
-  font-size: 1.125rem;
-  transition: transform var(--motion-fast) var(--ease-spring), box-shadow var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard)
+  width: 42px;
+  height: 42px;
+  margin: -5px 1px 0;
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 14%;
+  rotate: -45deg;
+  background: var(--color-pin);
+  color: white;
+  --icon-node: var(--color-brand);
+  box-shadow: -3px 4px 9px rgb(var(--color-shadow-rgb) / .28);
+  font-size: 1.2rem;
+  transform-origin: 10% 90%;
+  transition: scale var(--motion-base) var(--ease-spring)
 }
 
-.church-marker:hover .church-marker__icon {
-  transform: scale(1.12);
-  box-shadow: 0 4px 14px rgb(0 0 0 / .35)
-}
-
-.church-marker.is-selected .church-marker__icon {
-  border-color: var(--color-on-secondary);
-  background: var(--color-secondary);
-  color: var(--color-on-secondary);
-  font-size: 1.375rem;
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-secondary) 45%, transparent);
-  transform: scale(1.15)
-}
-
+.church-marker__icon .icon { rotate: 45deg }
 .church-marker--mission .church-marker__icon {
-  background: var(--color-accent);
-  color: var(--color-on-accent)
+  background: var(--color-pin-mission);
+  color: var(--color-ink);
+  --icon-node: var(--color-ink)
+}
+
+.church-marker:is(:hover,:focus-visible) .church-marker__icon { scale: 1.1 }
+.church-marker.is-selected .church-marker__icon {
+  scale: 1.18;
+  border-color: var(--color-ink);
+  background: white;
+  color: var(--color-ink);
+  --icon-node: var(--color-brand)
+}
+
+.church-marker__name {
+  position: absolute;
+  top: calc(100% + .25rem);
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: min(12rem, 56vw);
+  padding: .35rem .75rem;
+  border-radius: .625rem;
+  background: var(--color-ink);
+  color: white;
+  text-align: center;
+  text-wrap: balance;
+  font: 600 .8125rem/1.35 'Poppins', sans-serif;
+  box-shadow: 0 3px 10px rgb(var(--color-shadow-rgb) / .2)
+}
+
+.church-cluster,
+.church-cluster span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%
 }
 
 .church-cluster {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(var(--color-brand-rgb) / .35)
-}
-
-.church-cluster:hover span {
-  transform: scale(1.08)
+  background: rgb(var(--color-brand-rgb) / .3);
+  box-shadow: 0 3px 8px rgb(var(--color-shadow-rgb) / .14)
 }
 
 .church-cluster span {
-  transition: transform var(--motion-fast) var(--ease-spring);
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 2px solid var(--color-on-brand);
-  border-radius: 50%;
-  background: var(--color-brand);
-  color: var(--color-on-brand);
-  font-family: 'League Spartan', sans-serif;
-  font-size: 1.125rem;
-  font-weight: 700;
-  box-shadow: 0 2px 6px rgb(0 0 0 / .2)
+  width: 38px;
+  height: 38px;
+  padding-top: 2px;
+  border: 2px solid white;
+  background: var(--color-pin);
+  color: white;
+  font: 700 1.25rem/1 'League Spartan', sans-serif;
+  transition: transform var(--motion-fast) var(--ease-spring)
 }
+
+.church-cluster--mission { background: color-mix(in srgb, var(--color-pin-mission) 38%, transparent) }
+.church-cluster--mission span {
+  background: var(--color-pin-mission);
+  color: var(--color-ink)
+}
+.church-cluster:is(:hover,:focus-visible) span { transform: scale(1.1) }

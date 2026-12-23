@@ -21,7 +21,7 @@
     "instagram": "https://www.instagram.com/iglesiabautistademonterrey",
     "youtube": "https://www.youtube.com/@IglesiaBautistadeMonterrey",
     "linktree": "https://linktr.ee/IglesiabautistadeMonterrey",
-    "photo": null,
+    "photo": "assets/images/instagram/monterrey.webp",
     "bible": "https://www.bible.com/organizations/eb81cf60-79a0-496a-b2f4-13d0f42e0a15",
     "spotify": null
   },
@@ -73,7 +73,7 @@
     "instagram": "https://www.instagram.com/iglesiabautista.cuautla/",
     "youtube": null,
     "linktree": null,
-    "photo": null,
+    "photo": "assets/images/instagram/cuautla.webp",
     "bible": null,
     "spotify": null
   },
@@ -82,7 +82,7 @@
     "kind": "mission",
     "name": "Iglesia Bautista de Panamá",
     "pastor": "Eugenio Arreola",
-    "pastorPhoto": "assets/images/pastors/eugenio-arreola.webp",
+    "pastorPhoto": "assets/images/missionaries/eugenio-arreola.webp",
     "residentPastor": null,
     "schedule": "10:30 a.m.",
     "whatsapp": "50764456583",
@@ -126,7 +126,7 @@
     "instagram": "https://www.instagram.com/iglesiabautistadesaltillo",
     "youtube": null,
     "linktree": null,
-    "photo": null,
+    "photo": "assets/images/instagram/saltillo.webp",
     "bible": null,
     "spotify": null
   },
@@ -239,7 +239,7 @@
     "kind": "mission",
     "name": "Iglesia Bautista de Santo Domingo",
     "pastor": "Daniel Barbosa",
-    "pastorPhoto": "assets/images/pastors/daniel-barbosa.webp",
+    "pastorPhoto": "assets/images/missionaries/daniel-barbosa.webp",
     "residentPastor": null,
     "schedule": "10:30 a.m.",
     "whatsapp": null,
@@ -283,7 +283,7 @@
     "instagram": "https://www.instagram.com/ibdecumbres",
     "youtube": null,
     "linktree": null,
-    "photo": null,
+    "photo": "assets/images/instagram/cumbres.webp",
     "bible": null,
     "spotify": null
   },
@@ -309,7 +309,7 @@
     "instagram": "https://www.instagram.com/iglesiabautistadesanluispotosi",
     "youtube": "https://www.youtube.com/@iglesiabautistaslp",
     "linktree": null,
-    "photo": null,
+    "photo": "assets/images/instagram/san-luis-potosi.webp",
     "bible": null,
     "spotify": null
   },
@@ -387,6 +387,7 @@
     "instagram": null,
     "youtube": null,
     "linktree": null,
+    "illustration": "assets/images/churches/places/pesqueria.svg",
     "photo": null,
     "bible": null,
     "spotify": null
@@ -413,6 +414,7 @@
     "instagram": null,
     "youtube": null,
     "linktree": null,
+    "illustration": "assets/images/churches/places/apodaca.svg",
     "photo": null,
     "bible": null,
     "spotify": null
@@ -462,6 +464,7 @@
     "instagram": null,
     "youtube": null,
     "linktree": null,
+    "illustration": "assets/images/churches/places/zumpango.svg",
     "photo": null,
     "bible": null,
     "spotify": null
@@ -514,6 +517,7 @@
     "instagram": null,
     "youtube": null,
     "linktree": null,
+    "illustration": "assets/images/churches/places/juarez.svg",
     "photo": null,
     "bible": null,
     "spotify": null
@@ -601,7 +605,7 @@
     "kind": "mission",
     "name": "Esperanza Sevilla",
     "pastor": "Joel Zamarrón",
-    "pastorPhoto": null,
+    "pastorPhoto": "assets/images/missionaries/joel-zamarron.webp",
     "residentPastor": null,
     "schedule": "6:00 p.m.",
     "whatsapp": null,
@@ -619,6 +623,7 @@
     "instagram": null,
     "youtube": null,
     "linktree": null,
+    "illustration": "assets/images/churches/places/sevilla.svg",
     "photo": null,
     "bible": null,
     "spotify": null
@@ -628,7 +633,7 @@
     "kind": "mission",
     "name": "Esperanza San José",
     "pastor": "Josué Zamarrón",
-    "pastorPhoto": null,
+    "pastorPhoto": "assets/images/missionaries/josue-zamarron.webp",
     "residentPastor": null,
     "schedule": "12:00 p.m.",
     "whatsapp": null,
@@ -646,6 +651,7 @@
     "instagram": null,
     "youtube": null,
     "linktree": null,
+    "illustration": "assets/images/churches/places/rinconada.svg",
     "photo": null,
     "bible": null,
     "spotify": null
@@ -655,7 +661,7 @@
     "kind": "mission",
     "name": "Iglesia Bautista Revolución (Houston)",
     "pastor": "Pablo Gómez Villanueva",
-    "pastorPhoto": "assets/images/pastors/pablo-gomez.webp",
+    "pastorPhoto": "assets/images/missionaries/pablo-gomez.webp",
     "residentPastor": null,
     "schedule": "5:00 p.m.",
     "whatsapp": null,
@@ -696,6 +702,7 @@
     "instagram": null,
     "youtube": null,
     "linktree": null,
+    "illustration": "assets/images/churches/places/arteaga.svg",
     "photo": null,
     "bible": null,
     "spotify": null
@@ -704,7 +711,7 @@
     "id": "tulancingo",
     "name": "Iglesia Bautista de Tulancingo",
     "pastor": "Alejandro Hernández Alvarado",
-    "pastorPhoto": null,
+    "pastorPhoto": "assets/images/pastors/alejandro-hernandez.webp",
     "residentPastor": null,
     "schedule": "10:30 a.m.",
     "whatsapp": null,
@@ -719,7 +726,7 @@
     "instagram": null,
     "youtube": null,
     "linktree": null,
-    "photo": null,
+    "photo": "assets/images/churches/tulancingo.webp",
     "bible": null,
     "spotify": null
   }

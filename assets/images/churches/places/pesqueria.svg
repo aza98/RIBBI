@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="0.72"><stop stop-color="#49bcd8"/><stop offset="1" stop-color="#fff0ba"/></linearGradient>
+    <g id="bird"><path stroke="#112f49" stroke-width="4" d="M-20-7Q-5-6 0 4Q6-8 19-10" /></g>
+    <g id="cloud"><path fill="#fff4d7" d="M0 0L46-5Q57-25 88-17Q115-48 145-16Q170-19 181-5L228 0Z"/></g>
+    <g id="agave"><path fill="#112f49" d="M-13 0Q-34-37-73-48Q-40-51-20-34Q-43-72-52-85Q-20-71-8-48L0-115L10-51Q28-83 56-94Q32-62 24-35Q49-60 79-60Q39-35 22-4Z"/><path fill="#32888a" d="M0-7L0-115L10-51L4-16L37-61L15-14L52-48L14-5Z"/></g>
+  </defs>
+  <rect fill="url(#sky)" x="0" y="0" width="640" height="360"/>
+  <circle fill="#fff0b0" cx="425" cy="123" r="73"/>
+  <g transform="translate(32 74) scale(0.87)"><use href="#cloud"/></g>
+  <g transform="translate(498 106) scale(0.8)"><use href="#cloud"/></g>
+  <path fill="#85b7b4" d="M0 116L97 155L183 95L255 158L333 137L410 186L524 132L575 142L640 98V240H0Z"/>
+  <path fill="#43838f" d="M0 120L126 179L153 172L236 203L376 185L421 192L598 147L640 139V260H0Z"/>
+  <path fill="#cfb661" d="M0 177Q126 193 284 209Q486 209 640 171V360H0Z"/>
+  <path fill="#edcd82" d="M0 235Q103 206 301 220L640 208V360H0Z"/>
+  <path fill="#3a9ead" d="M301 207C86 221 477 218 373 244C280 263 99 239 113 296L227 360H495C453 302 151 297 284 279C596 240 481 225 315 219Q211 216 324 207Z"/>
+  <path stroke="#b0ead9" stroke-width="5" d="M254 256H343M202 266H250M359 338L288 319M382 243H408M284 213H306" />
+  <path fill="#778c53" d="M0 197Q75 207 171 240L0 260ZM640 198Q445 220 407 279L640 247Z"/>
+  <path fill="#2a776b" d="M0 203Q156 243 237 360H0ZM640 218Q525 230 349 324L532 360H640Z"/>
+  <g transform="translate(90 329) scale(1.24)"><use href="#agave"/></g>
+  <g transform="translate(162 347) scale(0.67)"><use href="#agave"/></g>
+  <g transform="translate(553 315) scale(1.1)"><use href="#agave"/></g>
+  <g transform="translate(624 326) scale(0.78)"><use href="#agave"/></g>
+  <path fill="#112f49" d="M0 293L58 309L152 317L246 360H0ZM640 280L557 298L450 333L420 360H640Z"/>
+  <g transform="translate(310 70) scale(1.1)"><use href="#bird"/></g>
+  <g transform="translate(267 97) scale(0.7)"><use href="#bird"/></g>
+  <g transform="translate(365 81) scale(0.58)"><use href="#bird"/></g>
+</svg>

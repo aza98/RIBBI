@@ -1,7 +1,3 @@
-/*
- * Animated fruit band and scale.
- */
-/* A cyan poster (white short bold type only, no reading copy on cyan) beside copy on the page background. */
 .fruit-band {
   display: grid;
   gap: 2rem;
@@ -27,24 +23,29 @@
 }
 
 .fruit-scale span {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: .25em;
   white-space: nowrap;
   transform-origin: left bottom
 }
 
 .fruit-scale span:nth-child(1) {
-  font-size: min(9cqi, 1.75rem)
+  font-size: min(9cqi, 2rem)
 }
 
 .fruit-scale span:nth-child(2) {
-  font-size: min(13cqi, 2.75rem)
+  font-size: min(11cqi, 3rem)
 }
 
 .fruit-scale span:nth-child(3) {
-  font-size: min(16cqi, 5.5rem)
+  font-size: min(12.5cqi, 4rem)
 }
 
 .fruit-scale figcaption {
+  display: flex;
+  align-items: center;
+  gap: .5em;
   font-size: .875rem;
   font-weight: 600
 }
@@ -58,27 +59,23 @@
   }
 
   .fruit-scale span:nth-child(2) {
-    animation-range: cover 15% cover 42%
+    animation-range: cover 10% cover 38%
   }
 
   .fruit-scale span:nth-child(3) {
-    animation-range: cover 25% cover 50%
+    animation-range: cover 18% cover 42%
   }
 }
 
 @keyframes fruit-pop {
   from {
-    opacity: 0;
-    transform: translateY(.4em) scale(.5) rotate(-4deg)
+    opacity: .35;
+    transform: translateY(.4em) scale(.48)
   }
 
-  60% {
+  76% {
     opacity: 1;
-    transform: translateY(0) scale(1.15) rotate(1deg)
-  }
-
-  80% {
-    transform: scale(.96) rotate(0)
+    transform: translateY(0) scale(1.06)
   }
 
   to {
@@ -103,7 +100,7 @@
   }
 
   .fruit-band .fruit-scale {
-    min-height: 22rem;
-    padding: 2.5rem
+    min-height: clamp(17rem, 30vw, 22rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem)
   }
 }

@@ -5,35 +5,35 @@ colors:
   brand: "#00c0f6"
   brand-strong: "#006e96"
   on-brand: "#ffffff"
-  secondary: "#1f3a93"
+  secondary: "#0f4c8a"
   on-secondary: "#ffffff"
   accent: "#e8a317"
-  on-accent: "#1a2238"
+  on-accent: "#12233a"
   accent-strong: "#8e5f00"
-  bg: "#fffdf8"
-  surface: "#f7f3ea"
-  surface-2: "#efe8da"
-  text-primary: "#1a2238"
-  text-secondary: "#4e5670"
-  border: "#ddd5c6"
+  bg: "#ffffff"
+  surface: "#f3f9fc"
+  surface-2: "#e5f1f7"
+  text-primary: "#12233a"
+  text-secondary: "#485b70"
+  border: "#c8dce6"
   whatsapp: "#25d366"
   logo: "#4e5670"
   logo-on-dark: "#d9dee7"
   # Dark theme (tokens.css)
-  dark-bg: "#0f1626"
-  dark-surface: "#172036"
-  dark-surface-2: "#1f2a44"
-  dark-text-primary: "#f3f5fa"
-  dark-text-secondary: "#b6bfd3"
-  dark-border: "#33405e"
+  dark-bg: "#0c1823"
+  dark-surface: "#122331"
+  dark-surface-2: "#1a3142"
+  dark-text-primary: "#f2f8fb"
+  dark-text-secondary: "#afc3d0"
+  dark-border: "#2d485b"
   dark-brand-strong: "#5cd4fa"
-  dark-secondary: "#8fb4ff"
+  dark-secondary: "#9cc7fa"
   dark-accent: "#f2c14e"
   # Event palettes, fixed in both themes (events.css, tokens.css)
-  ejes: "#aec3cd"
-  ejes-ink: "#5e1f1c"
-  ejes-red: "#7a2a26"
-  ejes-cream: "#f4ebdd"
+  ejes: "#c0d3d9"
+  ejes-ink: "#521c1b"
+  ejes-red: "#812822"
+  ejes-cream: "#fff6e6"
   escape-forest: "#28341a"
   escape-olive: "#5b6435"
   escape-ivory: "#fcf9e0"
@@ -78,9 +78,9 @@ paths updated 2026-10-24).
 
 ## Identity and palette
 
-Aim for a warm, communal, clear interface. Cyan anchors the sibling identity;
-navy distinguishes RIBBI; gold adds restrained emphasis. Use calm warm cream
-surfaces, readable headings, and Spanish labels. Reuse existing components.
+Aim for a warm, communal, clear interface. **Cyan and white lead.** The page
+is pure white; cards, panels and the footer are the same white tinted with cyan. Deep blue
+is for fills in drawings, map pins and focus; gold marks missions and small details. Use readable headings, and Spanish labels. Reuse existing components.
 
 | Token | Light | Dark |
 | --- | --- | --- |
@@ -90,18 +90,18 @@ surfaces, readable headings, and Spanish labels. Reuse existing components.
 | --color-whatsapp | #25D366 (floating WhatsApp button only) | Same |
 | --color-brand-hover | cyan mixed 78% with black | Same |
 | --color-brand-strong | #006E96 | #5CD4FA |
-| --color-secondary | #1F3A93 | #8FB4FF |
-| --color-on-secondary | #FFFFFF | #0F1626 |
+| --color-secondary | #0F4C8A | #9CC7FA |
+| --color-on-secondary | #FFFFFF | #0C1823 |
 | --color-accent | #E8A317 | #F2C14E |
-| --color-on-accent | #1A2238 | #0F1626 |
+| --color-on-accent | #12233A | #0C1823 |
 | --color-accent-strong | #8E5F00 | #F2C14E |
-| --color-bg | #FFFDF8 | #0F1626 |
-| --color-surface | #F7F3EA | #172036 |
-| --color-surface-2 | #EFE8DA | #1F2A44 |
-| --color-text-primary | #1A2238 | #F3F5FA |
-| --color-text-secondary | #4E5670 | #B6BFD3 |
-| --color-border | #DDD5C6 | #33405E |
-| --color-focus | var(--color-secondary) (#1F3A93) | var(--color-secondary) (#8FB4FF) |
+| --color-bg | #FFFFFF | #0C1823 |
+| --color-surface | #F3F9FC | #122331 |
+| --color-surface-2 | #E5F1F7 | #1A3142 |
+| --color-text-primary | #12233A | #F2F8FB |
+| --color-text-secondary | #485B70 | #AFC3D0 |
+| --color-border | #C8DCE6 | #2D485B |
+| --color-focus | var(--color-secondary) (#0F4C8A) | var(--color-secondary) (#9CC7FA) |
 
 Implement with var(--token); keep raw hues inside token/theme definitions
 ([tokens.css](assets/css/core/tokens.css)). Keep RGB companions synchronized. The theme
@@ -111,13 +111,17 @@ applies. The gold accent (--color-accent) is never text on light
 surfaces: use it only as a fill with --color-on-accent text, and use
 --color-accent-strong for accent-colored text, borders, or icons on surfaces.
 
-**ESCAPE palette.** ESCAPE (the events-page panel and its lineup hover) has its own
-earthy palette, the same in both themes: --escape-forest #28341A (panel),
---escape-olive #5B6435 (steps, countdown cells), --escape-ivory #FCF9E0 (text, Instagram
-card), --escape-sand #D49B54 (the name, its spelled-out letters, hover fill; 5.5:1 on
-forest) and --escape-terra #B66B22 (in events.css: every third step; 3.2:1 on
-forest and 3.9:1 with ivory on top, so fills, icons and large text only). Sand is the text
-accent on forest; terracotta never carries small copy.
+**One role, one color.** Primary buttons are cyan with white; secondary buttons are an
+outline in --color-brand-strong with a 14% cyan hover. Links, the highlighted words of a heading and
+icons on surfaces use --color-brand-strong, never deep blue or gold. Every card is
+--color-surface with a 1px --color-border. Inside an event card the event palette replaces these.
+Colors that do not follow the theme (pins, labels on a photo, event artwork) are tokens too:
+--color-ink, --color-pin, --color-pin-mission, --ejes-\*, --escape-\*, --cima-\*.
+
+**Event artwork.** EJES pairs a mountain zip line with maroon and sky blue.
+ESCAPE pairs a campfire with forest green, ivory and warm sand (#EFB670).
+The local SVGs supply the same landscape and moving detail on Home and Events.
+CIMA uses photos from the gathering with navy, mint and pink.
 
 **Brand rule — white on cyan.** Any text or icon placed on the brand cyan
 (--color-brand) is white (--color-on-brand), in every page, component and theme.
@@ -153,9 +157,9 @@ resolution. 375px does not represent every iPhone; Android has no universal
 360px viewport. Browser zoom, scaling, window size, and tablet multitasking
 change available space. Check landscape and shorter heights for fixed controls.
 
-Existing navigation switches at 992px, matching Bootstrap lg. Preserve that
-contract unless changing it is intentional. 1024px is a review reference, not
-Bootstrap's lg threshold. Existing queries take precedence over invented tiers.
+The wide navigation requires both 992px (Bootstrap lg) and 62em so a larger
+browser font keeps the compact menu until the links and both actions fit.
+1024px is a review reference. Existing queries take precedence over invented tiers.
 
 Preserve safe-area gutters, top/bottom content clearance, fluid images, wrapping
 labels, readable text widths, and at least 44px touch targets. Center bounded
@@ -164,36 +168,45 @@ a 1440px content cap without a design decision. PWA mode (`html[data-display=sta
 
 ## Screen design map
 
-The four public pages contain Spanish introductions and contextual discovery
-links for people/families looking for a church and pastors/leaders learning about
-the network. Preserve this content during unrelated aesthetic work. The directory contains 28 church records, CIMA has published details, and
-WhatsApp is configured. EJES/ESCAPE have dates but no further details;
+The four public pages speak to people/families looking for a church and pastors/leaders learning about
+the network, with short Spanish texts ([visual first](#visual-first)). Preserve this content during unrelated aesthetic work. The directory contains 28 church records, CIMA has published details, and
+WhatsApp is configured. EJES and ESCAPE have dates, activities and links to El Saucillo. Please
 keep unavailable content and missing optional contact values honest.
 
 | Screen | Design role | Styles |
 | --- | --- | --- |
-| index.html (`home`) | Hero (headline, lead, one CTA with the live "n iglesias en la Red" count, beside a 3-column photo wall: each tile links to that church's card in Iglesias, its name, wrapping to two lines rather than being cut, turns cyan on hover/focus; with motion allowed and scroll-driven animation support the wall is clipped and its columns move in opposite directions on scroll through a CSS view timeline, otherwise a static mosaic beside which the copy stays pinned at the top from 768px, so the headline and action never fall below the first screen; keyboard focus brings a clipped tile into view), Fruto poster (cyan panel with the growing “Fruto. Más fruto. Mucho fruto.” and Juan 15, story and CTA on the page background), church map preview framed on the Americas, upcoming EJES/ESCAPE countdowns first (side by side even on mobile, only days and hours below 768px, hours and minutes once under a day; `assets/css/components/countdown.css`), CIMA as a compact recap strip (`assets/css/components/cima-hero.css`) (the map is created when the reader comes near and opens as it enters, its pins pulse once, event cards rise from the sides and the CIMA globe turns with the scroll: all CSS, nothing loops, off with reduced motion); one action per section, no GSAP on this page | assets/css/pages/index.css |
-| pages/network.html | Hero with only the biblical-vision title, lead and the animated SVG network (four dashed 3/5/7/10 rings whose tags count up, pointer parallax); it fills the first screen from 992px, and below 992px the order is title → SVG (≤19rem / 36svh) → lead. Its own 3.5.7.10 section follows: title and Hechos 1:8 quote side by side from 768px, then four color-coded circles (Jerusalén, Toda Judea, Samaria, Lo último de la tierra) that grow with their number on one cyan→navy→gold→ink line (subgrid steps, circles sized with container units; per-number explanations are still pending). History with growth tree labelled “1988” and “Hoy · n iglesias” (live count from churches.json), the shared Fruto poster (copy left, cyan poster right), principles whose icon/title/reference group stays sticky beside the copy from 768px, doctrine with the balance under its heading; leader entry at #colaborar (one panel: question and signature, then two flat paths split by a hairline: families → Iglesias, pastors → config-driven WhatsApp link, honest note when no contact) | assets/css/pages/network.css |
-| pages/churches.html | Map-first finder with a navy “Cerca de mí” button beside the filters (geolocation on request, with a one-line privacy note: sorts the cards by distance, adds “a n km” chips on the covers, a navy you-are-here dot and frames the nearest church; .htaccess allows geolocation=(self)); every card opens with a 2:1 cover (church photo, or a navy panel with the church icon in faint concentric rings; gold with a globe for missionaries); full-bleed map + card carousel below 992px (swipe/snap kept, scrollbar replaced by prev/next cyan buttons with an "n de total" counter and a thin progress bar); card panel + map filling the viewport above; all church cards share one height (actions pinned to the bottom, contacts behind a hairline; from 992px the vertical list keeps a thin cyan scrollbar thumb on a surface-2 track); muted grayscale tiles so cyan markers stand out; the map opens framed on the Americas, where 23 of the 25 churches with a pin are (Spain and the missionaries are one zoom-out or the Misioneros filter away; the same rule frames Home's preview, `RIBBI.churchMap.frame`); an «Ir a una iglesia» native picker, shaped like the filter pills, sits beside «Cerca de mí» and jumps to any church by place (it shows every card again when the Misioneros filter hides it); each card adds a full-width ghost «WhatsApp» (else «Llamar») under «Cómo llegar», and that icon leaves the contact row | assets/css/pages/churches.css |
-| pages/events.html | A jump strip (EJES · ESCAPE · CIMA, each in its palette; one aligned row per event below 720px (name · edition over date · round arrow), three tiles from there) and one full-width card per event in its own palette: EJES 2027 Invictus (dusty blue and maroon; the Instagram reel sits behind a cream «Ver video» cover and loads from Instagram only on click; covers are 16:9 in one column and 4:5 beside the copy from 880px, with «Se carga desde Instagram» under the button; without JavaScript only the caption link shows), ESCAPE Transformación (forest, ivory and sand; an Instagram post behind an ivory «Ver publicación» cover, same behavior) and CIMA 2026 Despliegue (navy, mint and pink; concluded recap with figures, voices and photos). Every card follows the same order: edition logo as the title (name + edition), slogan, full name, summary, date, countdown or figures, «Qué vivirás» / «Así se vivió» always visible, actions (icons on the left; CIMA follows its account first, while EJES and ESCAPE keep a single Instagram button, the media cover, which names the account, with «El Saucillo» under the post). Media alternates sides from 880px | assets/css/pages/events.css |
-| pages/privacy.html | Breadcrumb above the title (Inicio › Aviso de privacidad); layered notice: “Lo esencial” (one surface-2 panel with four facts split by hairlines, two columns from 768px) then the full notice as folding panels: each h3 holds a full-width button with a chevron right before the label (points to the text closed, down open); bodies close with hidden="until-found" so find in page still opens them; “Abrir todo”, #id deep links and print open everything; without JavaScript every panel stays open; no GSAP on this page | assets/css/pages/privacy.css |
-| app/settings.html | PWA settings tab, three groups: Preferencias (Aspecto as a Claro / Oscuro / Auto segmented control with a swatch each, Idioma as Español / English segments, Avisos de la Red switch only while onesignal.appId is set, Botón de WhatsApp switch only in standalone), Esta app (logo, version, status chips for connection, offline use and mode, Buscar actualizaciones, install button or iPhone steps when applicable, disclosures for install and offline, contact link) and Privacidad y enlaces (Estadísticas de uso switch when analytics is configured, El Saucillo, Aviso de privacidad). Group titles carry the brand diamond and rows a tinted icon tile ([ecosystem design](docs/ecosystem-design.md)). Two columns from 768px (Preferencias left, the app groups right); the floating WhatsApp button is hidden so it never covers a control. The web gear popover carries only Preferencias (plus an “Instalar la app” row while the browser can install) | assets/css/pages/settings.css |
+| index.html (`home`) | Hero (headline, lead, one CTA with the live "n iglesias en la Red" count, beside a 3-column photo wall: each tile links to that church's card in Iglesias, its name, wrapping to two lines rather than being cut, turns cyan on hover/focus; with motion allowed and scroll-driven animation support the wall is clipped and its columns move in opposite directions on scroll through a CSS view timeline, otherwise a static mosaic beside which the copy stays pinned at the top from 768px, so the headline and action never fall below the first screen; keyboard focus brings a clipped tile into view), Fruto poster (cyan panel with the growing “Fruto. Más fruto. Mucho fruto.” and Juan 15, story and CTA on the page background), church map preview framed on the Americas, upcoming EJES/ESCAPE countdowns first (side by side even on mobile, only days and hours below 768px, hours and minutes in the last day, minutes and seconds in the last hour; `assets/css/components/countdown.css`), CIMA as a compact recap strip (`assets/css/components/cima-hero.css`); the map section lists what each card has as three icon facts (Horarios, Pastores, Cómo llegar) (the map is created when the reader comes near and opens as it enters, its pins pulse once, event cards rise from the sides and the CIMA globe turns with the scroll: all CSS, nothing loops, off with reduced motion); GSAP adds one-time motion to the illustrated headings, camp scenes and clocks when motion is enabled | assets/css/pages/index.css |
+| pages/network.html | The mission headline and lead share a row from 900px. A single illustrated panorama connects Jerusalem to the coast. The four numbers and places appear together along its base. Below, the vision heading and the Acts 1:8 quotation share a row from 768px. A gold family starts the growth tree. Its branches reach three generations of blue people as the page scrolls. The illustrated heading, “1988 · 1 familia” and “Hoy · n iglesias · n misioneros” (live counts) and «Leer la historia» stay together below the tree, to its right from 768px. The shared Fruto poster (copy left, cyan poster right), three principles (a sprout in a heart, two linked churches and a globe with a paper plane, each with title, reference, one line, «Leer más»; three across from 768px), doctrine as an open Bible heading and illustrated scales on a book, with musical notes and a shirt in the pans, one line and «Leer más» (`.more`, native details with the owner's full text); leader entry at #colaborar (one panel: question and signature, then two flat paths split by a hairline: families → Iglesias, pastors → config-driven WhatsApp link, honest note when no contact) | assets/css/pages/network.css |
+| pages/churches.html | Map-first finder with optional distance sorting, a native church picker and filters. Below 992px a swipeable list follows the map and navigation arrows. Wider screens have a scrollable column beside the map. All visible cards match the tallest in both layouts. Church covers use 16:9 photos or local scenes. Missionary profiles show full photographs at their natural aspect ratio or 11:10 illustrations. Only a named pastor gets a separate portrait row. Vary the subject even within a city. The optional illustration evokes the area without depicting a specific meeting place. The map shortcut sits beside the name. Pastor, schedule, address and primary actions stay visible, including pending information. Secondary contacts open inside the card without resizing it. Navy church pins and gold mission pins cluster separately. «Vista inicial» restores the current filter’s framing. The default view frames the Americas, while Misioneros includes all continents. | assets/css/pages/churches.css |
+| pages/events.html | Illustrated links lead to EJES, ESCAPE and CIMA. The camp posters pair each edition’s logo and audience with its date, venue, clock and activities. Media alternates sides from 880px. Instagram loads on request, with a direct link when scripts are off. The CIMA recap includes figures, speakers and linked photographs that open in a native dialog with arrow keys and on-screen controls. | assets/css/pages/events.css |
+| pages/privacy.html | Breadcrumb above the title (Inicio › Aviso de privacidad); topic shortcuts to data, cookies, ARCO rights and the full notice, then “Lo esencial” (four illustrated facts, two columns from 768px) then the full notice as folding panels (the first one, «Quién es el responsable», opens with the notice's two introductory paragraphs): each h3 holds a full-width button with a leading icon and a trailing chevron. Open headings remain visible during long answers on taller screens; bodies close with hidden="until-found" so find in page still opens them; “Abrir todo”, #id deep links and print open everything; without JavaScript every panel stays open; GSAP only on the illustrated heading | assets/css/pages/privacy.css |
+| app/settings.html | Illustrated sliders introduce the full settings page. Aspecto previews Claro, Oscuro and Sistema. Idioma, Avisos de la Red (when configured) and Botón de WhatsApp (installed app only) follow. Privacidad groups analytics consent with the privacy notice. Esta app shows version, mode, connection, offline availability, updates and help. Enlaces leads to contact options and El Saucillo. From 48em preferences and privacy sit beside app status and links. The floating chat button stays hidden. The browser popover retains the compact controls and offers installation when available. | assets/css/pages/settings.css |
 | app/offline.html | Offline page the worker redirects to (`?from=` the requested page): centered screen with an inline SVG of the network motif in which one node lost its link (hollow, blinking twice with motion allowed), “Sin conexión.”, Reintentar (back to that page), a live status line that says it will retry and then “Conexión recuperada. Volviendo…” when the connection returns, and chips to the pages precached at install (Inicio, Conexión, Iglesias, Eventos); no navigation chrome | assets/css/pages/offline.css |
-| app/splash.html | PWA launch splash (manifest start_url): cyan screen with a CSS-only intro of about 1.2 s on the first launch only (later launches open Home at once, `ribbi:splash`) (the logo drops and bounces, the letter-spaced RIBBI wordmark rises at the bottom, the page zooms out) while Home is prerendered (speculation rules, `inline-speculation-rules` in the CSP) or prefetched; then location.replace to index.html; no progress bar (nothing real to measure) and no GSAP; tap/key skips; reduced motion shows it still for 0.5 s; no-JS keeps an "Ir al inicio" link | assets/css/pages/splash.css |
+| 404.html | Not found: the offline page's layout with a missing document under a magnifying glass, “No encontramos esta página.” and chips to the four pages; both languages, any depth | assets/css/pages/offline.css |
+| app/splash.html | The centered mark and name share the theme of Inicio. On first launch, one cyan stroke travels through the wave in the mark for 960 ms. The name remains still. The page prefetches or prerenders Inicio and opens it with location.replace. Subsequent launches go straight there (`ribbi:splash`). Tap or press a key to skip. Reduced motion holds the unanimated mark for 500 ms. The “Ir al inicio” link works without scripts. | assets/css/pages/splash.css |
 
 Shared chrome styles live in `assets/css/components/` and its behavior in
 `assets/js/components/`. Navigation markup is repeated across HTML; `tools/verify.mjs`
-checks the copies. `assets/js/components/footer.js` generates
-the footer (a full-width --color-surface-2 panel with rounded top corners: logo brand
-with the network's full name under it (and contact.address once set), then three titled link groups (Explora RIBBI, Enlaces, Redes; on phones Explora and Enlaces side by side and Redes full width below) (icons in tinted circles that fill cyan on hover; hairline-separated on mobile) — Explora RIBBI, Enlaces (Aviso de privacidad, El Saucillo) and Redes (YouTube, two Facebook
-pages, WhatsApp number, and the contact.email link once set) — and a short credit line, “© year RIBBI” and “Hecho con ♥ para Dios”, split left and right from 768px; identity + three columns from 768px; with forced colors the current page in the navbar and tab bar gets an outline)
-and `assets/js/components/whatsapp-button.js` the contact button; empty configuration hides rows. The footer is hidden in the installed app at every width.
+checks the copies. `assets/js/components/footer.js` renders the web footer on a rounded
+`--color-surface` panel. The navbar lockup, network name and optional address sit with
+the WhatsApp number and optional email. Explora RIBBI, Enlaces and Síguenos share
+the navbar’s 44px targets and current-page treatment. Only the icons move on press
+and reduced motion keeps them still. On phones the four main links form two rows
+above the other groups. The three groups sit side by side from 40em and share a
+row with the identity from 62em. The credit line clears the floating cookie and
+installation notices. `assets/js/components/whatsapp-button.js` renders the floating
+contact button. Empty configuration hides optional links. The footer stays hidden
+in the installed app at every width.
 Keep optional destinations empty until supplied. The icon-192.png, icon-512.png and icon-maskable-512.png files in
 assets/icons/app/ serve as manifest icons; this does not establish final brand approval. The master drawing is
 source-assets/site-images/icons/app/RIBBI-geometry.svg (shared shape, cyan). **The mark in RIBBI** is slate (#4E5670) on
 light surfaces and light gray (#D9DEE7) on dark ones, with the cross and waves as transparent holes; IBMty keeps it cyan.
-Pages draw logo.svg with `<use href=…logo.svg#mark>` (class `brand-mark`) so it follows the theme; the splash tile is
-white in both themes and uses the slate. App icons are opaque white with the slate mark, as iOS draws light icons
+Pages draw logo.svg with `<use href=…logo.svg#mark>` (class `brand-mark`) so it follows the theme.
+The splash uses the same mark without a tile. Its single CSS stroke follows the centerline of the lower cutout.
+The manifest uses the dark canvas (`#0C1823`) to avoid a white flash at night. The system can show
+that color briefly on a light launch. Splash and Inicio declare both color schemes up front,
+then apply the saved preference before loading the shared styles. The brand chrome stays cyan.
+App icons are opaque white with the slate mark, as iOS draws light icons
 (RIBBI-ios-dark.svg keeps a dark version, gradient #313131 → #141414, for reference; a web app ships one set).
 Browser-tab sizes keep the four pieces of logo.svg but are redrawn on the pixel grid (masters
 RIBBI-small-32.svg and RIBBI-small-16.py): favicon.svg uses the 32 px drawing and follows the browser's color
@@ -203,31 +216,58 @@ Home's hero keeps one idea: the headline and a single action, with the church co
 the photo wall as the visual. The wall's photos come from `assets/images/instagram/` (post links are
 recorded in that folder's README); the first two tiles of each column load eagerly, the rest lazily.
 Below, the Fruto poster (`.fruit-band` in `assets/css/components/fruit-scale.css`, shared with Red: a cyan figure
-with white short bold type, no reading copy on cyan, beside copy on the page background) routes to Red. The church map preview (#descubre) follows, framed on
+with bold white type and a person, pair and group beside the three lines, beside copy on the page background) routes to Red. The church map preview (#descubre) follows, framed on
 Mexico to the Caribbean (churches outside that frame stay on the full map); its markers deep-link into
 Iglesias; on touch devices it disables dragging so the page scrolls, and a count pill sits at the top-left.
 Events lead with the dated EJES and ESCAPE cards, then CIMA as a recap strip. Each
 section keeps a single action; sections alternate composition (copy left, figure left, copy left).
-Shared map, marker and cluster styles live in `assets/css/components/church-map.css`; zoom is a floating translucent vertical pill (44px buttons, Spanish labels) at the bottom-right, with visible OpenStreetMap attribution at the bottom-left. The preview count pill sits at the top-left. Interior pages have no breadcrumb (.page-trail removed in web and PWA) except Privacidad, the one page the navbar does not mark: it carries a small “Inicio › Aviso de privacidad” trail (.crumbs in privacy.css: nav + ol, the current page a link with aria-current, a drawn chevron between items, 44px targets) and use readable
+The map clamps both dragging and zoom to the tile world. Its minimum zoom follows the longer edge of the viewport. Shared map, marker and cluster styles live in `assets/css/components/church-map.css`; zoom controls have 44px targets and move to the top left in the mobile missionary view to keep Australia visible. OpenStreetMap attribution stays at the bottom left. The preview count pill sits at the top-left. Interior pages have no breadcrumb (.page-trail removed in web and PWA) except Privacidad, the one page the navbar does not mark: it carries a small “Inicio › Aviso de privacidad” trail (.crumbs in privacy.css: nav + ol, the current page a link with aria-current, a drawn chevron between items, 44px targets) and use readable
 introductions, practical guidance and onward links (.next-pages: two large surface tiles with a cyan arrow bubble, stacked on mobile, side by side from 768px). Content styles used by two or more
 pages live in `assets/css/components/` (content, buttons, next-pages): fluid League Spartan headings, bounded Poppins reading copy,
 cyan pill actions and underlined contextual links.
-Content grids expand at 768px; the navigation switch remains at 992px.
+Illustrated headings (.visual-title) pair a small scene with the whole phrase. Section illustrations
+in ui.svg and the inline animated principle drawings use a 96 × 80 canvas, theme ink, cyan and gold. Keep the smaller 24 × 24 symbols for controls.
+Content grids expand at 768px. Navigation expands at 992px with the default 16px font.
+
+## Icons
+
+Icon first: every action, fact and state leads with its icon, and the label follows.
+
+- One set, `assets/icons/ui.svg`, used as `<svg class=icon aria-hidden=true><use href=…/ui.svg#name></use></svg>`
+  (`RIBBI.icon(name)` in scripts). 24-unit grid, 1.75 round line in `currentColor`, no fills except **one solid
+  dot**, the node of the network, colored by `--icon-node`. New icons follow this; no second style, no icon font.
+- One meaning, one icon, everywhere: network = Conexión, church = Iglesias, calendar = Eventos and dates, mission =
+  misioneros, web = website, tree = El Saucillo, pin = address, clock = schedule, offline = no connection.
+- Text beside an icon stays, except on the gear, menu, close and WhatsApp buttons, which have accessible names.
+- Do not write two hyphens in a row inside a comment of the file: it stops being valid XML and every icon disappears.
+
+## Visual first
+
+- A section opens with its drawing, photo, map or figures. The title and **one short line** (about 12 words) follow.
+- Text never repeats what the picture, the date, the counter or the chip beside it already says.
+- Facts are icon + one to three words, not sentences.
+- Longer copy by the owner is not cut: it folds behind «Leer más» (`details.more` on Conexión), word for word. Its
+  summary takes its name from the section title through `aria-labelledby`.
+- Not subject to this: Scripture, the legal notice (it folds, unedited) and church data.
 
 ## Components, accessibility and motion
 
 - Preserve body[data-page], data-nav-id, active-state logic and aria-current.
 - Both navigation designs are floating translucent pills (blur, soft shadow,
-  hairline border). Below 992px: top pill with the settings gear (left), centered
-  brand and hamburger (right); the hamburger expands the links and the CTA
-  (`assets/js/components/navigation.js`). In the browser this is the only navigation and the tabbar
+  hairline border). The compact top pill has the settings gear on the left, centered
+  brand and hamburger on the right. The menu scrolls within the safe area and uses two
+  columns on short, wide screens. Floating notices step aside until it closes.
+  In the browser this is the only navigation and the tabbar
   is hidden. Only in the installed PWA (`html[data-display=standalone]`), at every width, the
   enhanced top pill and the footer are hidden (--navbar-clearance becomes the top safe-area
   inset plus 1rem) and the bottom tabbar pill is shown, whose active item shows a cyan circle
-  behind its icon (white icon) with a cyan-strong label; --tabbar-clearance is
-  0px unless it shows. At 992px+: full top pill with the links centered, the CTA (an outline there, so each page's own primary action leads) and the
-  gear last; active link uses a tinted pill. The gear opens the settings popover (under the
-  gear: left edge below 992px, right edge from there) when supported. Without successful
+  behind its white icon with a cyan-strong label. The single row is 64px high at default
+  text size, with 54px targets, a 32px active circle and a 2px gap between each icon
+  and label. Tabs share spare width and wrap
+  as whole items when text is enlarged. Reserve the measured bar height and the full
+  bottom safe area. In the wide header, center the links between the brand and the
+  outlined CTA with the gear last. The active link uses a tinted pill. Align the
+  settings popover to the same edge as its gear. Without successful
   initialization, the header stays expanded in document flow and its settings link opens
   app/settings.html. Same gear position as IBMty ([ecosystem design](docs/ecosystem-design.md)).
 - Keep --navbar-clearance and --tabbar-clearance aligned with fixed chrome.
@@ -236,17 +276,29 @@ Content grids expand at 768px; the navigation switch remains at 992px.
   padding; hairline-topped sections pad their top by the same amount as the gap, so the line sits centered between topics).
 - Preserve skip links, labeled landmarks, visible focus and keyboard operation.
 - Check hover, pressed, disabled, loading and error states when introduced.
-- Analytics consent (.consent): non-blocking floating card above the tabbar/bottom edge, one sentence plus two equal pill buttons (Rechazar ghost, Aceptar cyan); stacked on mobile, one row from 768px; shown only when analytics.measurementId is set and no choice is stored; the Estadísticas de uso switch (gear popover and Ajustes page) changes it at any time and also closes an open card.
-- Push opt-in (installed PWA only, needs onesignal.appId): the same card as the consent one (`.consent--inline`: no float, no shadow, hairline border) placed in the page flow on Inicio and Eventos, after the content and before `.next-pages`, never over the content. Buttons “Ahora no” ghost / “Activar” cyan. “Ahora no” is remembered for 30 days and turns the card into one line saying where to do it later (Ajustes); success shows a one-line confirmation in place. No bell; the Settings switch Avisos de la Red is the way back to push ([ecosystem design](docs/ecosystem-design.md) D11).
-- Install offer (web, while the browser can install or on iPhone/iPad) on Inicio, Conexión, Iglesias and Eventos: a floating card (`.install-card`) like the consent one, which it waits for, with art, title, a close button (also Escape) and one action: “Instalar”, or the Add to Home Screen steps and “Entendido” on iPhone and iPad. Closing it folds it for 30 days into the floating “Instalar app” button at the bottom left (`.install-fab`), which installs or reopens the steps; installing shows a one-line confirmation. The gear popover adds an “Instalar la app” row while installing is possible ([ecosystem design](docs/ecosystem-design.md) D13).
-- Floating .whatsapp-button (bottom-right): fades out (.is-tucked, hidden from focus) while its own strip of the viewport overlaps the footer, .next-pages, a .church-map, the church arrows (.church-nav) or an install/push offer card, so it never covers zoom controls, onward or church arrows or the footer's WhatsApp row (`assets/js/components/whatsapp-button.js`).
-- Icons supplement readable labels; icon-only controls need accessible names.
+- The three notices use an illustrated heading, a short explanation and 44px or taller actions.
+  The cookie, phone and bell drawings come from the shared SVG sprite. Actions wrap at large text
+  sizes. The browser and installed app reserve the measured height of the floating notice so the
+  last link remains reachable. Increased contrast uses deeper cyan behind white action labels.
+- Analytics consent appears when analytics.measurementId is set and the visitor has yet to choose.
+  «Rechazar» and «Aceptar» carry equal weight. Privacidad shows the choice below the shortcuts.
+  Installed Ajustes shows it in place of the analytics switch. Elsewhere the notice floats above the
+  bottom safe area or tab bar. Either decision clears the way for the next eligible offer.
+- Notification opt-in stays inline on Inicio and Eventos in the installed app, before onward links
+  where present. It requires configured and supported notifications. «Ahora no» postpones the offer
+  for 30 days. The switch in Ajustes stays available. Activation shows confirmation, a retry message
+  or device instructions when permission is blocked.
+- The web installation offer floats on Inicio, Conexión, Iglesias and Eventos while installation
+  is available. A close button or Escape folds it into the «Instalar app» shortcut for 30 days.
+  The shortcut launches the browser prompt or reopens the iPhone and iPad instructions.
+  The gear menu also offers installation ([ecosystem design](docs/ecosystem-design.md) D13).
+- Floating .whatsapp-button (bottom-right): fades out (.is-tucked, hidden from focus) while its own strip of the viewport overlaps the footer, .next-pages, a .church-map, the church arrows (.church-nav), a link or button of the content, or an install/push offer card. Observe controls, never a whole tall section: that hid it for good on phones in Iglesias, Eventos and Privacidad, and the installed app has no footer (`assets/js/components/whatsapp-button.js`).
+- Icon-only controls need accessible names; every other icon sits beside a readable label.
 - Button and onward-link labels stay short (1–3 words, verb first, ≤ ~16 characters,
   e.g. “Ver iglesias”, “Abrir mapa”); every pill control uses `assets/css/components/buttons.css`:
   .action-link (filled primary, one per group) and .action-link--ghost (outline secondary,
-  inherits the surrounding ink; Events cards recolor the primary per palette). Trailing
-  arrow = goes to another page/section; leading icon = names the destination or action
-  (Instagram, envelope, location). Underlined .text-link is for onward links in prose
+  inherits the surrounding ink; Events cards recolor the primary per palette). The leading
+  icon names the destination or action; a trailing arrow appears only on the onward tiles (.next-pages). Underlined .text-link is for onward links in prose
   or page ends, never as a pill. Cyan .action-link pills never wrap (nowrap,
   flex: none) so they keep their shape at 320px. Context belongs in the heading, not the button.
 - Preserve early theme application (`assets/js/boot/theme.js`, storage key `ribbi:theme`).
@@ -254,11 +306,20 @@ Content grids expand at 768px; the navigation switch remains at 992px.
   `assets/css/core/` or `assets/css/components/` (one file per component, linked by
   every page in the same cascade order as `index.html`); single-page styles go in `assets/css/pages/`.
 - Respect reduced motion; essential content must always remain visible.
-- GSAP 3.15 (vendor/gsap, + ScrollTrigger) is loaded on pages/network.html (SVG
-  diagrams: network hero, 3.5.7.10 circles and line, growth tree, principle icons, balance, signature), always inside
-  gsap.matchMedia reduced-motion guards. Lines are drawn with stroke-dashoffset. GSAP leaves inline
-  transforms on the SVG nodes, so a CSS hover scale there never shows.
-  Pointer parallax runs only while the hero is visible.
+- In the installed tab bar only the pressed SVG moves. The house lifts and lands,
+  the network nodes link up, the church rises from its base, the calendar flips
+  from its binding and the gear turns one step. Keep the cyan circle and the
+  text still. With reduced motion, keep only the press ring and selection colors.
+- Illustrated headings on Inicio, Conexión, Iglesias, Eventos, Privacidad and Ajustes use local GSAP 3.15
+  and ScrollTrigger (components/visual-title.js). The SVG layers share the 96 × 80 canvas. Keep their
+  order in sync with each gesture. Play once on entry, including headings visible at page load.
+  Move only the artwork, leave text still and keep the complete illustration without motion or scripts.
+- Conexión also uses GSAP and ScrollTrigger for the panorama, growth tree, principle icons,
+  balance and signature inside gsap.matchMedia reduced-motion guards. The paper plane traces
+  a masked path once on entry while the sun rises. The clouds and boat move with scrolling.
+  All four labels and the complete landscape remain visible without motion or scripts.
+  The scales settle once on entry. Each pan stays level as the beam tilts above the fixed book.
+  GSAP leaves inline transforms on the SVG nodes, so a CSS hover scale there never shows.
 - Nothing moves on its own for more than 5 seconds (WCAG 2.2.2: longer motion needs a pause control): no
   endless loops; entrances, single pulses and motion tied to the scroll or the pointer are fine.
   Leaflet positions marker roots and CSS animates their inner visuals.

@@ -1,23 +1,26 @@
-/*
- * Bottom tab bar, shown only in the installed app (html[data-display=standalone]), at every width.
- */
+/* Shown only in the installed app, at every width. */
 .tabbar {
-  bottom: calc(0.75rem + env(safe-area-inset-bottom));
-  inset-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+  bottom: var(--tabbar-bottom);
+  inset-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
   display: none;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  flex-wrap: wrap;
   max-width: 30rem;
-  padding: .375rem
+  max-height: calc(100dvh - var(--tabbar-bottom) - env(safe-area-inset-top));
+  overflow-y: auto;
+  padding: 4px 6px;
+  border-radius: 40px
 }
 
 body .tabbar__item {
   display: flex;
+  flex: 1 0 0;
+  min-width: max-content;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: .25rem;
-  min-height: 3.5rem;
-  padding: .25rem .125rem;
+  gap: 2px;
+  min-height: 54px;
+  padding: 3px;
   border-radius: 1rem;
   color: var(--color-text-secondary);
   font-size: .75rem;
@@ -25,49 +28,152 @@ body .tabbar__item {
   line-height: 1.1;
   text-align: center;
   text-decoration: none;
-  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+  transition: color var(--motion-fast) var(--ease-standard)
+}
+
+/* Keep enlarged labels in balanced rows. */
+@media (max-width: 18.5em) {
+  .tabbar {
+    inset-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
+    border-radius: 24px;
+    letter-spacing: -.015em
+  }
+
+  body .tabbar__item {
+    flex-basis: 26%;
+    padding-inline: 2px
+  }
+}
+
+body .tabbar__item:focus-visible {
+  outline: none;
+  text-decoration: underline
+}
+
+body .tabbar__item:focus-visible .icon {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px
 }
 
 body .tabbar__item:hover:not([aria-current='page']) {
   color: var(--color-text-primary)
 }
 
-body .tabbar__item:hover:not([aria-current='page']) i {
+body .tabbar__item:hover:not([aria-current='page']) .icon {
   background: var(--color-surface-2)
 }
 
-body .tabbar__item:active {
-  transform: scale(.93)
-}
-
 .tabbar__item span {
-  max-width: 100%;
-  overflow-wrap: anywhere
+  white-space: nowrap
 }
 
-.tabbar__item i {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+.tabbar__item .icon {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
   border-radius: 50%;
-  font-size: 1.125rem;
-  line-height: 1;
-  transition: background-color var(--motion-base) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-base) var(--ease-spring)
+  transition: background-color var(--motion-base) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
 }
 
 body .tabbar__item[aria-current='page'] {
   color: var(--color-brand-strong);
-  font-weight: 600
+  /* Emphasize the label without moving its neighbours. */
+  -webkit-text-stroke: .025em currentColor
 }
 
-body .tabbar__item[aria-current='page'] i {
+body .tabbar__item[aria-current='page'] .icon {
   background: var(--color-brand);
   color: var(--color-on-brand);
   box-shadow: 0 2px 8px rgb(var(--color-brand-rgb) / .3)
 }
 
 :root[data-display=standalone] .tabbar {
-  display: grid;
-  bottom: calc(.25rem + env(safe-area-inset-bottom) / 2)
+  display: flex
+}
+
+/* Only the icon moves. */
+body .tabbar__item:active .icon {
+  box-shadow: 0 0 0 3px rgb(var(--color-brand-rgb) / .24)
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabbar__item .icon use {
+    transform-origin: center;
+    transition: transform var(--motion-fast) var(--ease-standard)
+  }
+
+  .tabbar__item:active .icon use {
+    transform: var(--tab-press)
+  }
+
+  .tabbar__item.is-arriving .icon use {
+    animation: var(--tab-gesture) var(--motion-slow) var(--ease-standard)
+  }
+
+  .tabbar__item[data-nav-id=home] {
+    --tab-press: translateY(1px) scale(.9);
+    --tab-gesture: tab-home
+  }
+
+  .tabbar__item[data-nav-id=network] {
+    --tab-press: scale(.8);
+    --tab-gesture: tab-connect
+  }
+
+  .tabbar__item[data-nav-id=churches] {
+    --tab-press: scaleY(.78);
+    --tab-gesture: tab-build
+  }
+
+  .tabbar__item[data-nav-id=churches] use {
+    transform-origin: center 88%
+  }
+
+  .tabbar__item[data-nav-id=events] {
+    --tab-press: rotate(-9deg) scale(.92);
+    --tab-gesture: tab-calendar
+  }
+
+  .tabbar__item[data-nav-id=events] use {
+    transform-origin: center 20%
+  }
+
+  .tabbar__item[data-nav-id=settings] {
+    --tab-press: rotate(-15deg) scale(.92);
+    --tab-gesture: tab-gear
+  }
+}
+
+@keyframes tab-home {
+  from { transform: var(--tab-press) }
+  40% { transform: translateY(-3px) }
+  76% { transform: translateY(.5px) scale(1.04, .95) }
+}
+
+@keyframes tab-connect {
+  from {
+    transform: var(--tab-press);
+    stroke-dasharray: 6 16
+  }
+  65% {
+    transform: scale(1.12);
+    stroke-dasharray: 16 16
+  }
+  to { stroke-dasharray: 16 16 }
+}
+
+@keyframes tab-build {
+  from { transform: var(--tab-press) }
+  60% { transform: scale(.98, 1.08) }
+}
+
+@keyframes tab-calendar {
+  from { transform: var(--tab-press) }
+  38% { transform: rotate(6deg) scaleY(.62) }
+  75% { transform: rotate(-2deg) }
+}
+
+@keyframes tab-gear {
+  from { transform: rotate(-60deg) scale(.92) }
+  72% { transform: rotate(5deg) }
 }

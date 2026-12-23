@@ -11,6 +11,7 @@ JPEG quality 55:
 The 1600 px exports and the original PNG, which no page uses, are kept in
 `source-assets/site-images/images/events/cima/gallery/`.
 
-To add a photo, export it at 800 px with the same name pattern and add one `<li>` to
-`.cima-gallery__grid` in `pages/events.html` before the Instagram tile; the grid needs
-no CSS change. The first item is the large one.
+To add a photo, export it at 800 px and add an image linked to its file in
+`.cima-media` in `pages/events.html` before the caption. Include translated alt
+text and check the grid at both widths. The first photo is the large one.
+The gallery dialog uses the same images in document order.

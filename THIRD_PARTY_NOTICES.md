@@ -1,6 +1,6 @@
 # Third-party notices — RIBBI
 
-Inventory review: **2026-10-24**. The machine-readable inventory is
+Inventory review: **2026-12-22**. The machine-readable inventory is
 [`vendor/vendor.json`](vendor/vendor.json); this document summarizes it. The original
 licenses shipped with each package prevail; links do not replace them.
 
@@ -9,7 +9,6 @@ licenses shipped with each package prevail; links do not replace them.
 | Component | Version | License | Holder | Text |
 | --- | --- | --- | --- | --- |
 | Bootstrap (CSS only; Reboot and the classes in use are in `assets/css/core/bootstrap-subset.css`) | 5.3.9 | MIT | The Bootstrap Authors | [LICENSE](vendor/bootstrap/5.3.9/LICENSE) |
-| Font Awesome Free (fonts cut to the icons in use in `7.3.1-subset/`) | 7.3.1 | Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT | Fonticons, Inc. | [LICENSE.txt](vendor/fontawesome/7.3.1/LICENSE.txt) |
 | GSAP, ScrollTrigger | 3.15.0 | Standard "No Charge" GSAP License (not MIT) | GreenSock (Webflow) | [LICENSE.md](vendor/gsap/3.15.0/LICENSE.md) |
 | Leaflet | 1.9.4 | BSD-2-Clause | Volodymyr Agafonkin, CloudMade | [LICENSE](vendor/leaflet/1.9.4/LICENSE) |
 | Leaflet.markercluster | 1.5.3 | MIT | David Leaver | [LICENSE.txt](vendor/leaflet-markercluster/1.5.3/LICENSE.txt) |
@@ -19,8 +18,8 @@ licenses shipped with each package prevail; links do not replace them.
 
 Notes:
 
-- Font Awesome's licenses for code, fonts and icon geometry differ; brand icons grant no
-  trademark rights. Bundles may embed further dependencies; keep their notices too.
+- The interface icons (`assets/icons/ui.svg`) were drawn for this site; the service symbols in it stand for
+  marks of their owners. Bundles may embed further dependencies; keep their notices too.
 - The GSAP `LICENSE.md` was copied from IBMty's byte-identical package (2026-10-24).
 - Workbox npm 7.4.1 modules carry internal `7.4.0` markers. `workbox-window` and
   `workbox-recipes` were removed on 2026-10-24 (no longer used).

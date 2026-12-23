@@ -1,7 +1,4 @@
-/*
- * Shared buttons and links: .action-link (primary pill), .action-link--ghost (secondary pill),
- * .text-link (inline onward link) and the settings button. Every pill-shaped control uses these.
- */
+/* Every pill control of the site uses these. */
 body .site-nav__cta,
 body .settings__button,
 body .action-link {
@@ -32,8 +29,7 @@ body .action-link,
 body .text-link {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: .875rem;
+  gap: .5rem;
   max-width: 100%;
   min-height: 44px;
   font-size: .9375rem;
@@ -68,28 +64,23 @@ body .text-link:hover {
   text-decoration-thickness: 2px
 }
 
-.action-link i,
-.text-link i {
-  flex: 0 0 auto;
-  font-size: .875rem;
+/* The leading icon names the destination and stays put; only the closing arrow nudges. */
+.text-link .icon:last-child:not(:first-child) {
   transition: transform var(--motion-fast) var(--ease-spring)
 }
 
-/* Only arrows nudge: leading icons (brand, envelope) stay put. */
-body .action-link:hover .fa-arrow-right,
-body .text-link:hover .fa-arrow-right {
+body .text-link:hover .icon:last-child:not(:first-child) {
   transform: translateX(3px)
 }
 
 body .action-link--ghost,
 body .action-link--ghost:hover {
-  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  border-color: var(--color-brand-strong);
   background: #fff0;
   color: inherit;
   box-shadow: none
 }
 
 body .action-link--ghost:hover {
-  border-color: currentColor;
-  background: color-mix(in srgb, currentColor 8%, transparent)
+  background: rgb(var(--color-brand-rgb) / .14)
 }

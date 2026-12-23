@@ -1,36 +1,46 @@
-/*
- * Event countdown.
- */
+.camp-scene { fill: none }
+
 .countdown {
-  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .5rem;
-  margin-top: 1.75rem
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums
 }
 
 .countdown span {
+  position: relative;
   display: grid;
   justify-items: center;
-  padding: .75rem .25rem;
-  border: 1px solid rgb(255 255 255 / .14);
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-text-primary) 20%, transparent);
-  box-shadow: inset 0 1px 3px rgb(0 0 0 / .15);
   font-size: .75rem;
   font-weight: 500;
-  letter-spacing: .02em
+  line-height: 1.3
 }
 
-.countdown span:only-child {
-  grid-column: 1 / -1
+.countdown span+span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24%;
+  width: clamp(3px, 1cqi, 5px);
+  aspect-ratio: 1;
+  color: var(--clock-ink, currentColor);
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 .8em;
+  opacity: .65
 }
 
 .countdown b {
-  font-family: 'League Spartan', sans-serif;
-  font-size: clamp(1.25rem, 10cqi, 2.75rem);
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap
+  font: 700 clamp(1.6rem, 11cqi, 3.5rem)/1 'League Spartan', sans-serif;
+  color: var(--clock-ink, inherit);
+  font-variant-numeric: tabular-nums
+}
+
+.countdown span:only-child {
+  grid-column: 1 / -1;
+  font: 700 1.5rem/1.2 'League Spartan', sans-serif
+}
+
+:root:not(.has-js) .countdown {
+  display: none
 }

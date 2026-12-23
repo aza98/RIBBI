@@ -1,25 +1,5 @@
-/*
- * CIMA event highlight and hero.
- */
-.network-join__paths {
-  display: grid;
-  gap: 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none
-}
-
 .cima {
-  --cima-navy: #0A1638;
-  --cima-card: #0F2761;
   --cima-blue: #1C63C9;
-  --cima-mint: #2FE0B8;
-  --cima-mint-soft: rgb(47 224 184 / 0.14);
-  --cima-mint-line: rgb(47 224 184 / 0.25);
-  --cima-pink: #E3115C;
-  --cima-on-pink: #FFFFFF;
-  --cima-ink: #F3F6FF;
-  --cima-muted: #A9B8DD;
   --cima-line: rgb(255 255 255 / 0.12);
   --color-focus: var(--cima-mint);
   overflow: hidden;
@@ -67,7 +47,7 @@ body .cima .action-link:active {
   right: -3rem;
   width: min(22rem, 80%);
   height: auto;
-  /* Explicit ratio (the image's own): Chrome flags lazy images sized only by height:auto. */
+  /* Explicit ratio: Chrome flags lazy images sized only by height:auto. */
   aspect-ratio: 500 / 289;
   opacity: .22
 }

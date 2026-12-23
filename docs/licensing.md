@@ -43,25 +43,13 @@
 
 - **GSAP** is not MIT: it uses GSAP's standard «No Charge» license. Review it before
   adding plugins.
-- **Font Awesome Free**: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT; brand icons grant no
-  trademark rights. Pages use `vendor/fontawesome/7.3.1-subset/`: the 7.3.1 fonts cut to
-  the glyphs in `assets/css/core/icons.css`. To add an icon, copy its rule from
-  `vendor/fontawesome/7.3.1/css/` into `icons.css` (solid icons before the solid
-  `@font-face`, brand icons after the brands one) and regenerate both fonts with fontTools
-  (`pip install fonttools brotli` in a separate environment), for example for solid:
-
-  ```sh
-  pyftsubset vendor/fontawesome/7.3.1/webfonts/fa-solid-900.woff2 \
-    --unicodes="U+f004,U+f00c,…" --flavor=woff2 --name-IDs='*' \
-    --output-file=vendor/fontawesome/7.3.1-subset/webfonts/fa-solid-900.woff2
-  ```
-
-  The codes are the `--fa` values of the solid section (or the brands one, with
-  `fa-brands-400`). Then run `--write-hashes`, `--write-precache` and the verifier, which
-  fails when an icon has no glyph.
+- **Interface icons**: `assets/icons/ui.svg` was drawn for RIBBI (2026-12-22) and replaced Font Awesome. The
+  Facebook, Instagram, YouTube, Spotify, WhatsApp and Linktree symbols are simplified drawings of marks that
+  belong to their owners; use them only to name those services.
 - **Bootstrap**: pages use `assets/css/core/bootstrap-subset.css` (Reboot, `container`,
-  `visually-hidden`); the full `bootstrap.min.css` stays in `vendor/` as the reference. A
-  new Bootstrap class needs its rules copied into the subset; the verifier fails otherwise.
+  `visually-hidden`, without the elements the site does not use, such as tables or code); the full `bootstrap.min.css` stays in `vendor/` as the reference. A
+  new Bootstrap class needs its rules copied into the subset; the verifier fails otherwise. A new
+  element (a table, for example) needs its Reboot rules too; the verifier does not see that.
 - **OneSignal** uses a modified MIT license tied to its service; it stays remote.
 - **OpenStreetMap** data is ODbL with visible attribution; the tile policy forbids bulk
   downloads (only viewed tiles are cached).

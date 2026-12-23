@@ -1,7 +1,4 @@
-# Verify, package and upload the site to the hosting on every push to main.
-# Needs repository secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (SFTP account) and the
-# repository variable FTP_SERVER_DIR (remote folder, ending in "/"). While that variable is
-# empty the site is verified and packaged but nothing is uploaded.
+# Secrets, variables and upload order: docs/development.md, «SFTP deployment».
 name: Deploy
 
 on:
@@ -35,7 +32,7 @@ jobs:
           mkdir -p build/site
           tar -xzf "$RUNNER_TEMP/ribbi.tar.gz" -C build/site
 
-      # Only the public site may reach the server. Markdown ships only as license notices.
+      # Markdown ships only as license notices.
       - name: Check package contents
         working-directory: build/site
         run: |
@@ -57,11 +54,8 @@ jobs:
         if: vars.FTP_SERVER_DIR == ''
         run: echo '::notice::FTP_SERVER_DIR is not set; nothing was uploaded.'
 
-      # SFTP (SSH, port 22): credentials and files travel encrypted. lftp comes from the
-      # Ubuntu repositories, so no third-party action receives the secrets. Files are
-      # added or updated; nothing is deleted on the server. The service worker goes last, and only
-      # if the rest arrived: with its new file list up first, a visitor would store the old files
-      # as if they were the new ones and keep them.
+      # lftp comes from Ubuntu, so no third-party action receives the secrets. The service worker
+      # goes last, and only if the rest arrived: otherwise a visitor would store the old files as new.
       - name: Deploy over SFTP
         if: vars.FTP_SERVER_DIR != ''
         env:

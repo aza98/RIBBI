@@ -1,14 +1,15 @@
 # Status and pending work
 
-Source review: **2026-11-17**. Version 1.0.0 (pilot) is the first one meant for Git
-([repository](https://github.com/aza98/RIBBI)); earlier entries had no history, and nothing here
-confirms a deployment. The declared version is in [version.js](../assets/js/core/version.js).
+Source review: **2026-12-22**. The code is version **2.0.0** ([version.js](../assets/js/core/version.js)), not
+published yet. <https://www.ribbi.org> serves 1.1.1, published on 2026-12-22 as a pilot that search
+engines cannot index; «launch» below means opening it to them. The [repository](https://github.com/aza98/RIBBI)
+starts at 1.0.0: earlier entries have no history there.
 
 ## Implemented
 
 | Area | Scope |
 | --- | --- |
-| Pages | Inicio, Conexión, Iglesias, Eventos, Privacidad; app screens splash, offline and settings ([architecture](architecture.md)) |
+| Pages | Inicio, Conexión, Iglesias, Eventos, Privacidad; app screens splash, offline and settings; 404 ([architecture](architecture.md)) |
 | Shared interface | Theme (light, dark, automatic), Spanish/English, navigation for browser and installed app, settings popover, footer, WhatsApp button, notices |
 | Church finder | 28 churches and missionary records from `assets/data/`, clustered map, filter, card navigation, `#church-<id>` links |
 | Events | CIMA 2026 recap (photo gallery, speakers, playlist), EJES and ESCAPE with countdowns and Instagram embeds loaded on request |
@@ -22,17 +23,18 @@ This describes implementation, not a full functional test.
 
 | Priority | Item | Evidence / done when |
 | --- | --- | --- |
-| Before publishing | Final brand-approved PWA icons, email, address, Instagram (production URL set on 2026-11-17: `https://www.ribbi.org/`) | Empty in [config.js](../assets/js/core/config.js) or not supplied; `contact.email` and `contact.address` show in the footer once set |
-| Before publishing | EJES and ESCAPE details; per-number explanations of 3·5·7·10 on Conexión | Owner content |
-| Before publishing | Legal review of the privacy notice (text, purposes split into necessary/additional, transfer clause, minors, directory of churches and missionaries) | Drafted on 2026-10-30 from the law text; not reviewed by a lawyer. Controller is Iglesia Bautista de Monterrey, A.R. (owner decision) |
-| Before publishing | Confirm permission of the pastors and missionaries published in the directory | `assets/data/churches.json`, `missionaries.json`; the notice offers ARCO correction/removal but does not claim their authorization |
-| Before publishing | Review the English texts | Written during the pairing (2026-10-24); pending owner review |
+| Before launch | Final brand-approved PWA icons, email, address, Instagram (production URL set on 2026-11-17: `https://www.ribbi.org/`) | Empty in [config.js](../assets/js/core/config.js) or not supplied; `contact.email` and `contact.address` show in the footer once set |
+| Before launch | EJES and ESCAPE details; per-number explanations of 3·5·7·10 on Conexión | Owner content |
+| Before launch | Legal review of the privacy notice (text, purposes split into necessary/additional, transfer clause, minors, directory of churches and missionaries) | Drafted on 2026-10-30 from the law text; not reviewed by a lawyer. Controller is Iglesia Bautista de Monterrey, A.R. (owner decision) |
+| Before launch | Confirm permission of the pastors and missionaries published in the directory | `assets/data/churches.json`, `missionaries.json`; the notice offers ARCO correction/removal but does not claim their authorization |
+| Before launch | Review the English texts | Written during the pairing (2026-10-24); pending owner review |
 | Owner decision | Churches `zumpango`, `arteaga` and `tulancingo` have no location (listed, no map pin) | Verifier warnings |
 | Before claiming support | Test Safari/iOS, Firefox and installed mode on real devices | Only Chromium (headless) was exercised |
-| After the first upload | Check the response headers, the HTTPS redirect and the browser console for CSP reports; then switch `Content-Security-Policy-Report-Only` to `Content-Security-Policy` in `.htaccess`, adding the GA4 hosts if analytics is enabled | `.htaccess` was written from the code; served only by a local Apache 2.4 so far (2026-12-22) |
+| Before launch | Check the rest of the response headers (`Cache-Control` was right on 2026-12-22), the HTTPS redirect and the browser console for CSP reports; then switch `Content-Security-Policy-Report-Only` to `Content-Security-Policy` in `.htaccess`, adding the GA4 hosts if analytics is enabled | `.htaccess` was written from the code; the CSP is still report-only |
 | At launch | Allow indexing: `robots.txt` and the `noindex` meta of the public pages; add `canonical`, `og:url` and `og:image` with absolute URLs on `https://www.ribbi.org/` | Indexing is off on purpose ([development](development.md#publishing)) |
-| Before publishing | Hosting for RIBBI: set the SFTP secrets and `FTP_SERVER_DIR` in the repository | [deploy.yml](../.github/workflows/deploy.yml) added on 2026-12-10; never run |
-| Before publishing | GA4 and OneSignal (ids set in [config.js](../assets/js/core/config.js) on 2026-11-27): on a staging copy at the production URL, subscribe and unsubscribe on Chrome/Android and on an installed iPhone, send a test notification, see the visit in GA4 reports, check that the console shows no CSP reports | Code ready (GA4 with Consent Mode, OneSignal v16); only exercised with OneSignal stubbed or blocked |
+| Risk | The SFTP upload accepts any server key: pin the host key | [deploy.yml](../.github/workflows/deploy.yml) works since 2026-12-22; it needs the server's public key from the owner |
+| After the next upload | Delete `vendor/fontawesome/` and `vendor/gsap/3.15.0/DrawSVGPlugin.min.js` on the server | The upload never deletes files; nothing uses them |
+| Before launch | GA4 and OneSignal (ids set in [config.js](../assets/js/core/config.js) on 2026-11-27): on a staging copy at the production URL, subscribe and unsubscribe on Chrome/Android and on an installed iPhone, send a test notification, see the visit in GA4 reports, check that the console shows no CSP reports | Code ready (GA4 with Consent Mode, OneSignal v16); only exercised with OneSignal stubbed or blocked |
 
 ## Pairing with IBMty — 2026-10-24
 
@@ -398,7 +400,7 @@ Version 1.1.0 includes the 2026-12-18 entries above.
 
 ## Review fixes — 2026-12-22
 
-Version 1.1.1 includes the entries below. Committed, not published yet.
+Version 1.1.1 includes the entries of this section. Published on 2026-12-22 (tag `v1.1.1`).
 
 - Server: `.htaccess` sends `Cache-Control: no-cache` and no ETag, so a corrected record shows on the next
   visit; the SFTP upload sends the worker last ([development](development.md#sftp-deployment)).
@@ -436,9 +438,96 @@ Second round, same day (rest of the review):
 - Removed: DrawSVGPlugin (the signature uses the same line drawing as the rest), 16 icons and their glyphs, old
   styles and strings, `GET_VERSION`, and the clean-up of the old `ribbi-*` keys. `RIBBI.root` and `i18n.locale` are
   unused here but stay: the `core/` modules are shared with IBMty, which uses `root` (`locale` is unused there too).
+  (2.0.0 removed both from RIBBI.)
 - Evidence: headless Chrome at 360, 390, 1080, 1366 and 1920 px, both languages: 45 checks (28 of them fail on the
   previous code), the 46 checks and 7 update/offline scenarios of the first round again, and 4 update checks from
   Ajustes with the real worker. Pixel comparison of 7 pages, phone and desktop, light and dark: only the photo wall,
   the missionaries line and image resampling differ. Map tiles were simulated. Not tested: the same list as above,
   plus Safari and a real screen reader.
 - Inicio: «Revive CIMA 2026» now lands on the CIMA card (it pointed to an id that did not exist).
+
+## Interface audit: icon first and visual first — 2026-12-22
+
+Part of version 2.0.0. Asked by the owner: audit with Laws of UX and a heuristic critique, fix with
+Impeccable, one own SVG icon set, less text.
+
+- Icons: `assets/icons/ui.svg` (66 symbols, 14.5 KB, about 3.5 KB compressed) replaces Font Awesome, which left
+  `vendor/`. Rules in [DESIGN.md](../DESIGN.md#icons).
+- Text on screen at 390 px, folds closed (words): Conexión 633 → 251, Inicio 208 → 139, Eventos 335 → 251, Privacidad
+  280 → 165. Conexión is 28 % shorter to scroll. Story, principles and doctrine stay word for word behind «Leer más»;
+  the notice has the same words.
+- Sentences taken out of the site (owner may ask for them back; they are in Git, `v1.1.1`): Inicio, the network's full
+  name in the lead (still on Conexión and in the footer), the 1988 paragraph (on Conexión), «De Monterrey a Panamá…»,
+  «Los siguientes encuentros…», «Así se ven los domingos…»; Eventos, «No es un campamento común», the countries of the
+  EJES youth, the ends of the nine «Qué vivirás» lines; Conexión, the long invitations to families and pastors.
+- Iglesias: first card at 713 px of an 844 px screen (before, about 950); address and pending data on every card;
+  labelled contacts. Ajustes: each note under its own row, an icon per state. New `404.html`.
+- Laws of UX review: applied Jakob, Similarity, Proximity, Common Region, Hick, Fitts, Chunking, Cognitive Load, Occam,
+  Prägnanz, Selective Attention, Von Restorff, Serial Position, Tesler, Mental Model, Paradox of the Active User, Uniform
+  Connectedness, Aesthetic-Usability. Already met: Doherty, Postel, Peak-End, Choice Overload, Working Memory, Miller.
+  Not applicable (no long tasks or forms): Parkinson, Goal-Gradient, Zeigarnik, Flow. Not verifiable without
+  usage data: Pareto, Cognitive Bias.
+- Open, for the owner: rename «Conexión» (it reads like «Sin conexión»; «La Red» is clearer), the day of each schedule,
+  better photos for Guadalupe and Saltillo.
+- Evidence, headless Chrome: 96 views (8 pages at 320, 360, 390, 768, 992 and 1440 px, both languages) without sideways
+  scroll, clipped labels, empty icons or small controls; 25 checks of the folds, the kept text and the labels; 13 of
+  the finder, menu, states and forced colors; the 46 and 45 checks of the earlier rounds (two of the 45 fail by
+  design: the missionaries line waits for its filter); 8 update/offline scenarios with the real worker; axe on
+  phone, light and dark: only white on brand cyan. The 404 page was served by a local Apache 2.4.67 from the
+  built package. Map tiles were simulated. Not tested: Safari, Firefox, real phones, a real screen reader, real
+  visitors, the update from the published 1.1.1.
+
+## Color audit — 2026-12-22
+
+Part of version 2.0.0. Asked by the owner: one uniform palette with cyan and white leading; no change of
+structure, content or behavior.
+
+- «White» was cream (`#FFFDF8`, `#F7F3EA`, `#EFE8DA`): it is now pure white with cyan-tinted surfaces. The dark theme
+  neutrals moved to the same hue. Brand cyan `#00C0F6` and white on cyan did not change.
+- Links, highlighted heading words and icons used navy on some pages, cyan or gold on others: all `--color-brand-strong`.
+- «Cerca de mí» was navy beside cyan primary buttons: cyan. Outline buttons share one border and hover.
+- Map pins, legend, chips and event artwork carried loose hex values (two pinks, three golds, two navies): tokens now.
+- Settings cards and the verse got the card border; the invitation panel on Conexión uses the card surface.
+- Event cards keep their own palettes: they match the logos and posters of each event.
+
+- WhatsApp button: on phones it never showed on Iglesias, Eventos and Privacidad, because it stepped aside for whole
+  sections. It now steps aside for their links and buttons only (`ribbi:churches-rendered` tells it the cards exist).
+
+## Version 2.0.0: whole-project audit — 2026-12-22
+
+Asked by the owner: check that everything works, remove dead code, keep only the essential comments, fix the
+indentation, update the documents and raise the version. It also carries the two audits above and the photos of
+Tulancingo (pastor and church, owner-supplied; originals in `source-assets/`).
+
+- Fixed: an address with a malformed anchor (`#%`) stopped `hash-align.js` with an error; a tab kept its language after
+  another tab cleared the storage.
+- Removed from the scripts: `RIBBI.root`, the `app:ready` event, `i18n.locale`, `config.release`,
+  `meta.productionBaseUrl`, `brand.brandColor`, the exported `push.init`, options of the notice and consent cards that
+  nobody passed, and the import of `config.js` in the worker, which did not read it.
+- Removed from the styles: Reboot rules for elements the site does not have (tables, code, dates, `textarea`, `h5`, `h6`…)
+  with their variables, about 200 lines of `bootstrap-subset.css`; `.container-fluid`; class names without styles.
+- Format: two spaces in every own file (HTML, CSS, JS, SVG, manifest, tools), one declaration per line in CSS, booleans
+  written as `true`/`false`. Comments state a reason, a limit or a browser quirk ([rule](architecture.md#module-contract)).
+- Kept on purpose: `churches/hills.svg` and `churches/journey.svg` look unused, but `pages/churches.js` builds their path.
+- Evidence, headless Chrome with a local server: every element's box, text, attributes and computed style before and
+  after the cleanup (9 pages; 390, 820 and 1366 px, light and dark, both languages, installed mode at 390 px: 144
+  views, 65,684 elements): no differences. 70 checks of the interface, 81 of the content of every page (finder, map
+  failure, geolocation, countdown at zero, gallery, notice, offline, 404, splash) and 43 of the worker: update from
+  the published 1.1.1 to 2.0.0, first install, every page offline. The verifier passes with its three known warnings.
+- Not tested: Safari, Firefox, real phones, a real screen reader, real OneSignal and GA4, real map tiles, the host. The
+  Claude Security plugin could not run in that session (its workflow tool was off); security was reviewed by hand.
+
+Owner changes made after the audit, also part of 2.0.0:
+
+- Notices: analytics consent, install offer and notification opt-in share one card with a drawing (`cookie-art`,
+  `install-art`, `bell-art` in `ui.svg`), a title, one short line and the actions, with new Spanish and English texts.
+  The space a floating notice needs is now measured by `components/notices.js` for the whole page, not by the footer.
+  A failed install or notification request says so, and the push card waits for the analytics choice.
+- Launch: the splash follows the theme, with one cyan stroke through the wave of the mark (960 ms, still with reduced
+  motion). Inicio and the splash declare both color schemes before the shared styles load. The manifest
+  `background_color` is the dark canvas (`#0C1823`), so a light-theme launch of the installed app can show it briefly:
+  check on a real phone.
+- Evidence, headless Chrome with a local server: 86 checks of the notices and the splash (320, 390 and 1366 px, light
+  and dark, Spanish and English, install accepted, dismissed and failed, iPhone steps, push card, settings and privacy
+  inline), the 70 interface, 81 content and 43 worker checks again, the verifier and the package. The install prompt
+  and notification permission were simulated. Not tested: real devices, Safari, Firefox, real OneSignal.

@@ -1,8 +1,4 @@
-/*
- * Privacy notice: summary card, folding panels (components/disclosure.js) and document text.
- */
-/* Breadcrumb: privacy is the one page the navbar does not mark, so it says where you are. Plain secondary
- * text, a drawn chevron between the items, and the current page in primary ink. */
+/* Privacidad is the one page the navbar does not mark, so it says where you are. */
 .crumbs ol {
   display: flex;
   flex-wrap: wrap;
@@ -44,61 +40,127 @@ body .crumbs a[aria-current=page] {
   text-decoration: none
 }
 
-.privacy__date {
-  color: var(--color-text-secondary);
-  font-size: .875rem;
-  font-weight: 600
+.public-content .privacy-intro h1 {
+  font-size: clamp(2rem, 11vw, 4.25rem)
+}
+
+.public-content .privacy-intro .page-lead {
+  margin-top: 1rem;
+  line-height: 1.5
+}
+
+.public-content .privacy__date {
+  margin-top: .5rem;
+  font-size: .8125rem;
+  font-weight: 500
+}
+
+.privacy-jumps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  padding-block: .625rem;
+  border-block: 1px solid var(--color-border)
+}
+
+.privacy-jumps a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: .25rem;
+  color: var(--color-text-primary);
+  font-size: clamp(.8125rem, 1.75vw, .9375rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance
+}
+
+.privacy-jumps a+a {
+  border-inline-start: 1px solid var(--color-border)
+}
+
+.privacy-jumps a:is(:hover,:focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .25em
+}
+
+.privacy-jumps .icon,
+.disclosure__summary .icon {
+  --icon-node: var(--color-brand);
+  color: var(--color-brand-strong);
+  font-size: 1.3rem
+}
+
+.privacy-intro .consent--inline {
+  margin-top: 1rem;
+  max-width: 44rem
+}
+
+.privacy-intro .consent p {
+  margin: 0;
+  color: inherit;
+  line-height: 1.4
 }
 
 .essentials {
-  padding: clamp(1.25rem, 2vw + .75rem, 2rem);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
-  background: var(--color-surface-2)
+  display: flex;
+  flex-direction: column;
+  align-items: start
 }
 
-.public-content .essentials__title {
-  max-width: none;
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-  line-height: 1.1
+.public-content .essentials__lead {
+  order: -1;
+  margin: 0 0 .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--color-brand-strong)
 }
 
-/* Four facts split by hairlines inside the one panel: no cards within the card. */
 .essentials__list {
   display: grid;
-  margin: 1.25rem 0 0
+  gap: 1.5rem 2.5rem;
+  margin: 1.5rem 0 0
 }
 
 .essentials__item {
-  display: grid;
-  align-content: start;
-  gap: .25rem;
-  padding-block: 1rem;
-  border-top: 1px solid var(--color-border)
+  position: relative;
+  padding-left: 3.5rem
 }
 
 .essentials__item dt {
+  color: var(--color-text-primary);
+  font: 700 1.5rem/1.15 'League Spartan', sans-serif
+}
+
+.essentials__item .icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.625rem;
+  height: 2.625rem;
+  padding: .45rem;
   color: var(--color-brand-strong);
-  font: 700 1.25rem/1.2 'League Spartan', sans-serif
+  background: var(--color-surface-2);
+  border-radius: 50%
 }
 
 .public-content .essentials__item dd {
-  margin: 0
+  margin-top: .25rem;
+  line-height: 1.6
 }
 
 .essentials .action-link {
-  margin-top: 1.5rem
+  margin-top: 1.5rem;
+  white-space: normal
 }
 
 .privacy-notice {
   display: grid;
   gap: 1rem
-}
-
-.public-content .privacy__intro {
-  max-width: 68ch;
-  margin: 0;
-  color: var(--color-text-primary)
 }
 
 .privacy__tools {
@@ -107,20 +169,19 @@ body .crumbs a[aria-current=page] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 1.5rem
 }
 
 .public-content .privacy__contents {
   max-width: none;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1.1
 }
 
-.privacy__toggle i {
+.privacy__toggle .icon {
   transition: transform var(--motion-slow) var(--ease-standard)
 }
 
-.privacy__toggle[aria-expanded="true"] i {
+.privacy__toggle[aria-expanded="true"] .icon {
   transform: rotate(180deg)
 }
 
@@ -129,15 +190,25 @@ body .crumbs a[aria-current=page] {
 }
 
 .disclosure {
+  scroll-margin-top: var(--navbar-clearance);
   border-bottom: 1px solid var(--color-border)
 }
 
-/* The heading's button spans the row; the chevron sits right before the label, closed it points to the
- * text, open it points down. */
+/* Keep the question in reach while reading a long answer. */
+@media screen and (min-height: 540px) {
+  .disclosure__title:has([aria-expanded=true]) {
+    position: sticky;
+    top: var(--navbar-clearance);
+    z-index: 1;
+    background: var(--color-bg);
+    box-shadow: 0 1px var(--color-border)
+  }
+}
 .disclosure__summary {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: .875rem;
+  gap: .75rem;
   width: 100%;
   min-height: 44px;
   padding: 1.25rem 0;
@@ -156,7 +227,7 @@ body .crumbs a[aria-current=page] {
   line-height: 1.15
 }
 
-.disclosure__summary::before {
+.disclosure__summary::after {
   content: "";
   flex: none;
   width: .6rem;
@@ -167,7 +238,7 @@ body .crumbs a[aria-current=page] {
   transition: transform var(--motion-slow) var(--ease-standard)
 }
 
-.disclosure__summary[aria-expanded=true]::before {
+.disclosure__summary[aria-expanded=true]::after {
   transform: rotate(45deg)
 }
 
@@ -196,7 +267,7 @@ body .crumbs a[aria-current=page] {
 }
 
 .disclosure__inner {
-  padding-bottom: 1.5rem
+  padding-block: 1rem 1.5rem
 }
 
 .public-content .doc h4 {
@@ -261,6 +332,49 @@ body .crumbs a[aria-current=page] {
   }
 }
 
+@media (max-width:359px) {
+  .privacy-jumps {
+    grid-template-columns: 1fr 1fr;
+    row-gap: .5rem
+  }
+
+  .privacy-jumps a:nth-child(odd) {
+    border: 0
+  }
+}
+
+@media (min-width:992px) {
+  .public-content .privacy-intro h1 {
+    font-size: min(5.5vw, 4.25rem)
+  }
+
+  .privacy-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem
+  }
+
+  .privacy-intro .crumbs,
+  .privacy-intro .consent--inline {
+    grid-column: 1 / -1
+  }
+
+  .privacy-intro .consent--inline {
+    max-width: none;
+    margin-top: 2rem
+  }
+
+  .privacy-jumps {
+    grid-area: 2 / 2 / 5 / 3;
+    margin: 0;
+    align-self: center
+  }
+
+  .privacy-jumps .icon {
+    font-size: 1.75rem
+  }
+}
+
 @media print {
 
   .site-nav,
@@ -268,7 +382,9 @@ body .crumbs a[aria-current=page] {
   .tabbar,
   .site-footer,
   .next-pages,
-  .privacy__tools,
+  .privacy-jumps,
+  .consent,
+  .privacy__toggle,
   .privacy__top,
   .action-link {
     display: none !important
@@ -280,7 +396,7 @@ body .crumbs a[aria-current=page] {
     background: none
   }
 
-  .disclosure__summary::before {
+  .disclosure__summary::after {
     display: none
   }
 

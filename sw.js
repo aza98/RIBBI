@@ -1,18 +1,10 @@
-/*
- * Service worker entry. It must live at the site root so its scope (./)
- * covers every page. Keep it thin: logic lives in service-worker/*.js.
- * Workbox and the app files are local; nothing comes from a CDN. OneSignal push runs in
- * its own worker (service-worker/onesignal-worker.js), never in this one.
- */
-importScripts('assets/js/core/version.js', 'assets/js/core/config.js');
-importScripts('vendor/workbox/7.4.1/workbox-sw.js');
+/* Worker entry. It must live at the site root so its scope covers every page. */
+importScripts('assets/js/core/version.js', 'vendor/workbox/7.4.1/workbox-sw.js');
 
-// Workbox enables debug on localhost and would then request *.dev.js builds,
-// which are not vendored. Always use the local production modules.
+// On localhost Workbox would ask for *.dev.js builds, which are not in vendor/.
 workbox.setConfig({ modulePathPrefix: 'vendor/workbox/7.4.1/', debug: false });
 
-// Workbox modules load on first use, which must happen during this first evaluation:
-// every module below touches them at top level, never inside an event handler.
+// Load them now: importScripts only works during the first evaluation of the worker.
 importScripts(
   'service-worker/config.js',
   'service-worker/precache-manifest.js',

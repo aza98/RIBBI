@@ -1,30 +1,308 @@
-.settings-page__lead {
-  max-width: 34rem;
-  margin: .75rem 0 0;
-  color: var(--color-text-secondary);
-  font-size: 1.0625rem;
-  line-height: 1.5
-}
-
-.settings-page__panel {
-  max-width: 30rem;
-  margin-top: 1.5rem
-}
-
-/* The floating chat button would sit over the switches; its own switch lives here and acts on the other pages. */
+/* Keep the full settings page clear of the floating chat button. */
 body[data-page=settings] .whatsapp-button {
   display: none
 }
 
-/* From 768px the page keeps two columns: Preferencias on the left, the app groups on the right. */
-@media (min-width:768px) {
-  .settings-page__panel {
-    max-width: 60rem
+.settings-page {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding-inline: min(2vw, .5rem)
+}
+
+.settings-page .visual-title {
+  font-size: min(2.5rem, 13vw)
+}
+
+.settings-page .visual-title svg {
+  width: min(3.5rem, 15vw)
+}
+
+.settings-page__panel {
+  margin-top: 1rem
+}
+
+.settings-page .settings__title,
+.settings-page .settings__field legend {
+  color: var(--color-text-primary);
+  font: 700 1.375rem/1.15 'League Spartan', sans-serif;
+  letter-spacing: -.015em
+}
+
+.settings-page .settings__field legend {
+  margin-bottom: .5rem
+}
+
+.settings-page .settings__text {
+  font-size: .8125rem;
+  line-height: 1.5
+}
+
+.settings-page .settings__group {
+  gap: .375rem
+}
+
+.settings-page .settings__col > .settings__group + .settings__group {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.25rem
+}
+
+.settings-page .settings__col {
+  gap: .875rem
+}
+
+.settings-page .settings__themes {
+  padding: .25rem;
+  gap: .25rem;
+  border-radius: 1.25rem
+}
+
+.settings-page .settings__themes label {
+  flex-direction: column;
+  padding-block: .5rem;
+  border-radius: 1rem
+}
+
+.settings__preview {
+  width: min(100%, 3.875rem);
+  height: 2.625rem;
+  stroke: var(--color-text-primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  fill: none
+}
+
+.settings-page .settings__field .settings__text {
+  margin-top: .5rem
+}
+
+.settings-page .settings__seg input + .icon {
+  display: none;
+  position: absolute;
+  right: .625rem;
+  stroke-width: 2.5
+}
+
+.settings-page .settings__themes input + .icon {
+  top: .375rem;
+  right: .375rem
+}
+
+@container (min-width: 20rem) {
+  .settings-page .settings__seg input:checked + .icon {
+    display: block
+  }
+}
+
+.settings-page .settings__field + .settings__field {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border)
+}
+
+.settings-page .settings__row {
+  gap: .75rem;
+  border-radius: .75rem;
+  transition: background-color var(--motion-fast) var(--ease-standard)
+}
+
+.settings-page .settings__row>span {
+  gap: .625rem
+}
+
+.settings-page .settings__row:has(:disabled) {
+  color: var(--color-text-secondary)
+}
+
+.settings-page .settings__card>.settings__text {
+  margin-left: 1.875rem
+}
+
+/* The unanswered cookie choice takes the place of its switch. */
+.settings__privacy:has(.consent--inline) [data-analytics-only] {
+  display: none
+}
+
+.settings__privacy .consent--inline {
+  margin-block: .5rem
+}
+
+.settings__app {
+  display: grid;
+  gap: .875rem;
+  padding: min(1rem, 5cqi);
+  margin-block: .5rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface)
+}
+
+.settings__app-id,
+.settings__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: 0;
+  margin: 0
+}
+
+.settings__app-id .brand-mark {
+  width: 36px;
+  height: 36px
+}
+
+.settings .settings__app-id p {
+  display: grid;
+  margin: 0 auto 0 0;
+  color: var(--color-text-secondary);
+  font-size: .8125rem
+}
+
+.settings__app-id strong {
+  color: var(--color-text-primary);
+  font: 700 1.375rem/1 'League Spartan', sans-serif
+}
+
+.settings__chips {
+  column-gap: 1rem;
+  list-style: none
+}
+
+.settings__chip {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+  font-weight: 500
+}
+
+.settings__chip .icon,
+.settings__button .icon {
+  color: var(--color-brand-strong)
+}
+
+body .settings-page .settings__button--outline {
+  width: 100%;
+  padding-inline: .625rem;
+  background: var(--color-bg);
+  transform: none;
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  box-shadow: none
+}
+
+.settings-page [data-update-status]:empty {
+  position: absolute
+}
+
+.settings-page [data-update-status] {
+  text-align: center
+}
+
+.settings-page .settings__button:disabled {
+  cursor: progress;
+  color: var(--color-text-secondary)
+}
+
+@media (hover:hover) {
+  .settings-page .settings__row:not(:has(:disabled)):hover,
+  body .settings-page .settings__button--outline:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text-primary);
+    transform: none;
+    box-shadow: none
+  }
+}
+
+.settings-page .settings__row:not(:has(:disabled)):active {
+  background: rgb(var(--color-brand-rgb) / .16)
+}
+
+body .settings-page .settings__button--outline:active {
+  transform: none;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  box-shadow: none
+}
+
+.settings__button--outline:active .icon {
+  color: inherit
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .settings-page .settings__row>span>.icon,
+  .settings__preview,
+  .settings__button--outline .icon {
+    transition: transform var(--motion-base) var(--ease-spring)
+  }
+
+  .settings-page .settings__row:active>span>.icon,
+  .settings-page label:active .settings__preview {
+    transform: scale(.88)
+  }
+
+  .settings-page .settings__row:has([name=notifications]):active>span>.icon {
+    transform: rotate(-20deg)
+  }
+
+  .settings-page .settings__row:has([name=whatsapp-button]):active>span>.icon {
+    transform: rotate(12deg)
+  }
+
+  .settings__button--outline:active .icon,
+  .settings__button--outline:disabled .icon {
+    transform: rotate(150deg)
+  }
+}
+
+@container (max-width: 17rem) {
+  body .settings-page .settings__button--outline {
+    flex-direction: column;
+    border-radius: 1rem;
+    padding-inline: .25rem
+  }
+}
+
+@container (max-width: 14rem) {
+  .settings-page :is(a, summary).settings__row {
+    flex-wrap: nowrap;
+    gap: .5rem
+  }
+
+  .settings-page .settings__themes label {
+    flex-direction: row;
+    gap: .5rem
+  }
+
+  .settings-page .settings__card>.settings__text {
+    margin-left: 0
+  }
+}
+
+@media (min-width:48em) {
+  .settings-page {
+    max-width: 58rem;
+    padding: 0
   }
 
   .settings-page .settings__cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 2.5rem;
+    gap: clamp(2rem, 5vw, 4rem);
     align-items: start
+  }
+
+  .settings-page .settings__col + .settings__col {
+    padding-top: .5rem
+  }
+}
+
+@media (forced-colors: active) {
+  .settings-page .settings__switch {
+    appearance: auto
+  }
+
+  .settings-page .settings__switch::before {
+    display: none
   }
 }

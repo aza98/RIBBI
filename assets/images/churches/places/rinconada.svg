@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="0.72"><stop stop-color="#73c8de"/><stop offset="1" stop-color="#ffe2aa"/></linearGradient>
+    <g id="bird"><path stroke="#112f49" stroke-width="4" d="M-20-7Q-5-6 0 4Q6-8 19-10" /></g>
+    <g id="cloud"><path fill="#fff4d7" d="M0 0L46-5Q57-25 88-17Q115-48 145-16Q170-19 181-5L228 0Z"/></g>
+    <g id="cypress"><path fill="#12515b" d="M0 0Q-24-9-1-126Q26-8 0 0"/><path fill="#112f49" d="M0 3V-110Q25-5 0 3"/></g>
+    <g id="house"><path d="M0 0h41v90H0z"/><path fill="currentColor" d="M30 0h11v90H30zM-1-3h43v4H-1z"/><path fill="#112f49" d="M6 8h6v10H6zM18 8h6v10h-6z"/></g>
+  </defs>
+  <rect fill="url(#sky)" x="0" y="0" width="640" height="360"/>
+  <circle fill="#ffdb83" cx="161" cy="116" r="81"/>
+  <g transform="translate(307 87) scale(0.94)"><use href="#cloud"/></g>
+  <g transform="translate(-83 110) scale(0.94)"><use href="#cloud"/></g>
+  <g transform="translate(255 57) scale(0.8)"><use href="#bird"/></g>
+  <g transform="translate(293 42) scale(0.51)"><use href="#bird"/></g>
+  <path fill="#8fb7aa" d="M0 158Q75 127 230 164Q360 107 511 148L640 128V270H0Z"/>
+  <path fill="#b1bb61" d="M0 159Q302 177 640 137V360H0Z"/>
+  <g transform="translate(437 162) scale(0.47)"><g color="#ce7154" fill="#ffd598">
+      <use href="#house" x="0" y="-28" fill="#fff4d7"/>
+      <use href="#house" x="40" y="-37"/>
+      <use href="#house" x="80" y="-46"/>
+      <use href="#house" x="120" y="-55" fill="#fff4d7"/>
+      <use href="#house" x="160" y="-28"/>
+      <use href="#house" x="200" y="-37"/>
+      <use href="#house" x="240" y="-46" fill="#fff4d7"/></g></g>
+  <g transform="translate(418 165) scale(0.51)"><use href="#cypress"/></g>
+  <g transform="translate(430 165) scale(0.38)"><use href="#cypress"/></g>
+  <path fill="#ebc56a" d="M0 203L640 157V360H0Z"/>
+  <path stroke="#284a54" stroke-width="6" d="M0 172H640" />
+  <path stroke="#294455" stroke-width="4" d="M31 235v-134h50M31 132l36-31" /><path stroke="#294455" stroke-width="4" d="M180 235v-134h50M180 132l36-31" /><path stroke="#294455" stroke-width="4" d="M329 235v-134h50M329 132l36-31" /><path stroke="#294455" stroke-width="4" d="M478 235v-134h50M478 132l36-31" /><path stroke="#294455" stroke-width="4" d="M627 235v-134h50M627 132l36-31" />
+  <path stroke="#2c5363" stroke-width="2" d="M0 125Q95 148 180 125Q258 148 329 125Q409 148 478 125Q558 148 627 125" />
+  <g transform="translate(0 236)"><path fill="#112f49" d="M0-68H432Q478-68 531-25L559 0H0Z"/><path fill="#fff8e7" d="M0-77H435Q480-77 539-27Q555-14 526-12H0Z"/><path fill="#173d55" d="M430-70Q474-70 522-36H488L445-49Z"/><path fill="#e66143" d="M0-26H537L526-14H0Z"/><rect fill="#20546a" x="-8" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="27" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="62" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="97" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="132" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="167" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="202" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="237" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="272" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="307" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="342" y="-61" width="25" height="22" rx="5"/><rect fill="#20546a" x="377" y="-61" width="25" height="22" rx="5"/><rect fill="#b27152" x="129" y="-76" width="10" height="63"/><rect fill="#b27152" x="294" y="-76" width="10" height="63"/></g>
+  <rect fill="#12515b" x="0" y="236" width="640" height="124"/>
+  <path fill="#8eaa50" d="M0 254L640 240V360H0Z"/>
+  <path fill="#dbad49" d="M110 257L-165 360h64Z"/><path fill="#dbad49" d="M152 257L-43 360h64Z"/><path fill="#dbad49" d="M194 257L79 360h64Z"/><path fill="#dbad49" d="M236 257L201 360h64Z"/><path fill="#dbad49" d="M278 257L323 360h64Z"/><path fill="#dbad49" d="M320 257L445 360h64Z"/><path fill="#dbad49" d="M362 257L567 360h64Z"/><path fill="#dbad49" d="M404 257L689 360h64Z"/>
+  <g transform="translate(45 322) scale(1.75)"><use href="#cypress"/></g>
+  <g transform="translate(96 350) scale(1.12)"><use href="#cypress"/></g>
+  <g transform="translate(599 333) scale(2)"><use href="#cypress"/></g>
+  <path fill="#112f49" d="M0 293Q70 297 218 360H0ZM640 260L492 360H640Z"/>
+</svg>

@@ -1,6 +1,6 @@
 # Context — RIBBI
 
-Short entry point to resume work. Reviewed **2026-10-24**, after the pairing with IBMty.
+Short entry point to resume work. Reviewed **2026-12-22**, for version 2.0.0.
 Code and configuration take precedence over any description.
 
 ## Purpose and scope
@@ -13,8 +13,8 @@ learning about the network. See [PRODUCT.md](PRODUCT.md).
 Implemented: Home (church photo wall, Fruto poster, map preview, EJES/ESCAPE countdowns and
 CIMA recap), Conexión (network hero, 3.5.7.10 vision, history, principles, doctrine, collaboration),
 Iglesias (map-first finder from `assets/data/`), Eventos (EJES, ESCAPE, CIMA recap),
-settings (appearance, language, notifications, install), offline and splash pages,
-service worker with offline fallback, English overlay, analytics consent and
+settings (appearance, language, notifications, install), privacy notice, offline, splash and
+404 pages, own SVG icon set, service worker with offline fallback, English overlay, analytics consent and
 OneSignal push (both ids set on 2026-11-27; GA4 loads only after consent and OneSignal only
 when the visitor turns notifications on; real delivery and reports not tested). Pending work is in
 [docs/status.md](docs/status.md).

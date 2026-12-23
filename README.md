@@ -4,7 +4,7 @@
 
 Red de Iglesias Bíblicas Bautistas Interdependientes.
 
-**Versión 1.1.1 — piloto**
+**Versión 2.0.0 — piloto**
 
 [![HTML](https://img.shields.io/badge/HTML-0F172A?logo=html5&logoColor=E34F26)](https://developer.mozilla.org/es/docs/Web/HTML)
 [![CSS](https://img.shields.io/badge/CSS-0F172A?logo=css&logoColor=1572B6)](https://developer.mozilla.org/es/docs/Web/CSS)
@@ -21,7 +21,7 @@ misioneros con mapa, información de CIMA, fechas y cuentas regresivas de EJES y
 ESCAPE, y contacto por WhatsApp. Los detalles de EJES y ESCAPE aún no están publicados.
 
 Los textos están en español, con traducción al inglés desde Ajustes.
-Construido con HTML, CSS y JavaScript clásico, Bootstrap y Font Awesome locales.
+Construido con HTML, CSS y JavaScript clásico, Bootstrap local e iconos SVG propios.
 No requiere compilación ni instalación de paquetes.
 
 ## Desarrollo local
@@ -57,10 +57,10 @@ páginas, cobertura de la traducción y datos de iglesias. Consulta
 | `app/` | Splash, página sin conexión y ajustes |
 | `assets/css/`, `assets/js/` | Estilos y comportamiento por núcleo, componente y página |
 | `assets/data/` | Iglesias y misioneros (JSON) |
-| `assets/images/`, `assets/icons/` | Fotografías e iconos de la app |
+| `assets/images/`, `assets/icons/` | Fotografías, iconos de la app e iconos de la interfaz (`ui.svg`) |
 | `sw.js`, `service-worker/`, `manifest.webmanifest` | PWA |
 | `vendor/` | Bibliotecas y fuentes locales con sus licencias |
-| `source-assets/` | Fotos originales para edición (no se publican ni se suben a Git: respáldala aparte) |
+| `source-assets/` | Fotos originales para edición (no se publican ni se suben a Git: respáldalas aparte) |
 | `docs/` | Documentación técnica (en inglés) |
 
 Empieza por el [índice de documentación](docs/README.md). No añadas secretos a la

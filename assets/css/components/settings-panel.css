@@ -1,19 +1,20 @@
-/*
- * Settings popover and the settings form (theme picker, language, notifications).
- */
 .settings-popover {
+  --panel-top: min(4.875rem, 100px);
+  --panel-padding: min(1.25rem, 5vw);
   position: fixed;
-  /* Hangs under the gear: left edge of the pill below 992px, right edge from there. */
-  inset: calc(5.25rem + env(safe-area-inset-top)) auto auto max(1.25rem, calc((100vw - 30rem) / 2));
-  width: min(23rem, calc(100vw - 2rem));
-  max-height: calc(100svh - 6.5rem - env(safe-area-inset-top));
+  inset: calc(var(--panel-top) + env(safe-area-inset-top)) auto auto var(--nav-left);
+  width: min(24rem, 100% - var(--nav-left) - var(--nav-right));
+  max-height: calc(100dvh - var(--panel-top) - .75rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   margin: 0;
-  padding: 1.25rem;
+  padding: var(--panel-padding);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 5rem;
+  overflow-wrap: anywhere;
   border: 1px solid var(--color-border);
   border-radius: 1.5rem;
-  background: var(--color-surface);
-  box-shadow: 0 18px 48px rgb(var(--color-shadow-rgb) / .22), 0 2px 6px rgb(var(--color-shadow-rgb) / .1);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-float);
   color: var(--color-text-primary);
   opacity: 0;
   transform: translateY(-6px) scale(.98);
@@ -25,22 +26,23 @@
 
 .settings-popover__head {
   position: sticky;
-  top: -1.25rem;
+  top: calc(-1 * var(--panel-padding));
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: -1.25rem -1.25rem .5rem;
-  padding: .75rem .75rem .5rem 1.25rem;
+  margin: calc(-1 * var(--panel-padding)) calc(-1 * var(--panel-padding)) .5rem;
+  padding: .625rem .625rem 0 var(--panel-padding);
   background: var(--color-surface)
 }
 
 .settings-popover__head h2 {
   margin: 0;
-  font: 700 1.5rem/1.1 'League Spartan', sans-serif
+  font: 700 min(1.5rem, 9vw)/1.1 'League Spartan', sans-serif
 }
 
 body .settings-popover__close {
+  flex: none;
   display: grid;
   place-items: center;
   width: 44px;
@@ -52,6 +54,17 @@ body .settings-popover__close {
   font-size: 1.125rem;
   cursor: pointer;
   transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+}
+
+@media (max-height: 22em) {
+  .settings-popover {
+    --panel-top: .75rem;
+    scroll-padding-top: .5rem
+  }
+
+  .settings-popover__head {
+    position: static
+  }
 }
 
 body .settings-popover__close:hover {
@@ -68,10 +81,14 @@ body .settings-popover__close:focus-visible {
   outline-offset: 2px
 }
 
-.settings-popover::backdrop {
-  background: rgb(0 0 0 / .25);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px)
+/* Shade the page below the header. */
+body:has(.settings-popover:popover-open)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: rgb(var(--color-shadow-rgb) / .1)
 }
 
 .settings-popover:popover-open {
@@ -79,9 +96,10 @@ body .settings-popover__close:focus-visible {
   transform: none
 }
 
-@media (min-width:992px) {
+@media (min-width:992px) and (min-width:62em) {
   .settings-popover {
-    inset: calc(5.25rem + env(safe-area-inset-top)) max(1rem, calc((100vw - 1200px) / 2)) auto auto;
+    --panel-top: min(5.25rem, 110px);
+    inset-inline: auto var(--nav-right);
     transform-origin: top right
   }
 }
@@ -108,32 +126,6 @@ body .settings-popover__close:focus-visible {
   border: 0
 }
 
-.settings .settings__title {
-  display: flex;
-  align-items: center;
-  gap: .6em;
-  float: none;
-  width: auto;
-  margin: 0;
-  padding: 0;
-  color: var(--color-text-primary);
-  font-family: 'League Spartan', sans-serif;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.2
-}
-
-/* Same marker as IBMty's group titles: the brand diamond. */
-.settings .settings__title::before {
-  content: "";
-  flex: none;
-  width: .38em;
-  height: .38em;
-  border-radius: .06em;
-  background: var(--color-brand);
-  transform: rotate(45deg)
-}
-
 .settings .settings__text {
   margin: 0;
   color: var(--color-text-secondary);
@@ -142,25 +134,20 @@ body .settings-popover__close:focus-visible {
 }
 
 .settings__card {
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: var(--color-surface-2)
-}
-
-.settings-page .settings__card {
-  background: var(--color-surface)
+  container-type: inline-size
 }
 
 .settings__row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 3.5rem;
-  margin: 0 1rem;
+  min-height: 52px;
+  gap: .5rem;
+  margin: 0;
   padding-block: .5rem;
   color: var(--color-text-primary);
-  font-size: 1rem;
+  font-size: .9375rem;
+  font-weight: 500;
   cursor: pointer
 }
 
@@ -168,45 +155,26 @@ body .settings-popover__close:focus-visible {
   cursor: not-allowed
 }
 
-.settings__field+.settings__field,
-.settings__field+.settings__row,
-.settings__row+.settings__row {
-  border-top: 1px solid var(--color-border)
-}
-
 .settings__row>span {
   display: inline-flex;
   align-items: center;
-  gap: .75rem
+  gap: .5rem
 }
 
-.settings__row i {
+.settings__row>span>.icon:first-child {
   width: 1.25rem;
-  color: var(--color-secondary);
-  text-align: center
-}
-
-/* Tinted tile behind each row icon, as in IBMty. */
-.settings__row>span>i:first-child {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 1.875rem;
-  height: 1.875rem;
-  border-radius: .5rem;
-  background: rgb(var(--color-brand-rgb) / .14);
-  color: var(--color-brand-strong);
-  font-size: .875rem
+  height: 1.25rem;
+  color: var(--color-brand-strong)
 }
 
 .settings__switch {
   position: relative;
   flex: none;
-  width: 3.25rem;
-  height: 2rem;
+  width: 44px;
+  height: 26px;
   margin: 0;
   border-radius: 999px;
-  background: var(--color-border);
+  background: var(--color-text-secondary);
   cursor: inherit;
   appearance: none;
   transition: background-color var(--motion-base) var(--ease-standard)
@@ -215,12 +183,12 @@ body .settings-popover__close:focus-visible {
 .settings__switch::before {
   content: '';
   position: absolute;
-  top: .1875rem;
-  left: .1875rem;
-  width: 1.625rem;
-  height: 1.625rem;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--color-on-brand);
+  background: var(--color-bg);
   box-shadow: 0 2px 6px rgb(0 0 0 / .22), 0 1px 1px rgb(0 0 0 / .12);
   transition: translate var(--motion-base) var(--ease-spring)
 }
@@ -230,7 +198,8 @@ body .settings-popover__close:focus-visible {
 }
 
 .settings__switch:checked::before {
-  translate: 1.25rem 0
+  background: var(--color-on-brand);
+  translate: 18px 0
 }
 
 .settings__switch:disabled {
@@ -252,33 +221,13 @@ body .settings__button {
   font: 600 0.875rem/1.2 'Poppins', sans-serif
 }
 
-
-
-
-
-body .settings__row:is(a, div) {
-  cursor: default;
+body a.settings__row {
+  color: var(--color-text-primary);
   text-decoration: none
 }
 
-body a.settings__row {
-  color: var(--color-text-primary);
-  cursor: pointer;
-  transition: opacity var(--motion-fast) var(--ease-standard)
-}
-
-body a.settings__row:hover {
-  opacity: .75
-}
-
-body a.settings__row:focus-visible {
-  outline-offset: 2px;
-  border-radius: .5rem
-}
-
-/* «Instalar la app» in the gear popover: a row that is a button. */
 body button.settings__row {
-  width: calc(100% - 2rem);
+  width: 100%;
   padding-inline: 0;
   border: 0;
   background: none;
@@ -297,15 +246,6 @@ body button.settings__row:focus-visible {
   border-radius: .5rem
 }
 
-.settings__card details {
-  margin: 0 1rem
-}
-
-.settings__card details+details,
-.settings__card details+.settings__row {
-  border-top: 1px solid var(--color-border)
-}
-
 .settings__card summary.settings__row {
   margin: 0;
   list-style: none
@@ -315,11 +255,11 @@ body button.settings__row:focus-visible {
   display: none
 }
 
-.settings__card summary>i:last-child {
+.settings__card summary>.icon:last-child {
   transition: rotate var(--motion-fast) var(--ease-standard)
 }
 
-.settings__card details[open]>summary>i:last-child {
+.settings__card details[open]>summary>.icon:last-child {
   rotate: 180deg
 }
 
@@ -327,31 +267,39 @@ body button.settings__row:focus-visible {
   margin-bottom: .75rem
 }
 
+/* A note sits right under the row it explains. */
+.settings__card>.settings__text {
+  margin: 0 0 .5rem;
+  font-size: .8125rem
+}
+
 .settings__card details>.settings__text a {
   color: var(--color-text-primary);
   text-underline-offset: .2em
 }
 
-.settings__row>i:last-child {
+.settings__row>.icon:last-child {
   color: var(--color-text-secondary);
   font-size: .875rem
 }
 
-
-/* Segmented control (Aspecto, Idioma): native radios, one tab stop per group, arrows move the choice. */
+/* Native radios: one tab stop per group, the arrows move the choice. */
 .settings__field {
   min-width: 0;
-  margin: 0 1rem;
-  padding: .875rem 0 1rem;
+  margin: 0;
+  padding: .5rem 0 .75rem;
   border: 0
 }
 
 .settings__field legend {
   float: left;
-  width: 100%;
-  margin: 0 0 .625rem;
+  margin: 0 0 .375rem;
   padding: 0;
-  font: 600 1rem/1.5 'Poppins', sans-serif
+  font: 600 .9375rem/1.5 'Poppins', sans-serif
+}
+
+.settings__field legend .icon {
+  display: none
 }
 
 .settings__seg {
@@ -369,16 +317,50 @@ body button.settings__row:focus-visible {
   flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  gap: .5rem;
+  gap: .375rem;
   min-width: 0;
   min-height: 44px;
-  padding: .25rem .5rem;
+  padding: .25rem .375rem;
   border-radius: 999px;
   color: var(--color-text-secondary);
   font-size: .9375rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
+}
+
+@container (max-width: 18rem) {
+  .settings__seg label {
+    flex-direction: column;
+    gap: .25rem;
+    padding-inline: .125rem;
+    font-size: .8125rem
+  }
+}
+
+@container (max-width: 14rem) {
+  .settings__seg {
+    flex-direction: column;
+    border-radius: 1rem
+  }
+
+  .settings__seg label {
+    flex-direction: row;
+    flex-basis: auto
+  }
+
+  .settings__row {
+    flex-wrap: wrap
+  }
+}
+
+@container (max-width: 11rem) {
+  .settings__field legend,
+  .settings__row>span {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem
+  }
 }
 
 .settings__seg label:hover {
@@ -394,7 +376,7 @@ body button.settings__row:focus-visible {
 .settings__seg label:has(input:checked) {
   background: var(--color-bg);
   color: var(--color-text-primary);
-  box-shadow: var(--shadow-md), inset 0 0 0 1.5px var(--color-brand)
+  box-shadow: var(--shadow-md), inset 0 0 0 1.5px var(--color-brand-strong)
 }
 
 .settings__seg label:has(input:focus-visible) {
@@ -402,115 +384,6 @@ body button.settings__row:focus-visible {
   outline-offset: 2px
 }
 
-/* Swatch of the theme each Aspecto option applies. */
-.settings__swatch {
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  border: 1.5px solid var(--color-text-secondary);
-  border-radius: 50%
-}
-
-.settings__swatch--light {
-  background: #FFFDF8
-}
-
-.settings__swatch--dark {
-  background: #172036
-}
-
-.settings__swatch--auto {
-  background: linear-gradient(90deg, #FFFDF8 50%, #172036 50%)
-}
-
-/* Esta app: identity, status chips and its two actions. */
-.settings__app {
-  display: grid;
-  gap: .875rem;
-  padding: 1rem
-}
-
-.settings__app-id {
-  display: flex;
-  align-items: center;
-  gap: .875rem
-}
-
-.settings__app-id .brand-mark {
-  flex: none;
-  width: 3rem;
-  height: 3rem;
-  border-radius: .875rem;
-  background: var(--color-bg)
-}
-
-.settings .settings__app-id p {
-  display: grid;
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: .875rem
-}
-
-.settings__app-id strong {
-  color: var(--color-text-primary);
-  font: 700 1.375rem/1.1 'League Spartan', sans-serif
-}
-
-.settings__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none
-}
-
-.settings__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .3rem .75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  font-size: .8125rem;
-  font-weight: 500
-}
-
-.settings__chip::before {
-  content: '';
-  flex: none;
-  width: .5rem;
-  height: .5rem;
-  border-radius: 50%;
-  background: var(--color-brand)
-}
-
-.settings__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .625rem
-}
-
-
-/* Outline variant: dark text on the surface, cyan ring (the filled one stays for primary actions). */
-body .settings__button--outline {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--color-brand);
-  color: var(--color-text-primary)
-}
-
-body .settings__button--outline:hover {
-  background: rgb(var(--color-brand-rgb) / .14);
-  box-shadow: inset 0 0 0 1.5px var(--color-brand);
-  color: var(--color-text-primary)
-}
-
-.settings__app+details,
-.settings__app+.settings__row {
-  border-top: 1px solid var(--color-border)
-}
-
-/* Page: Preferencias on the left, the app groups on the right from 768px. */
 .settings__cols,
 .settings__col {
   display: grid;
@@ -520,4 +393,50 @@ body .settings__button--outline:hover {
 
 .settings__col {
   align-content: start
+}
+
+/* The page and the popover share controls; the church filter stays independent. */
+.settings .settings__seg {
+  padding: 3px;
+  background: var(--color-surface-2)
+}
+
+.settings .settings__seg label {
+  gap: .25rem;
+  padding-inline: .125rem;
+  font-size: .875rem;
+  font-weight: 500
+}
+
+.settings .settings__seg label:has(input:checked) {
+  background: var(--color-bg);
+  color: var(--color-brand-strong);
+  font-weight: 600;
+  box-shadow: var(--shadow-md)
+}
+
+.settings-popover .settings__field + .settings__row {
+  border-top: 1px solid var(--color-border);
+  margin-top: .5rem
+}
+
+.settings-popover .settings__switch {
+  scroll-margin-block: 1.25rem
+}
+
+.settings-popover button.settings__row {
+  color: var(--color-brand-strong)
+}
+
+@container (min-width: 14.01rem) and (max-width: 19rem) {
+  .settings .settings__seg label {
+    flex-direction: column
+  }
+}
+
+@media (forced-colors:active) {
+  .settings .settings__seg label:has(input:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px
+  }
 }

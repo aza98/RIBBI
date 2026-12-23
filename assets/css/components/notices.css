@@ -1,85 +1,383 @@
-/*
- * Analytics consent card and install offer (floating), the push offer (the same card, in the page
- * flow) and the update and offline toasts.
- */
+/* Shared controls for cookie consent, installation and notification opt-in. */
+:root {
+  --notice-bottom: max(var(--tabbar-clearance), env(safe-area-inset-bottom) + .75rem)
+}
+
+/* Scroll the last action clear of the actual notice, including large text and safe areas. */
+:root:has(body > .consent, body > .install-fab) {
+  --notice-clearance: calc(var(--notice-bottom) + var(--notice-height, 0px));
+  scroll-padding-bottom: calc(var(--notice-clearance) - var(--tabbar-clearance))
+}
+
+:root[data-display=standalone] body:has(> .consent) .main-content {
+  padding-bottom: calc(var(--notice-clearance) + .75rem)
+}
+
 .consent,
 .update-toast {
   position: fixed;
-  bottom: calc(max(var(--tabbar-clearance), env(safe-area-inset-bottom)) + .75rem);
+  bottom: var(--notice-bottom);
   margin-inline: auto;
   border: 1px solid var(--color-nav-border);
-  border-radius: 1.5rem;
+  border-radius: 1.375rem;
   background: var(--color-surface);
   box-shadow: var(--shadow-float);
   color: var(--color-text-primary);
   transition: opacity var(--motion-base) var(--ease-standard), translate var(--motion-base) var(--ease-spring)
 }
 
-@starting-style {
-
-  .consent,
-  .update-toast {
-    opacity: 0;
-    translate: 0 1rem
-  }
-}
-
 .consent {
   z-index: 21;
   inset-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right));
   display: grid;
-  gap: .875rem;
-  max-width: 40rem;
-  padding: 1rem
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: .625rem;
+  max-width: 28rem;
+  padding: .75rem;
+  overflow-wrap: anywhere;
+  container-type: inline-size
 }
 
-/* Install and push offers sit after the content instead of over it: no float, no shadow. */
+.consent:not(.consent--inline) {
+  max-height: min(65dvh, 100dvh - var(--tabbar-clearance) - env(safe-area-inset-top) - 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin
+}
+
 .consent--inline {
   position: static;
   z-index: auto;
+  width: 100%;
   max-width: 44rem;
   margin-inline: 0;
   border-color: var(--color-border);
   box-shadow: none
 }
 
-.consent p {
+body .main-content > .consent--push:last-child {
+  padding-bottom: .75rem
+}
+
+.consent__body {
   display: flex;
   align-items: center;
   gap: .75rem;
+  min-width: 0
+}
+
+.consent__art {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3
+}
+
+.consent .consent__title {
+  margin: 0 0 .125rem;
+  max-width: none;
+  font: 700 1.25rem/1.1 'League Spartan', sans-serif;
+  letter-spacing: -.015em;
+  color: var(--color-text-primary)
+}
+
+.consent .consent__body p,
+.consent[data-state=done] p {
   margin: 0;
-  font-size: .9375rem;
-  line-height: 1.5
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary)
 }
 
-.consent p:focus-visible {
-  outline-offset: .375rem;
-  border-radius: .5rem
-}
-
-.consent p a {
-  color: inherit;
-  text-decoration: underline;
+.consent__body p a {
+  color: var(--color-brand-strong);
+  font-weight: 600;
   text-underline-offset: .2em
 }
 
-.consent p i {
-  flex: none;
-  color: var(--color-secondary);
-  font-size: 1.25rem
+.consent__body p strong {
+  color: var(--color-text-primary)
 }
 
 .consent__actions {
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
+  display: flex;
+  flex-wrap: wrap;
   gap: .5rem
 }
 
-/* While the browser shows its own install or permission dialog. */
-.consent[data-state="pending"] .consent__actions {
-  opacity: .6;
-  cursor: progress
+.consent .action-link {
+  flex: 1 1 7rem;
+  gap: .375rem;
+  padding: .5rem .75rem;
+  min-width: 0;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+  line-height: 1.25
+}
+
+/* Identical weight, width and interaction for either analytics decision. */
+.consent--analytics {
+  padding: .5rem .75rem;
+  gap: .375rem
+}
+
+.consent--analytics .consent__art {
+  width: 2.375rem;
+  height: 2.375rem
+}
+
+.consent--analytics .consent__title {
+  margin-bottom: .0625rem;
+  font-size: 1.125rem
+}
+
+.consent--analytics .consent__body p {
+  font-size: .8125rem
+}
+
+.consent--analytics .action-link,
+.consent .action-link--ghost {
+  border-color: var(--color-brand-strong);
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  box-shadow: none
+}
+
+.install-card__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: -.375rem -.375rem 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-secondary);
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
+}
+
+.install-card__close .icon {
+  width: 20px;
+  height: 20px
+}
+
+.consent[data-state=pending] button {
+  cursor: progress;
+  opacity: .65
+}
+
+.consent[data-state=done] {
+  grid-template-columns: 1fr
+}
+
+.consent[data-state=done] p {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  outline-offset: .25rem;
+  border-radius: .5rem
+}
+
+.consent[data-state=done] .icon {
+  color: var(--color-brand-strong);
+  width: 1.375rem;
+  height: 1.375rem
+}
+
+/* Installation stays available as a small shortcut opposite WhatsApp. */
+.install-fab {
+  position: fixed;
+  z-index: 20;
+  left: max(.75rem, env(safe-area-inset-left));
+  bottom: var(--notice-bottom);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .375rem .875rem .375rem .375rem;
+  border: 1px solid var(--color-nav-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  color: var(--color-text-primary);
+  font-size: .875rem;
+  font-weight: 600;
+  transition: background-color var(--motion-fast) var(--ease-standard), opacity var(--motion-base) var(--ease-standard), translate var(--motion-base) var(--ease-spring)
+}
+
+.install-fab .icon {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-on-brand)
+}
+
+@media (hover:hover) {
+  .consent--analytics .action-link:hover,
+  .consent .action-link--ghost:hover,
+  .install-fab:hover,
+  .install-card__close:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text-primary);
+    box-shadow: none
+  }
+}
+
+.consent button.action-link:is(:hover, :active) {
+  transform: none
+}
+
+.consent .action-link:active,
+.install-card__close:active {
+  color: var(--color-on-brand);
+  background: var(--color-brand-hover);
+  border-color: transparent;
+  box-shadow: none
+}
+
+.install-fab:active {
+  background: var(--color-surface-2)
+}
+
+@container (max-width: 19rem) {
+  .consent__body {
+    gap: .5rem
+  }
+
+  .consent--analytics .consent__title {
+    font-size: 1.0625rem
+  }
+
+  .consent .consent__art {
+    width: 2.25rem;
+    height: 2.25rem
+  }
+}
+
+@container (max-width: 14rem) {
+  .consent__body {
+    align-items: flex-start
+  }
+
+  .consent .consent__art {
+    display: none
+  }
+}
+
+@media (min-width: 42em) {
+  .consent:not(.settings__privacy *) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    max-width: 40rem;
+    padding-inline: 1rem .75rem
+  }
+
+  .consent:not(.settings__privacy *) .consent__actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr
+  }
+
+  .install-card .install-card__close {
+    order: -1;
+    align-self: center;
+    margin: 0 0 0 -.625rem
+  }
+
+  .install-card .action-link,
+  .consent--push .action-link {
+    padding-inline: 1rem
+  }
+
+  .consent[data-state=done]:not(.settings__privacy *) {
+    grid-template-columns: 1fr;
+    max-width: 28rem
+  }
+}
+
+@media (max-width: 50em) {
+  body:has(> .consent:not(.consent--inline)) .whatsapp-button {
+    visibility: hidden
+  }
+}
+
+@media (max-width: 15em) {
+  .install-fab span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%)
+  }
+
+  .install-fab {
+    padding: 5px
+  }
+}
+
+@media (prefers-contrast: more) {
+  .consent .action-link:is([data-push=enable], [data-install=now]),
+  .install-fab .icon {
+    background: color-mix(in srgb, var(--color-brand) 55%, black)
+  }
+}
+
+@starting-style {
+  .consent,
+  .install-fab,
+  .update-toast {
+    opacity: 0;
+    translate: 0 .5rem
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .consent button .icon,
+  .install-fab .icon {
+    transition: transform var(--motion-fast) var(--ease-spring)
+  }
+
+  .consent button:active .icon,
+  .install-fab:active .icon {
+    transform: scale(.85)
+  }
+
+  .consent--analytics .consent__art {
+    animation: cookie-turn var(--motion-slow) var(--ease-spring)
+  }
+
+  .install-card .consent__art {
+    animation: install-lift var(--motion-slow) var(--ease-spring)
+  }
+
+  .consent--push .consent__art {
+    transform-origin: 50% 20%;
+    transition: transform var(--motion-base) var(--ease-spring)
+  }
+
+  .consent--push:has([data-push=enable]:active) .consent__art {
+    transform: rotate(-16deg)
+  }
+}
+
+@keyframes cookie-turn {
+  from { transform: rotate(-18deg) }
+}
+
+@keyframes install-lift {
+  from { transform: translateY(4px) rotate(-8deg) }
 }
 
 .update-toast {
@@ -96,174 +394,4 @@
 
 .update-toast p {
   margin: 0
-}
-
-@media (min-width:768px) {
-  .consent {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 1.5rem;
-    padding: .875rem .875rem .875rem 1.25rem
-  }
-
-  .consent__actions {
-    grid-auto-columns: auto
-  }
-}
-
-/* Install offer: floating card with art, title and a close button (components/notices.js). */
-.install-card {
-  max-width: 26rem;
-  padding: 1.125rem 1.125rem 1rem
-}
-
-.install-card__close {
-  position: absolute;
-  top: .5rem;
-  right: .5rem;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-size: 1.125rem;
-  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
-}
-
-.install-card__close:hover {
-  background: var(--color-surface-2);
-  color: var(--color-text-primary)
-}
-
-.install-card__body {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  align-items: center;
-  gap: 1rem;
-  padding-right: 2rem
-}
-
-.install-card__art {
-  width: 100%;
-  height: auto
-}
-
-.install-card__title {
-  margin: 0 0 .25rem;
-  font: 700 1.25rem/1.1 'League Spartan', sans-serif;
-  color: var(--color-text-primary)
-}
-
-.install-card .install-card__body p {
-  display: block;
-  color: var(--color-text-secondary);
-  font-size: .9375rem
-}
-
-.install-card .install-card__body p strong {
-  color: var(--color-text-primary)
-}
-
-.install-card .consent__actions {
-  grid-auto-columns: 1fr
-}
-
-.install-card .consent__actions i {
-  margin-right: .5rem
-}
-
-.install-art__ring {
-  fill: none;
-  stroke: color-mix(in srgb, var(--color-brand) 45%, transparent);
-  stroke-width: 1.5
-}
-
-.install-art__ground {
-  fill: color-mix(in srgb, var(--color-brand) 12%, transparent)
-}
-
-.install-art__shadow {
-  fill: rgb(var(--color-shadow-rgb) / .18)
-}
-
-.install-art__phone {
-  fill: var(--color-surface);
-  stroke: var(--color-text-primary);
-  stroke-width: 2
-}
-
-.install-art__screen {
-  fill: color-mix(in srgb, var(--color-brand) 22%, transparent)
-}
-
-.install-art__arrow {
-  fill: var(--color-brand-strong)
-}
-
-.install-art__line {
-  fill: var(--color-border)
-}
-
-.install-art__spark {
-  fill: var(--color-accent)
-}
-
-/* Floats in one column at every width (the base card turns into a row from 768px). */
-@media (min-width:768px) {
-  .install-card {
-    grid-template-columns: 1fr;
-    gap: .875rem;
-    padding: 1.125rem 1.125rem 1rem
-  }
-}
-
-/* The closed install card, folded into a floating button at the bottom left, clear of WhatsApp's (Fitts: one large target). */
-.install-fab {
-  position: fixed;
-  z-index: 20;
-  left: max(1rem, env(safe-area-inset-left));
-  bottom: calc(max(var(--tabbar-clearance), env(safe-area-inset-bottom)) + 1rem);
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 3rem;
-  padding: 0 1.125rem 0 1rem;
-  border: 1px solid var(--color-nav-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-float);
-  color: var(--color-text-primary);
-  font-size: .9375rem;
-  font-weight: 600;
-  transition: opacity var(--motion-base) var(--ease-standard), translate var(--motion-base) var(--ease-spring), transform var(--motion-fast) var(--ease-spring)
-}
-
-.install-fab i {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  margin-left: -.5rem;
-  border-radius: 50%;
-  background: var(--color-brand);
-  color: var(--color-on-brand);
-  font-size: .875rem
-}
-
-.install-fab:hover {
-  transform: translateY(-2px)
-}
-
-.install-fab:active {
-  transform: scale(.96)
-}
-
-@starting-style {
-  .install-fab {
-    opacity: 0;
-    translate: 0 1rem
-  }
 }

@@ -1,135 +1,556 @@
-/*
- * Eventos: a jump strip and one card per event in its own palette (EJES Invictus, ESCAPE
- * Transformación, CIMA Despliegue). Every card follows the same order: logo (name + edition),
- * slogan, full name, summary, date, countdown or figures, what you will live, actions; media on the side.
- * Countdowns run in components/countdown.js.
- */
-:root {
-  --ejes: #AEC3CD; --ejes-ink: #5E1F1C; --ejes-cyan: #7A2A26; --ejes-coral: #F4EBDD;
-  --escape: #28341A; --escape-ink: #FCF9E0; --escape-sand: #D49B54; --escape-olive: #5B6435; --escape-terra: #B66B22;
-  --cima: #0A1638; --cima-card: #0F2761; --cima-ink: #F3F6FF; --cima-mint: #2FE0B8; --cima-pink: #E3115C; --cima-muted: #A9B8DD
+/* Each edition has its own printed palette, also in dark mode. */
+.j-ejes, .ev--ejes {
+  --paper: #c0d3d9;
+  --ink: #521c1b;
+  --accent: #812822;
+  --on-accent: #fff6e6;
+  --camp-art: url(../../images/events/ejes-sierra.svg);
+  --cover: var(--ejes-night)
 }
 
-/* header: title + a live "next up" strip that jumps to each event */
-.head h1 { margin: 0; font: 700 clamp(2.5rem, 6vw, 4.5rem)/.95 'League Spartan', sans-serif; letter-spacing: -.035em; text-wrap: balance }
-.head h1 span { color: var(--color-brand-strong) }
-.head p { max-width: 36rem; margin: 1rem 0 0; color: var(--color-text-secondary); font-size: 1.0625rem }
-/* Jump strip: one row per event with aligned columns (name · edition over date · arrow), so the
-   eye compares the three in one scan; three tiles from 720px. The whole row is the target. */
-.jump { display: grid; gap: .5rem; margin: 2rem 0 0; padding: 0; list-style: none }
-.jump a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2.25rem; align-items: center; gap: .875rem; min-height: 4.25rem; padding: .625rem .75rem .625rem 1.125rem; border-radius: 1rem; color: #fff; text-decoration: none; transition: transform var(--motion-fast) var(--ease-spring) }
-.jump b { font: 700 1.25rem/1 'League Spartan', sans-serif; letter-spacing: .02em; white-space: nowrap }
-.jump__meta { display: grid; gap: .125rem; line-height: 1.25 }
-.jump__meta span { font-size: .875rem; font-weight: 600; overflow-wrap: normal; hyphens: auto }
-.jump__meta small { font-size: .75rem; opacity: .8 }
-.jump a i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); font-size: .8125rem; transition: transform var(--motion-fast) var(--ease-spring) }
+.j-escape, .ev--escape {
+  --paper: var(--escape-forest);
+  --ink: var(--escape-ivory);
+  --accent: #efb670;
+  --on-accent: #202d18;
+  --camp-art: url(../../images/events/escape-camp.svg);
+  --cover: var(--escape-night)
+}
+
+.j-cima, .ev--cima {
+  --paper: var(--cima-navy);
+  --ink: var(--cima-ink);
+  --accent: var(--cima-mint);
+  --on-accent: var(--cima-navy);
+  --camp-art: url(../../images/events/cima/gallery/conferencia-800.webp)
+}
+
+.public-content .head h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem)
+}
+
+.head p {
+  text-wrap: balance
+}
+
+.jump {
+  display: grid;
+  gap: .625rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none
+}
+
+.jump a {
+  display: grid;
+  grid-template-columns: 26% 1fr auto;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  height: 100%;
+  gap: .125rem clamp(.75rem, 2vw, 1.25rem);
+  padding-right: .875rem;
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--motion-base) var(--ease-spring)
+}
+
+.jump a::before {
+  content: "";
+  grid-row: 1 / 3;
+  align-self: stretch;
+  background: var(--camp-art) center 40% / cover;
+  border-radius: 1rem 0 0 1rem
+}
+
+.jump b {
+  margin-top: .875rem;
+  font: 700 1.5rem/1 'League Spartan', sans-serif
+}
+
+.jump__meta {
+  display: flex;
+  flex-direction: column;
+  gap: .125rem .625rem;
+  align-items: baseline;
+  align-self: start;
+  margin-bottom: .875rem;
+  font-size: .8125rem;
+  font-weight: 500
+}
+
+.jump__meta small {
+  font-size: inherit
+}
+
+.jump .icon {
+  grid-area: 1 / 3 / 3;
+  width: 2rem;
+  height: 2rem;
+  padding: .375rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform var(--motion-base) var(--ease-spring)
+}
+
 .jump a:hover { transform: translateY(-2px) }
-.jump a:hover i { transform: translateY(2px) }
-@media (min-width: 720px) { .jump { grid-template-columns: repeat(3, 1fr) } .jump a { grid-template-columns: minmax(0, 1fr) 2.25rem; grid-template-rows: auto auto; align-items: end; row-gap: .625rem; min-height: 6.5rem; padding: 1rem 1rem 1rem 1.25rem } .jump b { grid-column: 1; align-self: start } .jump__meta { grid-column: 1 } .jump a i { grid-column: 2; grid-row: 1 / span 2; align-self: end } }
-.jump .j-ejes { background: var(--ejes); color: var(--ejes-ink) }
-.jump .j-escape { background: var(--escape); color: var(--escape-ink) }
-.jump .j-cima { background: var(--cima) }
+.jump a:hover .icon { transform: translateY(3px) }
 
-/* one full-width card per event, media alternating sides from 880px */
-.events { display: grid; gap: 1rem; margin-top: 2.5rem }
-@media (min-width: 880px) { .events { gap: 1.25rem } }
+@media (min-width:768px) {
+  .jump { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .jump a {
+    grid-template-columns: 31% 1fr auto;
+    gap: .25rem .625rem;
+    padding-right: .625rem
+  }
+}
 
-.ev { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 1.75rem; scroll-margin-top: 1.5rem }
-.ev__top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem }
-.chip { padding: .25rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 600; letter-spacing: .01em }
-.ev h2 { margin: .25rem 0 0; font: 700 clamp(3.5rem, 10vw, 6.5rem)/.85 'League Spartan', sans-serif; letter-spacing: -.03em }
-.ev__full { margin: .5rem 0 0; font-size: .875rem; opacity: .8 }
-.ev__lead { max-width: 34rem; margin: 0; font-size: 1.0625rem }
-.ev__date { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums }
-.ev__date small { display: block; font-weight: 400; opacity: .8 }
-.count { display: flex; gap: .5rem }
-.count span { display: grid; min-width: 4rem; padding: .5rem .25rem; border-radius: .75rem; text-align: center; font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em }
-.count span:only-child { padding-inline: .75rem }
-.count b { font: 700 1.75rem/1 'League Spartan', sans-serif; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums }
-.actions { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: auto; padding-top: .5rem }
-body .ev .action-link { box-shadow: none }
-body .ev .action-link--ghost { border-width: 1.5px; border-color: color-mix(in srgb, currentColor 55%, transparent) }
+@media (min-width:768px) and (max-width:959px) {
+  .jump a {
+    grid-template-columns: 25% 1fr auto;
+    gap: .25rem .375rem;
+    padding-right: .375rem
+  }
+  .jump__meta { font-size: .75rem }
+}
 
-/* EJES: navy, cyan and coral, playful shapes */
-.ev--ejes { --color-focus: var(--ejes-ink); background: var(--ejes); color: var(--ejes-ink) }
-@media (min-width: 880px) { .ev { display: grid; grid-template-columns: 1.2fr .8fr; column-gap: 2.5rem; row-gap: 1rem; align-content: start } .ev > :not(.side, .steps) { grid-column: 1 } .ev > .side { grid-column: 2; grid-row: 1 / span 8 }  .ev--escape { grid-template-columns: .8fr 1.2fr } .ev--escape > :not(.side, .steps) { grid-column: 2 } .ev--escape > .side { grid-column: 1 } }
-.ev--ejes .chip--cat { background: var(--ejes-cyan); color: var(--ejes-coral) }
-.ev--ejes .chip--state { background: rgb(122 42 38 / .12) }
-.ev--ejes .count span { background: rgb(122 42 38 / .1) }
-.ev--ejes h2 { letter-spacing: .02em }
-.ev--ejes .action-link:not(.action-link--ghost), .ev--ejes .action-link:not(.action-link--ghost):hover { background: var(--ejes-cyan); color: var(--ejes-coral) }
-.ev--ejes::before { content: ""; position: absolute; z-index: -1; right: -3rem; top: -3rem; width: 14rem; height: 14rem; border-radius: 50%; border: 2px solid rgb(122 42 38 / .3) }
-.ev--ejes::after { content: none }
-.side { display: grid; gap: .75rem; align-content: start }
-.side img { max-height: 22rem }
-@media (min-width: 880px) { .side img { max-height: 34rem } }
+.events {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem)
+}
 
-/* ESCAPE: forest, ivory, sand steps */
-.ev--escape { --color-focus: var(--escape-ink); background: var(--escape); color: var(--escape-ink) }
-.ev--escape .chip--cat { background: var(--escape-sand); color: var(--escape) }
-.ev--escape .chip--state { background: rgb(252 249 224 / .12) }
-.ev--escape .count span { background: rgb(252 249 224 / .08) }
-.ev--escape .action-link:not(.action-link--ghost), .ev--escape .action-link:not(.action-link--ghost):hover { background: var(--escape-sand); color: var(--escape) }
-.steps { position: absolute; z-index: -1; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 4px; opacity: .55 }
-.steps span { width: 1.5rem; height: calc(var(--i) * 1.4rem); border-radius: 4px 4px 0 0; background: var(--escape-olive) }
-.steps span:nth-child(3n) { background: var(--escape-terra) }
+.ev {
+  --color-focus: var(--ink);
+  --clock-ink: var(--accent);
+  --rule: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(1.125rem, 3.8vw, 3rem);
+  border-radius: clamp(1.25rem, 3vw, 2rem)
+}
 
-/* CIMA: navy with mint and pink, concluded recap */
-.ev--cima { --color-focus: var(--cima-mint); background: radial-gradient(80% 60% at 85% 0%, rgb(28 99 201 / .55), transparent 70%), var(--cima); color: var(--cima-ink) }
-.ev--cima .chip--cat { background: var(--cima-mint); color: var(--cima) }
-.ev--cima .chip--state { background: var(--cima-pink); color: #fff }
-.ev--cima .ev__lead { color: var(--cima-ink) }
-.ev--cima .action-link:not(.action-link--ghost), .ev--cima .action-link:not(.action-link--ghost):hover { background: var(--cima-mint); color: var(--cima) }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 0 }
-.stats div { padding: .625rem .75rem; border-radius: .75rem; background: var(--cima-card) }
-.stats dt { color: var(--cima-muted); font-size: .75rem }
-.stats dd { margin: 0; font: 700 1.5rem/1.1 'League Spartan', sans-serif; color: var(--cima-mint) }
+.ev--ejes {
+  background: linear-gradient(125deg, #e7e9de, var(--paper) 62%)
+}
 
-.cima-media { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem }
-.cima-media figcaption { grid-column: 1 / -1 }
-.cima-media img { width: 100%; height: 100%; object-fit: cover; border-radius: 1rem }
-.cima-media .big { grid-column: 1 / -1; aspect-ratio: 4 / 3 }
-.cima-media .sm { aspect-ratio: 4 / 3 }
-.voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .625rem; margin: 0; padding: 0; list-style: none }
-.voices li { display: flex; align-items: center; gap: .75rem; padding: .5rem; border-radius: .875rem; background: var(--cima-card) }
-.voices img { width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; outline: 2px solid var(--cima-mint); outline-offset: 2px }
-.voices b { display: block; font-size: .875rem }
-.voices span { color: var(--cima-muted); font-size: .75rem }
-.voices q { color: var(--cima-mint); font-size: .75rem; font-weight: 600 }
-.ident { display: grid; gap: .35rem }
-.ident h2 { margin: .25rem 0 0 }
-.slogan { margin: 0; font-size: 1.125rem; font-style: italic; font-weight: 600 }
-.ident .ev__full { margin: .25rem 0 0 }
-.ev--ejes .slogan { color: var(--ejes-cyan) }
-.ev--escape .slogan { color: var(--escape-sand) }
-.ev--cima .slogan { color: var(--cima-mint) }
-.media { position: relative; margin: 0 0 1.5rem }
-.media .photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.25rem; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .6) }
-.cima-media .photo.big { aspect-ratio: 4 / 3 }
-.media figcaption { display: flex; align-items: center; gap: .4rem; margin-top: .75rem; font-size: .8125rem; opacity: .85 }
-.logo { display: block; width: auto; height: clamp(4.5rem, 9vw, 7rem); max-width: 100% }
-.logo--ejes { height: clamp(7rem, 14vw, 11rem); margin-left: -1.25rem }
-.logo--escape { height: clamp(2.5rem, 5vw, 3.75rem) }
-.logo--cima { height: clamp(7rem, 14vw, 11rem) }
-.feat h3 { margin: 0 0 .75rem; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .8 }
-.feat ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .625rem; margin: 0; padding: 0; list-style: none }
-.feat li { display: grid; gap: .5rem; align-content: start; padding: .875rem; border-radius: 1rem; background: color-mix(in srgb, currentColor 8%, transparent); font-size: .875rem; line-height: 1.45 }
-.feat li i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .75rem; font-size: 1rem }
-.ev--ejes .feat li i { background: var(--ejes-cyan); color: var(--ejes-coral) }
-.ev--escape .feat li i { background: var(--escape-sand); color: var(--escape) }
-.ev--cima .feat li i { background: var(--cima-mint); color: var(--cima) }
-.reel { overflow: hidden; border-radius: 1.25rem; background: #fff; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .6) }
-.reel iframe { display: block; width: 100%; height: clamp(34rem, 60vw, 44rem); border: 0 }
-/* Until the reader asks for it, the embed is a cover: nothing loads from Instagram (pages/events.js). */
-.reel__cover { display: grid; place-items: center; align-content: center; gap: .625rem; width: 100%; aspect-ratio: 16 / 9; padding: 1rem; border: 0; background: var(--ejes-coral); color: var(--ejes-ink) }
-.reel__cover small { font-size: .8125rem; font-weight: 500 }
-/* Beside the copy from 880px the cover fills the side column; in one column it stays short. */
-@media (min-width: 880px) { .reel__cover { aspect-ratio: 4 / 5 } }
-.ev--escape .reel__cover { --color-focus: var(--escape); background: var(--escape-ink); color: var(--escape) }
+.ev--escape {
+  background: linear-gradient(140deg, #455632, var(--paper) 65%)
+}
+
+.ev--cima {
+  background: radial-gradient(ellipse at 70% 0%, #153e81, transparent 54%), var(--paper)
+}
+
+.ev__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .375rem .625rem;
+  font-size: .8125rem;
+  font-weight: 600
+}
+
+.ev__top b {
+  padding-right: .625rem;
+  border-right: var(--rule);
+  font: 700 1.375rem/1 'League Spartan', sans-serif
+}
+
+.chip--state {
+  margin-left: auto;
+  padding: .25rem .625rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  font-size: .75rem
+}
+
+.ev--cima .chip--state {
+  background: var(--cima-pink);
+  color: white
+}
+
+.public-content .ev p {
+  color: inherit;
+  margin: 0;
+  line-height: 1.55
+}
+
+.public-content .ident h2 {
+  max-width: none;
+  margin: 0
+}
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto
+}
+
+.logo--ejes {
+  width: min(86%, 18rem);
+  margin-left: -5%
+}
+.logo--escape { width: min(100%, 30rem) }
+.logo--cima { width: min(80%, 19rem) }
+
+.public-content .ident .slogan {
+  margin-top: .75rem;
+  color: var(--accent);
+  font: 700 clamp(1.5rem, 2.5vw, 2rem)/1.08 'League Spartan', sans-serif;
+  text-wrap: balance
+}
+
+.public-content .ident .ev__full {
+  margin-top: .375rem;
+  font-size: .875rem;
+  max-width: 52ch
+}
+
+.ev__date {
+  display: grid;
+  gap: .375rem;
+  font-weight: 600
+}
+
+.ev__date :is(span,small) {
+  display: flex;
+  align-items: center;
+  gap: .625rem
+}
+
+.ev__date small { font-weight: 500 }
+.ev__date .icon { color: var(--accent) }
+
+.ev .countdown, .stats {
+  width: 100%;
+  border-block: var(--rule);
+  padding-block: 1.25rem
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+  align-items: start
+}
+
+body .ev .action-link {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  white-space: normal
+}
+
+@media (max-width: 13em) {
+  :root[data-display=standalone] .ev .action-link {
+    padding-inline: .5rem;
+    overflow-wrap: anywhere
+  }
+}
+
+body .ev .action-link--ghost {
+  border-color: currentColor;
+  background: transparent;
+  color: var(--ink)
+}
+
+body .ev a.action-link:hover {
+  color: var(--paper);
+  background: var(--ink)
+}
+
+.public-content .ev :is(.feat h3,.voices-title) {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem)
+}
+
+.feat ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .875rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: .875rem 0 0
+}
+
+.feat li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .875rem;
+  font-weight: 500
+}
+
+.feat .icon {
+  color: var(--accent);
+  width: 1.65rem;
+  height: 1.65rem
+}
+
+/* The cover is local: Instagram gets no request until the button is pressed. */
+.media {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  margin: 0;
+  min-width: 0
+}
+
+.media figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .375rem;
+  font-size: .8125rem
+}
+
+.media figcaption a {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600
+}
+
+.reel {
+  overflow: hidden;
+  border-radius: 1.125rem;
+  box-shadow: 0 14px 28px -16px rgb(0 0 0 / .45)
+}
+
+.reel iframe {
+  display: block;
+  width: 100%;
+  height: clamp(34rem, 60vw, 44rem);
+  border: 0;
+  background: #fff
+}
+
+.reel__cover {
+  width: 100%;
+  padding: 0 0 1.25rem;
+  display: grid;
+  justify-items: center;
+  border: 0;
+  background: var(--cover);
+  color: #fff9ea;
+  --color-focus: #fff
+}
+
+.reel__scene {
+  width: 100%;
+  aspect-ratio: 1.55;
+  height: auto;
+  transition: scale .6s var(--ease-standard);
+  transform-origin: bottom
+}
+
+.reel__cover:hover .reel__scene { scale: 1.045 }
 .reel__cover:focus-visible { outline-offset: -.5rem }
-.media figcaption a { display: grid; align-content: center; min-height: 44px; color: inherit; font-weight: 600 }
+.reel__cover small {
+  margin: .75rem .75rem 0;
+  font-size: .8125rem
+}
+body .ev--ejes .reel__cover .action-link {
+  background: #ffebca;
+  color: var(--cover)
+}
 
-/* Each card carries its own palette: its text follows the card, not the page theme. */
-.public-content .ev :is(p, h2, h3, li, small, dt, figcaption) {
-  color: inherit
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  margin: 0;
+  text-align: center
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse
+}
+.stats div+div { border-left: var(--rule) }
+.stats dt {
+  font-weight: 500;
+  font-size: .8125rem
+}
+.public-content .stats dd {
+  margin: 0;
+  font: 700 clamp(1.75rem, 4vw, 3.25rem)/1 'League Spartan', sans-serif;
+  color: var(--accent)
+}
+
+.cima-media {
+  grid-template-columns: 1fr 1fr;
+  gap: .625rem
+}
+
+.cima-media > a:first-child, .cima-media figcaption { grid-column: 1 / -1 }
+.cima-media > a {
+  overflow: hidden;
+  border-radius: .875rem;
+  cursor: zoom-in
+}
+
+.cima-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: scale .45s var(--ease-standard)
+}
+
+.cima-media a:hover img { scale: 1.05 }
+.cima-media figcaption { color: var(--accent) }
+.cima-media figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem
+}
+
+.voices {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+.voices li {
+  display: flex;
+  gap: .875rem;
+  align-items: center
+}
+
+.voices img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px
+}
+
+.voices b, .voices span, .voices q { display: block }
+.voices span {
+  color: var(--cima-muted);
+  font-size: .8125rem
+}
+.voices q {
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 600
+}
+
+@media (min-width:880px) {
+  .ev {
+    grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+    column-gap: clamp(2rem, 4vw, 4rem)
+  }
+
+  .ev > :not(.side) { grid-column: 1 }
+  .ev > .side { grid-area: 1 / 2 / span 6 }
+  .ev--escape > :not(.side) { grid-column: 2 }
+  .ev--escape > .side { grid-column: 1 }
+  .reel__scene { aspect-ratio: 1.28 }
+  .ev--cima > .side { grid-row: 1 / span 5 }
+  .ev--cima > :is(.voices-title,.voices,.feat,.actions) { grid-column: 1 / -1 }
+  .ev--cima > .voices-title { margin-top: 1rem }
+}
+
+.main-content > .gallery {
+  --color-focus: var(--cima-mint);
+  width: min(96vw, 52rem);
+  max-width: none;
+  max-height: 98dvh;
+  margin: auto;
+  padding: .75rem;
+  border: 0;
+  border-radius: 1.25rem;
+  color: white;
+  background: var(--cima-navy)
+}
+
+.gallery::backdrop { background: rgb(4 9 22 / .88) }
+.gallery__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(70dvh, 98dvh - 5.25rem);
+  object-fit: contain
+}
+.gallery__controls {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: .75rem
+}
+.gallery button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cima-muted);
+  background: var(--cima-navy);
+  color: white;
+  border-radius: 50%
+}
+
+.gallery button:hover { color: var(--cima-mint) }
+.gallery__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem
+}
+html:has(.gallery[open]) { overflow: hidden }
+
+/* On phones the program follows the poster, with the date and artwork together. */
+@media (max-width:879px) {
+  .ev:not(.ev--cima) .ev__lead { order: 1 }
+  .ev:not(.ev--cima) .feat { order: 2 }
+  .ev--ejes .ident {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: .5rem 1rem;
+    align-items: center
+  }
+  .ev--ejes .ev__full { grid-column: 1 / -1 }
+  .ev--ejes .logo {
+    width: 100%;
+    max-width: 14rem
+  }
+  .ev--ejes .ident .slogan { margin: 0 }
+}
+
+@media (min-width:880px) {
+  .ev--cima .voices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 1.25rem;
+    border-block: var(--rule)
+  }
+
+  .voices img {
+    width: 4.5rem;
+    height: 4.5rem
+  }
+  .voices b { font: 700 1.375rem/1.15 'League Spartan', sans-serif }
+  .voices q {
+    margin-top: .25rem;
+    font-size: 1rem
+  }
+  .ev--cima .feat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem
+  }
+  .ev--cima .feat ul { margin: 0 }
 }

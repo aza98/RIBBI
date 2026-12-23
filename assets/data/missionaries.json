@@ -7,7 +7,8 @@
     "continent": "Europa",
     "since": "Enero 2017",
     "location": { "lat": 48.1486, "lng": 17.1077 },
-    "image": null
+    "illustration": "assets/images/churches/places/bratislava.svg",
+    "image": "assets/images/missionaries/loredana-rodriguez.webp"
   },
   {
     "id": "australia",
@@ -17,16 +18,20 @@
     "continent": "Oceanía",
     "since": "Noviembre 2024",
     "location": { "lat": -33.8688, "lng": 151.2093 },
-    "image": null
+    "illustration": "assets/images/churches/places/sydney.svg",
+    "image": "assets/images/missionaries/brown-karam.webp"
   },
   {
     "id": "belenguer",
     "family": "Belenguer Puente",
     "name": "Familia Belenguer Puente",
+    "pastor": "Andrés Belenguer",
+    "pastorPhoto": "assets/images/missionaries/andres-belenguer.webp",
     "country": "Sevilla, España",
     "continent": "Europa",
     "since": "Diciembre 2025",
     "location": { "lat": 37.4046, "lng": -6.0083 },
+    "illustration": "assets/images/churches/places/triana.svg",
     "image": null
   },
   {
@@ -37,6 +42,7 @@
     "continent": "Europa",
     "since": "2026",
     "location": { "lat": 37.3726, "lng": -5.9603 },
-    "image": null
+    "illustration": "assets/images/churches/places/giralda.svg",
+    "image": "assets/images/missionaries/yeni-chaires.webp"
   }
 ]

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".15" y2="1">
+      <stop stop-color="#142e5a"/><stop offset=".65" stop-color="#367f9d"/><stop offset="1" stop-color="#fdd287"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".8" y2="1">
+      <stop stop-color="#45c3de"/><stop offset="1" stop-color="#17438a"/>
+    </linearGradient>
+    <clipPath id="rim"><circle cx="316" cy="403" r="316"/></clipPath>
+    <path id="star" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="#fff5ce"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v280H0z"/>
+  <circle cx="447" cy="168" r="79" fill="#ffcb68"/>
+  <g fill="#f5e0b0">
+    <path d="M0 141h180l-36-7-19-15-16 3-21-24-48 12-5 14-35 4zm640 57H495l50-15 13-21 48-7 17 12h17z"/>
+  </g>
+  <use href="#star" x="177" y="42"/><use href="#star" x="68" y="76"/><use href="#star" x="345" y="33"/><use href="#star" x="574" y="82"/>
+  <circle cx="316" cy="403" r="318" fill="url(#water)" stroke="#adf7fe" stroke-width="5"/>
+  <g clip-path="url(#rim)">
+    <path fill="#98cea0" d="m88 113 204-57-35 47-31 10-13 22 9 8-25 29-20 2-21 30 13 23-9 10-22-19-5-40-36-11-9-32zm189-25 38 10-26 11-3 18-33-8zm63 52 25-37 52-31 117 66 61 141-66-35-5-26-58-42-50 5-18-20-49 16-17-14 21-14zM321 200l70-11 37 27 12 30-10 51h-97l-33-40 5-36zM176 252l17-17 39 11 12 18 32 15-19 12h-66z"/>
+    <path stroke="#fff" opacity=".24" stroke-width="2" d="M0 214Q264 65 640 226M0 323Q326 131 640 335M321 86q-99 82-101 200M321 86q95 54 120 200M321 86q177 67 227 221M321 86Q105 131 88 289"/>
+  </g>
+  <path d="M236 180Q277 55 363 53" stroke="#fff3c5" stroke-dasharray="7 11" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="236" cy="180" r="11" fill="#f9a424" stroke="#fff" stroke-width="5"/>
+  <g transform="translate(393 57) rotate(12) scale(.82)">
+    <path d="m-35-17 14 11h14l-28-36 13 1L16-8Q46-9 49 0 46 7 15 7l-37 32h-13L-7 6h-16l-12 9h-7L-36 0l-6-17Z" fill="#fff3ce"/>
+    <path d="M-36 0h85Q46 7 15 7l-37 32h-13L-7 6h-16l-12 9h-7Z" fill="#f5b44d"/>
+  </g>
+</svg>

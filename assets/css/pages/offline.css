@@ -1,7 +1,4 @@
-/*
- * Offline page: a centered card-less screen with the network motif missing one link,
- * the retry action, a live status line and the pages already saved on the device.
- */
+/* Shared by app/offline.html and 404.html. */
 body .main-content.offline {
   display: grid;
   align-content: center;
@@ -15,6 +12,11 @@ body .main-content.offline {
 .offline .page-intro {
   display: grid;
   justify-items: center
+}
+
+.missing-art {
+  width: clamp(7rem, 18vw, 10rem);
+  margin-bottom: 1.5rem
 }
 
 .offline__art {
@@ -55,7 +57,7 @@ body .main-content.offline {
   fill: var(--color-secondary)
 }
 
-/* The node that lost its link: hollow, and it blinks twice (nothing may move on its own for more than 5 s: WCAG 2.2.2). */
+/* The node that lost its link blinks twice: nothing may move on its own for more than 5 s (WCAG 2.2.2). */
 .offline__node--lost {
   fill: none;
   stroke: var(--color-text-secondary);
@@ -128,6 +130,6 @@ body .offline__pages a:hover {
   background: var(--color-surface-2)
 }
 
-.offline__pages i {
+.offline__pages .icon {
   color: var(--color-brand-strong)
 }

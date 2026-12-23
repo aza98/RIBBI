@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#79d5ed"/><stop offset=".75" stop-color="#fff1ce"/>
+    </linearGradient>
+    <g id="tree"><path fill="#184b59" d="M0 0C-43-180 35-171 0 0Z"/><path stroke="#152f45" stroke-width="4" d="M0 5v-81"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v280H0z"/>
+  <circle cx="423" cy="103" r="66" fill="#ffdf89"/>
+  <path d="M0 79h199l-46-8-9-7-35-3-20-17-41 9-17 14zm467 21h173V80l-39-6-12-9-43 8-5 13-31 2z" fill="#fff9e5"/>
+  <path d="m0 107 78 20 63-26 136 61 89-54 57 24 86-46 64 41 67-18v171H0" fill="#86babc"/>
+  <path d="m0 140 84 23 58-39 61 39 48-18 113 47 91-39 113-11 72-41v179H0" fill="#4e92a3"/>
+  <path d="M0 142q107 22 237 82 151-76 403-66v122H0" fill="#d7cd72"/>
+  <path d="M0 226q251-54 463-34l177-34v122H0" fill="#629778"/>
+  <use href="#tree" transform="translate(168 214) scale(.72)"/><use href="#tree" transform="translate(192 215) scale(.5)"/>
+  <use href="#tree" transform="translate(444 204) scale(.65)"/><use href="#tree" transform="translate(464 207) scale(.9)"/>
+  <path d="M221 210v-62l86-45 91 45v62z" fill="#f5b259"/>
+  <path d="m202 151 94-52h69l50 52z" fill="#264866"/>
+  <path d="m211 150 56-47 56 47v60H211z" fill="#fff6db"/>
+  <path d="m205 152 62-53 62 53" stroke="#16344b" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M322 204V79l27-27 25 27v125" fill="#fff6db"/>
+  <path d="M374 204V79l-25-27h18l26 27v125" fill="#df924e"/>
+  <path d="m314 82 35-38 34 38z" fill="#1c3b55"/>
+  <path d="m349 44 34 38h20l-36-38" fill="#28577a"/>
+  <path d="M349 52V17m-11 12h22" stroke="#1b384e" stroke-width="6"/>
+  <path d="M249 211v-32a18 18 0 0 1 36 0v32m54-87v-18a10 10 0 0 1 20 0v18m-20 60v-26a10 10 0 0 1 20 0v26" fill="#17364e"/>
+  <circle cx="267" cy="139" r="10" fill="#f2bd46"/>
+  <path d="M0 241q130-64 274-33 165-25 366 32v40H0" fill="#347669"/>
+  <path d="M263 208q-84 22 31 41l-54 31h104c80-57-162-37-68-72" fill="#ffe1a1"/>
+  <path d="M0 173q115 17 228 107H0m640-97q-124 2-294 97h294" fill="#173e52"/>
+  <use href="#tree" transform="translate(58 222) scale(1.42)"/><use href="#tree" transform="translate(104 246) scale(1.18)"/>
+  <use href="#tree" transform="translate(590 216) scale(1.33)"/>
+  <path d="M179 51q16-2 24 9 5-16 21-20m-5 31q9 0 15 6 4-10 14-12" stroke="#255067" stroke-width="4" stroke-linecap="round"/>
+</svg>

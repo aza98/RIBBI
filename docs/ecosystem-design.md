@@ -25,8 +25,8 @@ Entry date: 2026-11-18. Add new decisions at the end; do not rewrite old ones.
 
 ## Identity that stays different
 
-- Palette: IBMty warm ink and clay; RIBBI navy and gold. Both share cyan `#00C0F6`.
-- Splash: IBMty follows the theme with diamond ripples; RIBBI is brand cyan with a lettered name.
+- Palette: IBMty warm ink and clay; RIBBI white, deep blue and gold. Both share cyan `#00C0F6`.
+- Splash: IBMty follows the theme with diamond ripples; RIBBI follows the theme with one cyan stroke through the wave in its mark.
 - Settings page: IBMty has the illustrated hero and a sheet; RIBBI has a plain title and lead. Both install cards carry their own small illustration.
 - Tab bar active item: IBMty a dark disc behind the icon; RIBBI a cyan one.
 - Nav breakpoints: IBMty 768px, RIBBI 992px (its pill carries a call to action as well).
@@ -36,7 +36,8 @@ Entry date: 2026-11-18. Add new decisions at the end; do not rewrite old ones.
 
 - GSAP: no animation was added. The only motion touched is the existing popover fade and the
   check-mark scale, both under the site's tokens and reduced-motion rules.
-- No new dependency, no new icon glyph (the subset fonts were not regenerated).
+- No new dependency. (RIBBI, 2026-12-22: its icons are now an own SVG set, `assets/icons/ui.svg`; IBMty keeps
+  Font Awesome.)
 - IBMty's manifest background (`#1C1915`) can flash dark before its light splash; a manifest
   cannot follow the theme.
 - `black-translucent` iOS status bar was not adopted in RIBBI: it needs IBMty's top scrim on

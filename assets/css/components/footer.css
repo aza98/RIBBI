@@ -1,112 +1,59 @@
-/*
- * Site footer.
- */
+/* The installed app uses the tab bar and Ajustes instead. */
 .site-footer {
+  --footer-edge: max(var(--gutter), (100% - 1200px) / 2 + var(--gutter));
   display: grid;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
   width: 100%;
-  padding: 2.25rem max(1.25rem, env(safe-area-inset-right), calc((100% - 1200px) / 2 + 1.25rem)) calc(2rem + var(--tabbar-clearance)) max(1.25rem, env(safe-area-inset-left), calc((100% - 1200px) / 2 + 1.25rem));
+  padding: 1.5rem max(var(--footer-edge), env(safe-area-inset-right)) calc(1.25rem + var(--notice-clearance, env(safe-area-inset-bottom))) max(var(--footer-edge), env(safe-area-inset-left));
   border-top: 1px solid var(--color-border);
   border-radius: 1.75rem 1.75rem 0 0;
-  background: var(--color-surface-2);
-  color: var(--color-text-secondary)
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere
 }
 
-body .site-footer__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .625rem;
-  color: var(--color-text-primary);
-  font-family: 'League Spartan', sans-serif;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-  transition: opacity var(--motion-fast) var(--ease-standard)
+.site-footer__identity,
+.site-footer__groups,
+.site-footer__group,
+.site-footer__contact {
+  display: grid;
+  align-content: start
 }
 
-body .site-footer__brand:hover {
-  opacity: .88
-}
-
-.site-footer__brand .brand-mark {
-  width: 48px;
-  height: 48px
+.site-footer__identity {
+  gap: .875rem
 }
 
 .site-footer .site-footer__name {
-  max-width: 18rem;
-  margin: .875rem 0 0;
-  font-size: .9375rem;
-  line-height: 1.5
+  max-width: 21rem;
+  margin: .375rem 0 0;
+  font-size: .875rem;
+  line-height: 1.5;
+  text-wrap: balance
 }
 
-/* Phones: the two short groups side by side, Redes full width below, so the footer stays short. */
 .site-footer__groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1rem
-}
-
-.site-footer__group {
-  display: grid;
-  align-content: start;
-  gap: .125rem;
-  font-size: .9375rem
-}
-
-.site-footer__group:last-child {
-  grid-column: 1 / -1;
+  gap: 1.25rem 1.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-border)
 }
 
+.site-footer__group,
+.site-footer__contact {
+  justify-items: start;
+  gap: .25rem 1.5rem
+}
+
+.site-footer :is(.site-footer__group, .site-footer__contact):not(:has(a:not([hidden]))) {
+  display: none
+}
+
 .site-footer .site-footer__group h2 {
-  margin: 0 0 .375rem;
+  grid-column: 1 / -1;
+  margin: 0 0 .125rem;
   color: var(--color-text-primary);
   font: 700 1.25rem/1.2 'League Spartan', sans-serif
-}
-
-body .site-footer .site-footer__group a {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: .75rem;
-  min-height: 44px;
-  margin-inline: -.5rem;
-  padding-inline: .5rem;
-  border-radius: 999px;
-  color: var(--color-text-secondary);
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
-}
-
-.site-footer__group a i {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: rgb(var(--color-brand-rgb) / .18);
-  color: var(--color-brand-strong);
-  font-size: .875rem;
-  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
-}
-
-body .site-footer .site-footer__group a:hover {
-  background: var(--color-surface);
-  color: var(--color-text-primary)
-}
-
-body .site-footer .site-footer__group a:hover i {
-  background: var(--color-brand);
-  color: var(--color-on-brand)
-}
-
-body .site-footer .site-footer__group a:active {
-  transform: scale(.98)
 }
 
 body .site-footer a,
@@ -118,45 +65,179 @@ body .whatsapp-button {
   min-height: 44px
 }
 
+body .site-footer a {
+  gap: .5rem;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font: 500 .875rem/1.35 'Poppins', sans-serif;
+  text-decoration: none;
+  transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard)
+}
+
+body .site-footer .site-footer__brand {
+  color: var(--color-text-primary);
+  font: 700 min(1.5rem, 12vw)/1 'League Spartan', sans-serif
+}
+
+body .site-footer .site-footer__brand:active {
+  color: var(--color-brand-strong)
+}
+
+.site-footer__brand .brand-mark {
+  width: 36px;
+  height: 36px
+}
+
+.site-footer a .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-brand-strong)
+}
+
+body .site-footer__contact a {
+  padding: .5rem .875rem;
+  background: var(--color-surface-2);
+  color: var(--color-text-primary)
+}
+
+.site-footer__contact strong {
+  font-weight: 600;
+  margin-right: .25rem
+}
+
+.site-footer__contact [data-config-text="contact.whatsappDisplay"] {
+  display: inline-block;
+  max-width: 100%
+}
+
+body .site-footer__group a {
+  margin-inline: -.625rem;
+  padding: .125rem .625rem
+}
+
+body .site-footer a[aria-current="page"] {
+  background: rgb(var(--color-brand-rgb) / .18);
+  color: var(--color-text-primary);
+  font-weight: 600
+}
+
+@media (hover: hover) {
+  body .site-footer__group a:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text-primary)
+  }
+
+  body .site-footer__contact a:hover,
+  body .site-footer a[aria-current="page"]:hover {
+    background: rgb(var(--color-brand-rgb) / .28)
+  }
+}
+
+body .site-footer a:not(.site-footer__brand):active {
+  background: var(--color-brand);
+  color: var(--color-on-brand)
+}
+
+.site-footer a:active .icon {
+  color: inherit
+}
+
+/* Only the glyph moves: the label and the touch target stay in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer a svg {
+    transition: transform var(--motion-fast) var(--ease-spring)
+  }
+
+  .site-footer [data-nav-id="home"] { --gesture: translateY(-2px) }
+  .site-footer [data-nav-id="network"] { --gesture: scale(1.15) }
+  .site-footer [data-nav-id="churches"] { --gesture: translateY(-1px) scaleY(1.12) }
+  .site-footer [data-nav-id="events"] { --gesture: rotate(-12deg) }
+  .site-footer [data-config-href="social.youtube"] { --gesture: translateX(2px) }
+  .site-footer [data-config-href="links.saucillo"],
+  .site-footer [data-config-href="contact.whatsappNumber"] { --gesture: rotate(10deg) }
+
+  @media (hover: hover) {
+    .site-footer a:hover svg {
+      transform: var(--gesture, scale(1.06))
+    }
+  }
+
+  .site-footer a:active svg {
+    transform: scale(.82) var(--gesture, translateY(0))
+  }
+}
+
 .site-footer .site-footer__credit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .25rem;
-  text-align: center;
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .75rem;
   margin: 0;
-  padding-top: .75rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--color-border);
   font-size: .75rem
 }
 
-.site-footer__credit i {
+.site-footer__credit .icon {
   color: var(--color-accent-strong)
 }
 
-@media (min-width:768px) {
-  .site-footer {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: start;
-    padding-block: 3rem calc(2rem + var(--tabbar-clearance));
-    padding-inline: max(2.5rem, env(safe-area-inset-left), calc((100% - 1200px) / 2 + 2.5rem)) max(2.5rem, env(safe-area-inset-right), calc((100% - 1200px) / 2 + 2.5rem));
-    border-radius: 2rem 2rem 0 0
+@media (min-width:19em) {
+  .site-footer__groups,
+  .site-footer__groups nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .site-footer__groups nav {
+    grid-column: 1 / -1
+  }
+}
+
+@media (min-width:40em) {
+  .site-footer__identity {
+    grid-template-columns: 1fr 1fr;
+    align-items: center
+  }
+
+  .site-footer__contact {
+    justify-self: end
   }
 
   .site-footer__groups {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem
+    grid-template-columns: .85fr 1fr 1fr
   }
 
-  .site-footer__group:last-child {
+  .site-footer__groups nav {
     grid-column: auto;
-    padding-top: 0;
-    border-top: 0
+    grid-template-columns: 1fr
+  }
+}
+
+@media (min-width:62em) {
+  .site-footer {
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem 3rem;
+    padding-top: 2.5rem
   }
 
-  .site-footer .site-footer__credit {
-    flex-direction: row;
-    justify-content: space-between
+  .site-footer__identity {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .site-footer__contact {
+    justify-self: start
+  }
+
+  .site-footer__groups {
+    padding-top: .625rem;
+    border: 0
+  }
+}
+
+@media (forced-colors:active) {
+  .site-footer a[aria-current="page"]:not(:focus-visible) {
+    outline: 2px solid LinkText
   }
 }

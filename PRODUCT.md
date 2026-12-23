@@ -32,7 +32,7 @@ its guiding word is «fruto» (fruit). Sibling of IBMty, which is one of its chu
 
 ## Capabilities and Constraints
 
-- Pages: Inicio, Conexión, Iglesias, Eventos, Privacidad; app screens: splash, offline, settings.
+- Pages: Inicio, Conexión, Iglesias, Eventos, Privacidad; app screens: splash, offline, settings; error page `404.html`.
 - Static HTML/CSS/classic JS with local dependencies; no build or backend.
 - Spanish source text with an English overlay; mobile first; offline fallback.
 - Maps, the Instagram embeds on Eventos (loaded only on request), analytics and push need
@@ -40,7 +40,7 @@ its guiding word is «fruto» (fruit). Sibling of IBMty, which is one of its chu
 
 ## Brand Commitments
 
-Cyan `#00C0F6` (shared with IBMty), navy and restrained gold on warm cream; League
+Cyan `#00C0F6` (shared with IBMty), deep blue and restrained gold on white; League
 Spartan headings and Poppins text; white on cyan is a deliberate brand exception.
 The RIBBI mark is slate on light
 surfaces and light gray on dark ones, which sets it apart from IBMty's cyan mark.

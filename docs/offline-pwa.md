@@ -14,8 +14,8 @@
 | Push (OneSignal) | [services/push.js](../assets/js/services/push.js), its own worker [onesignal-worker.js](../service-worker/onesignal-worker.js) |
 | Screens | `app/splash.html`, `app/offline.html`, `app/settings.html` |
 
-`sw.js` imports `assets/js/core/version.js` and `config.js`, then Workbox (local
-production modules, `debug: false`), then the `service-worker/*.js` modules. Every
+`sw.js` imports `assets/js/core/version.js`, then Workbox (local production modules,
+`debug: false`), then the `service-worker/*.js` modules. Every
 `importScripts` happens during the worker's first evaluation.
 
 ## Precache
@@ -29,8 +29,8 @@ In `precache-manifest.js`, edit `pages`, `extra` and `ignore` by hand; `files` i
 with a content hash per file. The generator follows the `link`/`script` tags of the listed
 pages, `url()` inside their stylesheets, the manifest and its icons, plus
 `extra`. **It does not follow `@import`, `img`, `srcset` or URLs built in JS**: images that are not in
-`extra` are cached only once viewed. RIBBI precaches the eight pages, the app logo, the
-CIMA images and the logos that are the event titles on Eventos. `ignore` lists
+`extra` are cached only once viewed. RIBBI precaches the eight pages (`404.html` is the server's, not precached), the app logo, the interface icons (`ui.svg`),
+the Conexión panorama, the CIMA images and the logos that are the event titles on Eventos. `ignore` lists
 `assets/data/`: pages preload the church data, and a precached copy would be served before
 the network-first route below, so corrected records would wait for a release.
 

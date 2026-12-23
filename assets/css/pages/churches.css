@@ -4,43 +4,54 @@
   letter-spacing: -.02em
 }
 
-/* The title introduces the finder itself, so it sits with it instead of a full section gap away. */
+/* The title introduces the finder, so it sits close to it. */
 body .main-content>.church-intro+.church-finder {
   margin-top: -2rem
 }
 
-/* While the list loads, the onward links and the footer wait below the screen instead of jumping down. */
+/* While the list loads, the links and the footer wait below the screen instead of jumping down. */
 .has-js .church-finder[aria-busy=true] {
   min-height: 100vh
 }
 
 .public-content .church-finder__status {
-  margin: 0 0 1.25rem;
-  padding: .375rem .875rem;
-  background: var(--color-surface-2);
-  font-size: .8125rem;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 1px 3px rgb(var(--color-shadow-rgb) / .04)
+  gap: 1.125rem;
+  margin: 0 0 1rem;
+  border: 0;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums
 }
 
-.public-content .church-finder__status::before {
-  content: '';
-  display: inline-block;
-  width: .5rem;
-  height: .5rem;
+.church-finder__status span {
+  display: flex;
+  align-items: center;
+  gap: .375rem
+}
+
+.church-finder__status .icon {
+  box-sizing: content-box;
+  padding: .25rem;
   border-radius: 50%;
-  background: var(--color-brand);
-  box-shadow: 0 0 0 2px rgb(var(--color-brand-rgb) / .25)
+  background: var(--color-pin);
+  color: white;
+  --icon-node: var(--color-brand)
+}
+
+.church-finder__status span + span .icon {
+  background: var(--color-pin-mission);
+  color: var(--color-ink);
+  --icon-node: currentColor
 }
 
 .church-finder__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: .875rem
+  gap: .5rem
 }
 
 .church-map {
-  height: clamp(18rem, 50svh, 32rem);
+  scroll-margin-block: var(--navbar-clearance) var(--tabbar-clearance);
+  height: clamp(15rem, 34svh, 32rem);
   margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-left))) calc(-1 * max(var(--gutter), env(safe-area-inset-right)));
   border-block: 1px solid var(--color-border);
   box-shadow: inset 0 2px 6px rgb(var(--color-shadow-rgb) / .05)
@@ -118,194 +129,301 @@ body .church-nav__button:disabled {
 }
 
 .church-card {
+  --inset: 1.125rem;
   position: relative;
+  container-type: inline-size;
   display: flex;
-  flex: 0 0 min(82%, 19.5rem);
+  flex: 0 0 min(94%, 22rem);
+  min-width: 0;
   flex-direction: column;
-  padding: 1.25rem 1.25rem .5rem;
+  padding: 0 var(--inset) .875rem;
   border: 1px solid var(--color-border);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   background: var(--color-surface);
-  box-shadow: 0 2px 8px rgb(var(--color-shadow-rgb) / .04);
   scroll-snap-align: start;
   scroll-margin-block: var(--navbar-clearance) var(--tabbar-clearance);
-  transition: border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
-}
-
-.church-card:hover {
-  border-color: color-mix(in srgb, var(--color-brand) 50%, var(--color-border));
-  box-shadow: 0 6px 20px rgb(var(--color-shadow-rgb) / .08)
+  transition: border-color var(--motion-base) var(--ease-standard)
 }
 
 .church-card.is-selected {
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 0 2px var(--color-secondary), 0 8px 24px color-mix(in srgb, var(--color-secondary) 16%, transparent);
-  outline: none
+  border-color: var(--color-brand-strong);
+  outline: 2px solid var(--color-brand-strong);
+  outline-offset: 1px
+}
+
+.church-card__cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  flex: none;
+  margin: 0 calc(-1 * var(--inset)) 1rem;
+  overflow: hidden;
+  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+  background: var(--color-surface-2)
+}
+
+.church-card__cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.church-card__distance {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  padding: .375rem .75rem;
+  border: 0;
+  border-radius: 999px;
+  background: white;
+  color: var(--color-ink);
+  font-size: .8125rem;
+  line-height: 1.25;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgb(var(--color-shadow-rgb) / .2);
+  top: .75rem;
+  left: .75rem;
+  font-variant-numeric: tabular-nums
+}
+
+.church-card__identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem
+}
+
+.church-card__identity > div { min-width: 0 }
+
+body .church-card__locate {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  border: 0;
+  padding: .25rem;
+  border-radius: .75rem;
+  background: transparent;
+  color: var(--color-brand-strong);
+  font-size: .75rem;
+  line-height: 1.3;
+  font-weight: 600
+}
+
+.church-card__locate .section-art {
+  width: 2.875rem;
+  color: var(--color-text-primary);
+  transition: transform var(--motion-base) var(--ease-spring)
+}
+
+.church-card__locate:is(:hover, :focus-visible) .section-art { transform: translateY(-3px) }
+body .church-card__locate:hover { text-decoration: underline }
+.church-card--person .church-card__cover:not(.church-card__cover--full) {
+  aspect-ratio: 1.1
+}
+
+.church-card__cover--full {
+  aspect-ratio: auto
+}
+
+.church-card__cover--full img {
+  position: static;
+  display: block;
+  height: auto;
+  aspect-ratio: auto 965 / 1080
+}
+
+body .church-card--person .church-card__locate {
+  flex-direction: row;
+  gap: .625rem;
+  align-self: start;
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: .875rem
 }
 
 .public-content .church-card h3 {
   display: grid;
   gap: .25rem;
-  font-size: 1.375rem;
-  line-height: 1.15;
-  letter-spacing: -.015em
-}
-
-.public-content .church-card .church-card__local {
-  color: var(--color-text-primary);
-  font-size: 1.75rem;
-  line-height: 1.05;
+  font-size: clamp(1.5rem, 9.5cqi, 2rem);
+  line-height: 1.02;
   letter-spacing: -.02em;
   overflow-wrap: anywhere
 }
 
+.public-content .church-card .church-card__local {
+  color: var(--color-text-primary)
+}
+
 .public-content .church-card .church-card__type {
   color: var(--color-text-secondary);
-  font: 600 .8125rem/1.2 'Poppins', sans-serif;
-  letter-spacing: .02em
+  font: 500 .8125rem/1.3 'Poppins', sans-serif;
+  letter-spacing: normal
 }
 
 .public-content .church-card :where(p) {
-  margin-top: .375rem;
+  margin-top: .625rem;
   font-size: .875rem;
   line-height: 1.5
 }
 
 .public-content .church-card .church-card__place {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: .3em;
-  width: fit-content;
+  flex-wrap: wrap;
+  gap: .25em .375em;
   margin-top: .375rem;
-  padding: .125rem .625rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
-  color: var(--color-secondary);
+  color: var(--color-brand-strong);
   font-size: .8125rem;
-  font-weight: 600;
-  letter-spacing: .01em
+  font-weight: 600
 }
+
+.church-card__place .icon { --icon-node: var(--color-accent) }
 
 .public-content .church-card__detail {
   display: flex;
   align-items: flex-start;
   gap: .625rem;
-  margin-top: .5rem;
   color: var(--color-text-primary);
-  font-size: .875rem;
-  line-height: 1.5
+  overflow-wrap: anywhere
 }
 
-.public-content .church-card__detail--quiet {
+.public-content .church-card__detail--quiet,
+.public-content .church-card__detail--map {
   color: var(--color-text-secondary);
   font-size: .8125rem
 }
 
-.church-card__detail i {
-  display: grid;
-  place-items: center;
-  flex: 0 0 1.25rem;
-  height: 1.25rem;
-  margin-top: .125rem;
-  color: var(--color-secondary);
-  font-size: .8125rem;
-  text-align: center
+.church-card__detail .icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--color-brand-strong);
+  --icon-node: var(--color-accent)
+}
+
+.public-content .church-card__detail--clock {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums
 }
 
 .public-content .church-card__pastor {
   align-items: center;
   gap: .75rem;
-  margin-top: .625rem
+  padding-block: .75rem;
+  margin-block: .75rem .125rem;
+  border-block: 1px solid var(--color-border);
+  font-weight: 600;
+  line-height: 1.35
+}
+
+.church-card__pastor small {
+  display: block;
+  margin-bottom: .125rem;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--color-text-secondary)
 }
 
 .church-card__pastor img {
-  flex: 0 0 auto;
-  width: 2.5rem;
-  height: 2.5rem;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
   border-radius: 50%;
-  border: 2px solid var(--color-border);
-  box-shadow: 0 2px 6px rgb(var(--color-shadow-rgb) / .1);
   object-fit: cover
 }
 
 .church-card__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: .625rem;
-  margin-top: auto;
-  padding-top: 1rem
+  gap: .5rem;
+  padding-top: 1rem;
+  margin-top: auto
 }
+
+.church-card__actions:last-child { margin-bottom: 44px }
 
 .church-card__actions .action-link {
-  flex: 1
+  flex: 1 0 auto;
+  padding: .75rem .625rem;
+  font-size: .875rem;
+  gap: .375rem;
+  white-space: normal;
+  text-align: center
 }
 
-/* The first contact (WhatsApp, else Llamar) takes its own line under «Cómo llegar». */
-.church-card__actions .church-card__talk {
-  flex: 1 0 100%;
-  order: 3
+@container (width < 17.75rem) {
+  .church-card__actions .action-link { flex-basis: 100% }
 }
 
-body .church-card__locate {
-  display: inline-flex;
-  flex: 0 0 44px;
+.church-card__more {
+  position: relative;
+  margin: .5rem 0 -.5rem
+}
+
+.church-card__more summary {
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: var(--color-surface-2);
-  color: var(--color-text-primary);
-  font-size: 1.0625rem;
-  box-shadow: 0 1px 4px rgb(var(--color-shadow-rgb) / .05);
-  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring), box-shadow var(--motion-fast) var(--ease-standard)
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--color-brand-strong);
+  font-size: .8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none
 }
 
-body .church-card__locate:hover {
-  background: var(--color-brand);
-  color: var(--color-on-brand);
-  border-color: var(--color-brand);
-  transform: scale(1.08);
-  box-shadow: 0 4px 12px rgb(var(--color-brand-rgb) / .35)
-}
-
-body .church-card__locate:active {
-  transform: scale(.92)
-}
+.church-card__more summary::-webkit-details-marker { display: none }
+.church-card__more summary:hover { text-decoration: underline }
+.church-card__more[open] summary .icon { rotate: 180deg }
 
 .church-card__contacts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: .75rem;
-  margin-inline: -.5rem;
-  padding-top: .375rem;
-  border-top: 1px solid var(--color-border)
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  position: absolute;
+  bottom: 100%;
+  inset-inline: -.625rem;
+  padding: .5rem;
+  border-radius: .875rem;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-float)
 }
 
 body .church-card__contact {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .25rem;
+  min-height: 3.5rem;
+  padding: .25rem 0;
+  border: 0;
+  border-radius: .75rem;
+  background: none;
   color: var(--color-text-secondary);
-  font-size: 1.125rem;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
 }
 
+.church-card__contact .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-brand-strong)
+}
+
 body .church-card__contact:hover {
   background: var(--color-surface-2);
-  color: var(--color-secondary);
-  transform: scale(1.12)
+  color: var(--color-text-primary)
 }
 
 body .church-card__contact:active {
-  transform: scale(.92)
+  transform: scale(.94)
 }
 
 .availability-panel {
@@ -320,15 +438,13 @@ body .church-card__contact:active {
 }
 
 .availability-panel__icon {
-  display: grid;
-  place-items: center;
   width: 3.5rem;
   height: 3.5rem;
+  padding: .875rem;
   border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
   border-radius: 1rem;
   background: rgb(var(--color-surface-rgb) / .7);
-  color: var(--color-secondary);
-  font-size: 1.75rem
+  color: var(--color-brand-strong)
 }
 
 .availability-panel .text-link {
@@ -349,7 +465,7 @@ body .church-card__contact:active {
 
 @media (min-width:992px) {
   .church-finder__layout {
-    grid-template-columns: minmax(20rem, 23rem) 1fr;
+    grid-template-columns: minmax(21rem, 24.5rem) minmax(0, 1fr);
     gap: 1.25rem;
     height: calc(100svh - var(--navbar-clearance) - 1.5rem)
   }
@@ -363,15 +479,21 @@ body .church-card__contact:active {
     box-shadow: 0 8px 30px rgb(var(--color-shadow-rgb) / .08)
   }
 
+  /* Intrinsic height, so every row matches the tallest card. */
   .church-list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 1fr;
-    align-content: start;
     gap: 1rem;
+    margin-inline: 0;
+    padding: .25rem .75rem .25rem .25rem;
+    overflow: visible;
+    scroll-snap-type: none
+  }
+
+  .church-directory {
     grid-column: 1;
     grid-row: 1;
-    margin-inline: 0;
-    padding: .25rem .625rem .25rem .25rem;
     overflow: hidden auto;
     overscroll-behavior: contain;
     scroll-snap-type: none;
@@ -379,30 +501,54 @@ body .church-card__contact:active {
     scrollbar-width: thin
   }
 
-  .church-list::-webkit-scrollbar {
+  .church-directory::-webkit-scrollbar {
     width: 6px
   }
 
-  .church-list::-webkit-scrollbar-track {
+  .church-directory::-webkit-scrollbar-track {
     background: var(--color-surface-2);
     border-radius: 999px
   }
 
-  .church-list::-webkit-scrollbar-thumb {
+  .church-directory::-webkit-scrollbar-thumb {
     background: rgb(var(--color-brand-rgb) / .75);
     border-radius: 999px
   }
 
-  .church-list::-webkit-scrollbar-thumb:hover {
+  .church-directory::-webkit-scrollbar-thumb:hover {
     background: var(--color-brand)
   }
 
-  .church-card {
-    flex: 0 0 auto
+  .church-finder {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .5rem 1.25rem
+  }
+
+  .church-finder .church-filter {
+    grid-area: 2 / 2;
+    margin: 0
+  }
+  .church-tools { grid-area: 2 / 1 }
+  .church-finder > :is(.church-near__note,.church-finder__layout,.church-finder__status,.availability-panel) {
+    grid-column: 1 / -1
+  }
+
+  .public-content .church-finder .church-near__note { margin-top: 0 }
+  .public-content .church-finder__status {
+    justify-self: start;
+    margin-bottom: .25rem
   }
 
   .church-nav {
     display: none
+  }
+
+  /* Keep all continents in reach at the minimum zoom on tall displays. */
+  .church-finder:has([value=mission]:checked) .church-finder__layout:not(.church-finder__layout--list-only) {
+    max-height: calc(100cqi - 25.75rem)
   }
 
   .church-finder__layout--list-only {
@@ -415,74 +561,31 @@ body .church-card__contact:active {
     overflow: visible
   }
 }
-/* The three filters stay on one row from 320px: icons join the labels once there is room. */
-/* Filters and "Cerca de mí" share one wrapping row; the navy button stands apart from the cyan filters. */
 .church-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: .375rem
+  gap: .5rem
 }
 
 .church-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .375rem;
-  margin: 0;
+  max-width: 26rem;
+  margin: 0 0 .875rem;
   padding: 0;
   border: 0
 }
 
-.church-filter label {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
+.church-filter .settings__seg label {
+  flex: 1 1 auto;
   gap: .375rem;
-  min-height: 44px;
-  padding: .5rem .875rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-text-primary);
-  font-size: .875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-spring)
+  font-size: .875rem
 }
 
-.church-filter label i {
-  display: none
-}
-
-@media (min-width:380px) {
-  .church-filter label i {
-    display: inline-block
+@media (max-width:359.98px) {
+  .church-filter .settings__seg label {
+    gap: .25rem;
+    padding-inline: .25rem;
+    font-size: .75rem
   }
-}
-
-.church-filter input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer
-}
-
-.church-filter label:hover:not(:has(input:checked)) {
-  background: var(--color-surface-2)
-}
-
-.church-filter label:active {
-  transform: scale(.96)
-}
-
-.church-filter label:has(input:checked) {
-  border-color: var(--color-brand);
-  background: var(--color-brand);
-  color: var(--color-on-brand)
-}
-
-.church-filter label:has(input:focus-visible) {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px
 }
 
 .church-card__badge {
@@ -508,16 +611,17 @@ body .church-near {
   padding: .5rem 1rem;
   border: 0;
   border-radius: 999px;
-  background: var(--color-secondary);
-  color: var(--color-on-secondary);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
   font-size: .875rem;
   font-weight: 600;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-secondary) 30%, transparent);
+  box-shadow: 0 2px 8px rgb(var(--color-brand-rgb) / .28);
   transition: transform var(--motion-fast) var(--ease-spring), box-shadow var(--motion-fast) var(--ease-standard)
 }
 
 body .church-near:hover {
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-secondary) 35%, transparent);
+  background: var(--color-brand-hover);
+  box-shadow: 0 4px 14px rgb(var(--color-brand-rgb) / .38);
   transform: translateY(-1px)
 }
 
@@ -530,15 +634,16 @@ body .church-near:disabled {
   opacity: .7
 }
 
-/* «Ir a una iglesia»: the native picker (the phone's own wheel or list), shaped like the filter pills. */
+/* The native picker, shaped like the buttons. */
 .church-jump {
   position: relative;
   display: inline-flex;
-  flex: 1 1 12rem;
+  flex: 1 1 10.25rem;
+  min-width: 0;
   align-items: center;
   max-width: 20rem;
   min-height: 44px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-text-secondary);
   border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-text-primary);
@@ -554,27 +659,25 @@ body .church-near:disabled {
   outline-offset: 2px
 }
 
-.church-jump>i {
+.church-jump>.icon {
   position: absolute;
   pointer-events: none
 }
 
-.church-jump>i:first-child {
+.church-jump>.icon:first-child {
   left: .875rem;
-  color: var(--color-secondary);
-  font-size: .875rem
+  color: var(--color-brand-strong)
 }
 
-.church-jump>i:last-child {
-  right: .875rem;
-  color: var(--color-text-secondary);
-  font-size: .75rem
+.church-jump>.icon:last-child {
+  right: .75rem;
+  color: var(--color-text-secondary)
 }
 
 .church-jump select {
   width: 100%;
   min-height: 42px;
-  padding: .5rem 2.25rem .5rem 2.375rem;
+  padding: .5rem 2.25rem .5rem 2.625rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -597,58 +700,13 @@ body .church-near:disabled {
 }
 
 .public-content .church-near__note {
+  display: flex;
+  gap: .375rem;
   min-height: 1.25rem;
   margin: .5rem 0 .75rem;
   color: var(--color-text-secondary);
   font-size: .8125rem;
   line-height: 1.5
-}
-
-/* Cover: the church photo bleeds to the card edges; without one, a navy panel with the card's icon inside
- * concentric rings (the 3.5.7.10 motif from Conexión). */
-.church-card__cover {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 2 / 1;
-  margin: -1.25rem -1.25rem 1rem;
-  overflow: hidden;
-  border-radius: calc(1.25rem - 1px) calc(1.25rem - 1px) 0 0;
-  background: repeating-radial-gradient(circle, transparent 0 1.75rem, color-mix(in srgb, var(--color-on-secondary) 12%, transparent) 1.75rem calc(1.75rem + 1px)), var(--color-secondary);
-  color: var(--color-on-secondary);
-  font-size: 2rem
-}
-
-.church-card--mission .church-card__cover {
-  background: repeating-radial-gradient(circle, transparent 0 1.75rem, color-mix(in srgb, var(--color-on-accent) 10%, transparent) 1.75rem calc(1.75rem + 1px)), var(--color-accent);
-  color: var(--color-on-accent)
-}
-
-.church-card__cover img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--motion-slow) var(--ease-standard)
-}
-
-.church-card:hover .church-card__cover img {
-  transform: scale(1.04)
-}
-
-.church-card__distance {
-  position: absolute;
-  bottom: .625rem;
-  left: .625rem;
-  padding: .25rem .625rem;
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-text-primary);
-  font-size: .75rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 2px 8px rgb(var(--color-shadow-rgb) / .2)
 }
 
 .church-map .church-map__here {
@@ -657,4 +715,62 @@ body .church-near:disabled {
   stroke: var(--color-bg);
   stroke-width: 4;
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-secondary) 60%, transparent))
+}
+
+.church-map .church-map__reset {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  min-height: 44px;
+  padding: .5rem .875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font: 600 .8125rem/1.25 'Poppins', sans-serif;
+  box-shadow: var(--shadow-md)
+}
+
+.church-map .church-map__reset:hover { color: var(--color-brand-strong) }
+
+@media (max-width:991.98px) {
+  .church-finder:has([value=mission]:checked) .leaflet-bottom.leaflet-right {
+    top: .75rem;
+    left: .75rem;
+    bottom: auto;
+    right: auto
+  }
+
+  .church-finder:has([value=mission]:checked) .leaflet-bar {
+    display: flex
+  }
+
+  .church-finder:has([value=mission]:checked) .leaflet-bar a { border: 0 }
+  .church-nav { padding-block: 0 }
+  .church-nav__progress {
+    display: grid;
+    gap: .25rem;
+    justify-items: center
+  }
+  .church-nav__bar { width: min(12rem, 100%) }
+  .public-content .church-nav__count { margin: 0 }
+  .church-list { padding-top: .25rem }
+  .church-card { scroll-margin-top: calc(var(--navbar-clearance) + 3.5rem) }
+}
+
+@media (max-width:359.98px) {
+  body .church-near {
+    padding-inline: .625rem;
+    font-size: .8125rem
+  }
+  .church-jump select {
+    padding-left: .75rem;
+    font-size: .8125rem
+  }
+  .church-jump > .icon:first-child { display: none }
+  .church-card { --inset: .875rem }
+  .public-content .church-finder__status {
+    gap: .75rem;
+    font-size: .8125rem
+  }
 }

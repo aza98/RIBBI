@@ -1,7 +1,4 @@
-/*
- * Local web fonts (vendor/poppins, vendor/league-spartan).
- * League Spartan is a variable font: one file serves 600 and 700 (other weights clamp to them).
- */
+/* League Spartan is a variable font: one file serves 600 and 700. */
 @font-face {
   font-family: 'League Spartan';
   font-style: normal;
