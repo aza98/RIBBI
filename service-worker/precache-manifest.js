@@ -103,7 +103,7 @@
       "assets/js/core/config.js": "44d5f5e0b06b",
       "assets/js/core/i18n.js": "bf31590f6300",
       "assets/js/core/storage.js": "ae41461ef887",
-      "assets/js/core/version.js": "7cc6281dae6a",
+      "assets/js/core/version.js": "b4c251db0c26",
       "assets/js/i18n/en/churches.js": "c517d14549a7",
       "assets/js/i18n/en/common.js": "057f61b73a50",
       "assets/js/i18n/en/events.js": "5c22a5f92dea",

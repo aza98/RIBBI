@@ -1,7 +1,7 @@
 # Status and pending work
 
-Source review: **2026-12-22**. The code is version **2.0.2** ([version.js](../assets/js/core/version.js)), published
-on 2026-12-22 (tag `v2.0.2`) at <https://www.ribbi.org> as a pilot that search engines cannot index; «launch» below
+Source review: **2026-12-23**. The code is version **2.0.3** ([version.js](../assets/js/core/version.js)), not
+published yet. <https://www.ribbi.org> serves 2.0.2 (tag `v2.0.2`) as a pilot that search engines cannot index; «launch» below
 means opening it to them. The [repository](https://github.com/aza98/RIBBI) starts at 1.0.0: earlier entries have no
 history there.
 
@@ -559,3 +559,15 @@ Owner changes. Published on 2026-12-22 (tag `v2.0.2`).
   verifier. Not tested: real devices, Safari, Firefox, real install and notification prompts, real safe areas.
 - After publishing, the 113 live files compared (precache list and worker) matched the repository. Uploads never delete
   server files: the unused `assets/images/events/escape-camp.svg` is still there and can be removed by hand.
+
+## Version 2.0.3 — 2026-12-23
+
+Owner changes. Not published yet.
+
+- Apodaca: new WhatsApp and phone, church email, address, map pin and link, social links and Linktree.
+- `tools/verify.mjs` accepts folders in the precache `extra` list and is byte-identical in IBMty
+  ([development](development.md)).
+- Evidence, headless Chrome with a local server: 72 checks (the Apodaca card at three widths and both languages, the
+  eight pages in Spanish and English, the update from 2.0.2 and offline use), the folder case on a copy, the verifier
+  and the package; the new map link opens on the new coordinates. The wider interface, content and notice suites of
+  earlier versions were not rerun. Not tested: real devices, Safari, Firefox, calls, WhatsApp and email delivery.

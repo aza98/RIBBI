@@ -28,8 +28,7 @@ node tools/verify.mjs --write-precache  # rebuilds service-worker/precache-manif
 node tools/verify.mjs --write-hashes    # updates vendor/vendor.json hashes (deliberate vendor updates only)
 ```
 
-IBMty has a copy of `tools/verify.mjs` with the same checks (it also accepts folders in `extra`): carry
-a fix in one to the other. Project settings and checks live in `tools/verify.project.mjs`. It checks:
+`tools/verify.mjs` is byte-identical in IBMty: make every change in both. Project settings and checks live in `tools/verify.project.mjs`. It checks:
 
 - the vendor inventory: declared files, licenses, sha384 integrity, no undeclared files;
 - local references with exact letter case in HTML, CSS `url()`, path strings in JS,

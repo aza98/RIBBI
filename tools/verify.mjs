@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Dependency-free project checks. Requires Node.js 18+.
-// Shared with IBMty; the checks of each project live in tools/verify.project.mjs.
+// Identical in RIBBI and IBMty; the checks of each project live in tools/verify.project.mjs.
 //
 //   node tools/verify.mjs                   Run every check.
 //   node tools/verify.mjs --write-hashes    Recompute vendor hashes into vendor/vendor.json.
@@ -206,7 +206,11 @@ function collectPrecache(list, extra, ignore = []) {
       if (isLocal(url)) add(resolve(dirname(file), url.split(/[?#]/)[0]));
     }
   }
-  for (const path of extra) add(join(ROOT, path));
+  for (const path of extra) {
+    const full = join(ROOT, path);
+    if (existsSync(full) && statSync(full).isDirectory()) walk(full, () => true).forEach(add);
+    else add(full);
+  }
   return Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b)));
 }
 
