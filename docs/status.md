@@ -1,7 +1,7 @@
 # Status and pending work
 
-Source review: **2026-12-23**. The code is version **2.0.3** ([version.js](../assets/js/core/version.js)), not
-published yet. <https://www.ribbi.org> serves 2.0.2 (tag `v2.0.2`) as a pilot that search engines cannot index; «launch» below
+Source review: **2026-12-23**. The code is version **2.0.3** ([version.js](../assets/js/core/version.js)), published
+on 2026-12-23 (tag `v2.0.3`) at <https://www.ribbi.org> as a pilot that search engines cannot index; «launch» below
 means opening it to them. The [repository](https://github.com/aza98/RIBBI) starts at 1.0.0: earlier entries have no
 history there.
 
@@ -562,7 +562,7 @@ Owner changes. Published on 2026-12-22 (tag `v2.0.2`).
 
 ## Version 2.0.3 — 2026-12-23
 
-Owner changes. Not published yet.
+Owner changes. Published on 2026-12-23 (tag `v2.0.3`); the 113 live files compared (precache list and worker) matched.
 
 - Apodaca: new WhatsApp and phone, church email, address, map pin and link, social links and Linktree.
 - `tools/verify.mjs` accepts folders in the precache `extra` list and is byte-identical in IBMty
