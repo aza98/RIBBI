@@ -14,6 +14,11 @@ html {
   cursor: pointer
 }
 
+.splash .splash__skip {
+  color: inherit;
+  text-decoration: none
+}
+
 .splash__brand {
   display: grid;
   justify-items: center;
@@ -39,21 +44,16 @@ html {
 
 @media (prefers-reduced-motion: no-preference) {
   .is-playing .splash__wave {
-    animation: splash-wave 960ms both
+    animation: splash-wave 1800ms ease-in-out both
+  }
+
+  .is-returning .splash__wave {
+    animation-duration: 1400ms
   }
 }
 
 @keyframes splash-wave {
-  0%, 6% { stroke-dashoffset: 1 }
-  46%, 55% { stroke-dashoffset: 0 }
-  94%, 100% { stroke-dashoffset: -1 }
-}
-
-.splash__skip {
-  position: absolute;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600
+  0%, 8% { stroke-dashoffset: 1 }
+  44%, 65% { stroke-dashoffset: 0 }
+  93%, 100% { stroke-dashoffset: -1 }
 }

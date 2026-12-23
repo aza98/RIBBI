@@ -1,9 +1,9 @@
 # Status and pending work
 
-Source review: **2026-12-22**. The code is version **2.0.0** ([version.js](../assets/js/core/version.js)), not
-published yet. <https://www.ribbi.org> serves 1.1.1, published on 2026-12-22 as a pilot that search
-engines cannot index; «launch» below means opening it to them. The [repository](https://github.com/aza98/RIBBI)
-starts at 1.0.0: earlier entries have no history there.
+Source review: **2026-12-22**. The code is version **2.0.1** ([version.js](../assets/js/core/version.js)), published
+on 2026-12-22 (tag `v2.0.1`) at <https://www.ribbi.org> as a pilot that search engines cannot index; «launch» below
+means opening it to them. The [repository](https://github.com/aza98/RIBBI) starts at 1.0.0: earlier entries have no
+history there.
 
 ## Implemented
 
@@ -33,7 +33,6 @@ This describes implementation, not a full functional test.
 | Before launch | Check the rest of the response headers (`Cache-Control` was right on 2026-12-22), the HTTPS redirect and the browser console for CSP reports; then switch `Content-Security-Policy-Report-Only` to `Content-Security-Policy` in `.htaccess`, adding the GA4 hosts if analytics is enabled | `.htaccess` was written from the code; the CSP is still report-only |
 | At launch | Allow indexing: `robots.txt` and the `noindex` meta of the public pages; add `canonical`, `og:url` and `og:image` with absolute URLs on `https://www.ribbi.org/` | Indexing is off on purpose ([development](development.md#publishing)) |
 | Risk | The SFTP upload accepts any server key: pin the host key | [deploy.yml](../.github/workflows/deploy.yml) works since 2026-12-22; it needs the server's public key from the owner |
-| After the next upload | Delete `vendor/fontawesome/` and `vendor/gsap/3.15.0/DrawSVGPlugin.min.js` on the server | The upload never deletes files; nothing uses them |
 | Before launch | GA4 and OneSignal (ids set in [config.js](../assets/js/core/config.js) on 2026-11-27): on a staging copy at the production URL, subscribe and unsubscribe on Chrome/Android and on an installed iPhone, send a test notification, see the visit in GA4 reports, check that the console shows no CSP reports | Code ready (GA4 with Consent Mode, OneSignal v16); only exercised with OneSignal stubbed or blocked |
 
 ## Pairing with IBMty — 2026-10-24
@@ -495,7 +494,7 @@ structure, content or behavior.
 
 ## Version 2.0.0: whole-project audit — 2026-12-22
 
-Asked by the owner: check that everything works, remove dead code, keep only the essential comments, fix the
+Published on 2026-12-22 (tag `v2.0.0`). Asked by the owner: check that everything works, remove dead code, keep only the essential comments, fix the
 indentation, update the documents and raise the version. It also carries the two audits above and the photos of
 Tulancingo (pastor and church, owner-supplied; originals in `source-assets/`).
 
@@ -531,3 +530,15 @@ Owner changes made after the audit, also part of 2.0.0:
   and dark, Spanish and English, install accepted, dismissed and failed, iPhone steps, push card, settings and privacy
   inline), the 70 interface, 81 content and 43 worker checks again, the verifier and the package. The install prompt
   and notification permission were simulated. Not tested: real devices, Safari, Firefox, real OneSignal.
+
+## Version 2.0.1 — 2026-12-22
+
+Owner changes. Published on 2026-12-22 (tag `v2.0.1`).
+
+- The installed tab bar sits 21px from the screen edge on phones with a 34px bottom inset.
+- Launch: the wave plays on every launch, 1.8 s on the first one and 1.4 s on return (static for 0.8 and 0.5 s with
+  reduced motion). The mark itself is the link to Inicio; tap or a key still skips.
+- The old `vendor/fontawesome/` and `DrawSVGPlugin.min.js` files now answer 404 on the server.
+- Evidence, headless Chrome with a local server: 22 checks of the tab bar (insets of 0 to 48px, content above the bar)
+  and the launch (timing, skipping, without scripts), the 70 interface, 82 content, 86 notice and 43 worker checks
+  (update from 2.0.0), the verifier and the package. Safe areas were simulated. Not tested: real devices, Safari, Firefox.

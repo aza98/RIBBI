@@ -183,7 +183,7 @@ keep unavailable content and missing optional contact values honest.
 | app/settings.html | Illustrated sliders introduce the full settings page. Aspecto previews Claro, Oscuro and Sistema. Idioma, Avisos de la Red (when configured) and Botón de WhatsApp (installed app only) follow. Privacidad groups analytics consent with the privacy notice. Esta app shows version, mode, connection, offline availability, updates and help. Enlaces leads to contact options and El Saucillo. From 48em preferences and privacy sit beside app status and links. The floating chat button stays hidden. The browser popover retains the compact controls and offers installation when available. | assets/css/pages/settings.css |
 | app/offline.html | Offline page the worker redirects to (`?from=` the requested page): centered screen with an inline SVG of the network motif in which one node lost its link (hollow, blinking twice with motion allowed), “Sin conexión.”, Reintentar (back to that page), a live status line that says it will retry and then “Conexión recuperada. Volviendo…” when the connection returns, and chips to the pages precached at install (Inicio, Conexión, Iglesias, Eventos); no navigation chrome | assets/css/pages/offline.css |
 | 404.html | Not found: the offline page's layout with a missing document under a magnifying glass, “No encontramos esta página.” and chips to the four pages; both languages, any depth | assets/css/pages/offline.css |
-| app/splash.html | The centered mark and name share the theme of Inicio. On first launch, one cyan stroke travels through the wave in the mark for 960 ms. The name remains still. The page prefetches or prerenders Inicio and opens it with location.replace. Subsequent launches go straight there (`ribbi:splash`). Tap or press a key to skip. Reduced motion holds the unanimated mark for 500 ms. The “Ir al inicio” link works without scripts. | assets/css/pages/splash.css |
+| app/splash.html | The centered mark and name share the theme of Inicio. One cyan stroke travels through the wave in the mark and briefly holds. It takes 1.8 s on first launch and 1.4 s on return (`ribbi:splash`). The name stays still. The page prefetches or prerenders Inicio and opens it with location.replace. Tap or press a key to skip. Reduced motion holds the static mark for 800 or 500 ms respectively. The brand itself links to Inicio even without scripts. | assets/css/pages/splash.css |
 
 Shared chrome styles live in `assets/css/components/` and its behavior in
 `assets/js/components/`. Navigation markup is repeated across HTML; `tools/verify.mjs`
@@ -264,8 +264,9 @@ Icon first: every action, fact and state leads with its icon, and the label foll
   behind its white icon with a cyan-strong label. The single row is 64px high at default
   text size, with 54px targets, a 32px active circle and a 2px gap between each icon
   and label. Tabs share spare width and wrap
-  as whole items when text is enlarged. Reserve the measured bar height and the full
-  bottom safe area. In the wide header, center the links between the brand and the
+  as whole items when text is enlarged. Reserve the measured bar height and its actual
+  bottom offset. A 34px bottom inset places the pill 21px from the edge. Smaller insets
+  up to 21px keep their full clearance, with a 4px minimum. In the wide header, center the links between the brand and the
   outlined CTA with the gear last. The active link uses a tinted pill. Align the
   settings popover to the same edge as its gear. Without successful
   initialization, the header stays expanded in document flow and its settings link opens

@@ -104,7 +104,8 @@
 /* The tab bar replaces the top pill in the installed app. */
 :root[data-display=standalone] {
   --navbar-clearance: calc(env(safe-area-inset-top) + 1rem);
-  --tabbar-bottom: calc(.25rem + env(safe-area-inset-bottom));
+  /* Leave 21px above the edge on a 34px inset. Keep smaller gesture areas clear. */
+  --tabbar-bottom: max(4px, min(21px, env(safe-area-inset-bottom)), env(safe-area-inset-bottom) - 13px);
   --tabbar-clearance: calc(var(--tabbar-height, 4rem) + var(--tabbar-bottom) + .75rem)
 }
 
