@@ -13,22 +13,14 @@
           if (rider) {
             gsap.from(rider, { x: -130, y: -40, duration: 1.25, ease: 'power2.out', scrollTrigger: enter(scene) });
           } else {
-            gsap
-              .timeline({ scrollTrigger: enter(scene) })
-              .from(scene.querySelector('.fire'), {
-                svgOrigin: '542 500',
-                scaleY: 0.55,
-                scaleX: 0.8,
-                duration: 0.55,
-                ease: 'back.out(2)'
-              })
-              .to(scene.querySelector('.fire'), {
-                scaleY: 0.87,
-                duration: 0.23,
-                repeat: 1,
-                yoyo: true,
-                ease: 'sine.inOut'
-              });
+            gsap.from(scene.querySelectorAll('.embers circle'), {
+              y: 90,
+              opacity: 0,
+              stagger: 0.14,
+              duration: 0.95,
+              ease: 'power2.out',
+              scrollTrigger: enter(scene)
+            });
           }
         }
         for (const clock of document.querySelectorAll('[data-countdown]')) {

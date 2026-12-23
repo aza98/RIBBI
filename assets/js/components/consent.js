@@ -71,9 +71,12 @@
       });
       // The switch under the gear answers the same question.
       app.on('consent-change', () => {
+        const keyboard = banner.querySelector(':focus-visible');
         banner.remove();
         RIBBI.notices.renderPush();
         RIBBI.notices.renderInstall();
+        if (keyboard)
+          document.querySelector('[data-push=later], .install-card__close, .install-fab')?.focus({ preventScroll: true });
       });
       if (intro || privacy) banner.classList.add('consent--inline');
       if (privacy) privacy.prepend(banner);

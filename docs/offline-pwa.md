@@ -63,8 +63,10 @@ the connection coming back.
 4. On the very first install there is no previous worker: it activates and claims pages.
 
 `pwa/install.js` keeps `beforeinstallprompt`; `prompt()` resolves to the person's choice. The install
-offer is a floating card on the public pages (`components/notices.js`); closed, it folds for 30 days
-into the floating «Instalar app» button. The gear popover keeps an «Instalar la app» row (iPhone/iPad:
+offer is a floating card on the public pages (`components/notices.js`). When cookies still need
+a decision, the next card shows a preview below them. It offers installation in the browser or
+notifications in the installed app, subject to support and saved preferences. Closing the expanded
+install offer folds it for 30 days into the floating «Instalar app» button. The gear popover keeps an «Instalar la app» row (iPhone/iPad:
 the Add to Home Screen steps) while the browser can install.
 
 ## Identity and limits

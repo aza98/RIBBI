@@ -119,8 +119,8 @@ Colors that do not follow the theme (pins, labels on a photo, event artwork) are
 --color-ink, --color-pin, --color-pin-mission, --ejes-\*, --escape-\*, --cima-\*.
 
 **Event artwork.** EJES pairs a mountain zip line with maroon and sky blue.
-ESCAPE pairs a campfire with forest green, ivory and warm sand (#EFB670).
-The local SVGs supply the same landscape and moving detail on Home and Events.
+ESCAPE shows four friends talking by a campfire in forest green, ivory and warm sand (#EFB670).
+Home and Events share the same local artwork. Three SVG sparks rise once over the ESCAPE illustration.
 CIMA uses photos from the gathering with navy, mint and pink.
 
 **Brand rule — white on cyan.** Any text or icon placed on the brand cyan
@@ -277,20 +277,23 @@ Icon first: every action, fact and state leads with its icon, and the label foll
   padding; hairline-topped sections pad their top by the same amount as the gap, so the line sits centered between topics).
 - Preserve skip links, labeled landmarks, visible focus and keyboard operation.
 - Check hover, pressed, disabled, loading and error states when introduced.
-- The three notices use an illustrated heading, a short explanation and 44px or taller actions.
-  The cookie, phone and bell drawings come from the shared SVG sprite. Actions wrap at large text
-  sizes. The browser and installed app reserve the measured height of the floating notice so the
+- The three notices share an illustrated heading, a short explanation and 44px or taller actions.
+  Floating cards reserve room for a title and two lines, and can grow with larger type.
+  The next eligible offer peeks out below cookies with just its icon and title. Its controls stay
+  hidden until either cookie decision. It expands from the bottom over 260 ms, instantly with
+  reduced motion. The browser and installed app reserve the measured height of the stack so the
   last link remains reachable. Increased contrast uses deeper cyan behind white action labels.
 - Analytics consent appears when analytics.measurementId is set and the visitor has yet to choose.
   «Rechazar» and «Aceptar» carry equal weight. Privacidad shows the choice below the shortcuts.
   Installed Ajustes shows it in place of the analytics switch. Elsewhere the notice floats above the
   bottom safe area or tab bar. Either decision clears the way for the next eligible offer.
-- Notification opt-in stays inline on Inicio and Eventos in the installed app, before onward links
-  where present. It requires configured and supported notifications. «Ahora no» postpones the offer
+- Notification opt-in floats above the installed tab bar on Inicio and Eventos.
+  «Activar» alone requests permission. The offer requires
+  configured and supported notifications. «Ahora no» postpones the offer
   for 30 days. The switch in Ajustes stays available. Activation shows confirmation, a retry message
   or device instructions when permission is blocked.
 - The web installation offer floats on Inicio, Conexión, Iglesias and Eventos while installation
-  is available. A close button or Escape folds it into the «Instalar app» shortcut for 30 days.
+  is available. Once expanded, a close button or Escape folds it into the «Instalar app» shortcut for 30 days.
   The shortcut launches the browser prompt or reopens the iPhone and iPad instructions.
   The gear menu also offers installation ([ecosystem design](docs/ecosystem-design.md) D13).
 - Floating .whatsapp-button (bottom-right): fades out (.is-tucked, hidden from focus) while its own strip of the viewport overlaps the footer, .next-pages, a .church-map, the church arrows (.church-nav), a link or button of the content, or an install/push offer card. Observe controls, never a whole tall section: that hid it for good on phones in Iglesias, Eventos and Privacidad, and the installed app has no footer (`assets/js/components/whatsapp-button.js`).

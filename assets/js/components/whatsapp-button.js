@@ -40,7 +40,6 @@
     };
     watch();
     window.addEventListener('resize', watch);
-    RIBBI.on('offer-change', watch);
     RIBBI.on('churches-rendered', watch);
   }
   RIBBI.whatsappButton = {

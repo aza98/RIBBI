@@ -1,8 +1,8 @@
 # Status and pending work
 
-Source review: **2026-12-22**. The code is version **2.0.1** ([version.js](../assets/js/core/version.js)), published
-on 2026-12-22 (tag `v2.0.1`) at <https://www.ribbi.org> as a pilot that search engines cannot index; «launch» below
-means opening it to them. The [repository](https://github.com/aza98/RIBBI) starts at 1.0.0: earlier entries have no
+Source review: **2026-12-22**. The code is version **2.0.2** ([version.js](../assets/js/core/version.js)), not
+published yet. <https://www.ribbi.org> serves 2.0.1 (tag `v2.0.1`) as a pilot that search engines cannot index; «launch»
+below means opening it to them. The [repository](https://github.com/aza98/RIBBI) starts at 1.0.0: earlier entries have no
 history there.
 
 ## Implemented
@@ -542,3 +542,18 @@ Owner changes. Published on 2026-12-22 (tag `v2.0.1`).
 - Evidence, headless Chrome with a local server: 22 checks of the tab bar (insets of 0 to 48px, content above the bar)
   and the launch (timing, skipping, without scripts), the 70 interface, 82 content, 86 notice and 43 worker checks
   (update from 2.0.0), the verifier and the package. Safe areas were simulated. Not tested: real devices, Safari, Firefox.
+
+## Version 2.0.2 — 2026-12-22
+
+Owner changes. Not published yet.
+
+- The notification offer floats above the installed tab bar on Inicio and Eventos (it was inline).
+- While the analytics choice is open, the next offer (install on the web, notifications in the installed app) peeks
+  below it with only its drawing and title; it expands after either answer ([ecosystem design](ecosystem-design.md)
+  D14). The three cards share one compact size.
+- ESCAPE has new artwork, four friends around a campfire (`campfire-friends.webp`, 84 KB, precached) with three
+  sparks; it replaces `escape-camp.svg`.
+- Evidence, headless Chrome with a local server: 412 checks of the stacked cards and the artwork (web and installed
+  app, four sizes, light and dark, both languages, keyboard, reduced motion; two that need a visible tab were rerun
+  one tab at a time), the 70 interface, 82 content, 86 notice and 43 worker checks (update from 2.0.1) and the
+  verifier. Not tested: real devices, Safari, Firefox, real install and notification prompts, real safe areas.

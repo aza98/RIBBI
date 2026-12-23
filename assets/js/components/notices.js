@@ -37,6 +37,25 @@
   };
   const shown = (name) => document.querySelector(`.consent--${name}`);
 
+  // Keep the preview over page links, but only expose its controls after the cookie choice.
+  function stackOffer(card) {
+    if (shown('analytics')) {
+      card.setAttribute('aria-hidden', 'true');
+    } else if (card.hasAttribute('aria-hidden')) {
+      card.removeAttribute('aria-hidden');
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        card.animate?.(
+          [{ transform: 'translateY(6px) scale(.95)' }, { transform: 'none' }],
+          { duration: 260, easing: 'cubic-bezier(.2, 0, 0, 1)' }
+        );
+      }
+    }
+  }
+
+  function canChoose(card) {
+    return card?.dataset.state === 'offer' && !card.hasAttribute('aria-hidden');
+  }
+
   // Floating notices change height with language, text size and state.
   function measureFloatingNotice() {
     if (!('ResizeObserver' in window)) return;
@@ -47,7 +66,7 @@
     });
     function watch() {
       measure.disconnect();
-      const notice = document.querySelector('body > .consent:not(.consent--inline), body > .install-fab');
+      const notice = document.querySelector('body > .consent:not([aria-hidden=true]), body > .install-fab');
       if (notice) measure.observe(notice);
       else document.documentElement.style.removeProperty('--notice-height');
     }
@@ -57,7 +76,7 @@
 
   function offerPush() {
     const card = RIBBI.consent.card({
-      className: 'consent consent--inline consent--push',
+      className: 'consent consent--push',
       title: STRINGS.notifications,
       art: 'bell-art',
       text: STRINGS.pushText,
@@ -68,11 +87,10 @@
     card.dataset.state = 'offer';
     card.addEventListener('click', (event) => {
       const choice = event.target.closest('[data-push]');
-      if (choice && card.dataset.state === 'offer') choosePush(card, choice.dataset.push);
+      if (choice && canChoose(card)) choosePush(card, choice.dataset.push);
     });
-    const main = document.querySelector('main');
-    main.insertBefore(card, main.querySelector(':scope > .next-pages'));
-    RIBBI.emit('offer-change');
+    document.body.appendChild(card);
+    return card;
   }
 
   function floatInstall(text, primary) {
@@ -88,7 +106,7 @@
     card.dataset.state = 'offer';
     card.addEventListener('click', (event) => {
       const choice = event.target.closest('[data-install]');
-      if (choice && card.dataset.state === 'offer') chooseInstall(card, choice.dataset.install);
+      if (choice && canChoose(card)) chooseInstall(card, choice.dataset.install);
     });
     document.body.appendChild(card);
     return card;
@@ -107,7 +125,7 @@
     card.dataset.state = 'done';
     card.replaceChildren(note);
     if (hadFocus) note.focus();
-    if (!card.classList.contains('consent--inline')) setTimeout(() => card.remove(), 4000);
+    setTimeout(() => card.remove(), 4000);
   }
 
   // While the browser answers, aria-disabled keeps the buttons focusable.
@@ -144,12 +162,11 @@
       RIBBI.push?.configured &&
       PUSH_PAGES.includes(page()) &&
       'Notification' in window &&
-      !document.querySelector('[data-consent]') &&
       !RIBBI.push.active &&
       Notification.permission !== 'denied' &&
       !paused(KEYS().pushPrompt);
     if (card && card.dataset.state === 'offer' && !wanted) card.remove();
-    if (wanted && !card) offerPush();
+    if (wanted) stackOffer(card || offerPush());
     RIBBI.emit('notifications-change');
   }
 
@@ -199,10 +216,10 @@
     const folded = paused(KEYS().installPrompt);
     if (card && card.dataset.state === 'offer' && (!eligible || folded)) card.remove();
     if (fab && !eligible) fab.remove();
-    // The analytics card floats in the same place; consent.js renders this one after it.
-    if (!eligible || document.querySelector('[data-consent]')) return;
-    if (folded) showFab(false);
-    else if (!card && !fab) cardFor();
+    if (!eligible) return;
+    if (folded) {
+      if (!shown('analytics')) showFab(false);
+    } else if (!fab) stackOffer(card || cardFor());
   }
 
   function showUpdate(onAccept) {
@@ -237,7 +254,7 @@
       renderInstall();
       document.addEventListener('keydown', (event) => {
         const card = shown('install');
-        if (event.key === 'Escape' && card?.dataset.state === 'offer' && card.offsetHeight)
+        if (event.key === 'Escape' && canChoose(card) && card.offsetHeight)
           chooseInstall(card, 'later');
       });
       window.addEventListener('online', renderNetwork);

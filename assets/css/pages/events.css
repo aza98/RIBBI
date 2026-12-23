@@ -13,7 +13,7 @@
   --ink: var(--escape-ivory);
   --accent: #efb670;
   --on-accent: #202d18;
-  --camp-art: url(../../images/events/escape-camp.svg);
+  --camp-art: url(../../images/events/escape/campfire-friends.webp);
   --cover: var(--escape-night)
 }
 
@@ -355,6 +355,10 @@ body .ev a.action-link:hover {
 }
 
 .reel__cover:hover .reel__scene { scale: 1.045 }
+.ev--escape .reel__scene {
+  margin-bottom: .75rem;
+  mask-image: linear-gradient(black 86%, transparent)
+}
 .reel__cover:focus-visible { outline-offset: -.5rem }
 .reel__cover small {
   margin: .75rem .75rem 0;

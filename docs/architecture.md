@@ -74,7 +74,7 @@ classic deferred scripts, no ES modules or bundler. Libraries and fonts are loca
 - `RIBBI.emit('name', detail)` dispatches `ribbi:name` on `document`; `RIBBI.on('name', fn)`
   listens. Events in use: `theme-change`, `language-change`, `consent-change`,
   `whatsapp-change`, `notifications-change`, `push-change`,
-  `install-change`, `offer-change`, `churches-rendered`, `pwa:registered`.
+  `install-change`, `churches-rendered`, `pwa:registered`.
 - `RIBBI.url(path)` resolves a path from the site root (taken from the manifest link), so
   shared code works from `pages/` and `app/`.
 - Shared UI strings live in the module that renders them, in Spanish (the i18n keys).

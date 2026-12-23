@@ -1,11 +1,12 @@
 /* Shared controls for cookie consent, installation and notification opt-in. */
 :root {
-  --notice-bottom: max(var(--tabbar-clearance), env(safe-area-inset-bottom) + .75rem)
+  --notice-bottom: max(var(--tabbar-clearance), env(safe-area-inset-bottom) + .75rem);
+  --notice-preview: 0px
 }
 
 /* Scroll the last action clear of the actual notice, including large text and safe areas. */
 :root:has(body > .consent, body > .install-fab) {
-  --notice-clearance: calc(var(--notice-bottom) + var(--notice-height, 0px));
+  --notice-clearance: calc(var(--notice-bottom) + var(--notice-preview) + var(--notice-height, 0px));
   scroll-padding-bottom: calc(var(--notice-clearance) - var(--tabbar-clearance))
 }
 
@@ -27,20 +28,22 @@
 }
 
 .consent {
+  --card-width: 28rem;
   z-index: 21;
   inset-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: .625rem;
-  max-width: 28rem;
-  padding: .75rem;
+  gap: .375rem;
+  max-width: var(--card-width);
+  padding: .5rem .75rem;
+  transform-origin: center bottom;
   overflow-wrap: anywhere;
   container-type: inline-size
 }
 
 .consent:not(.consent--inline) {
-  max-height: min(65dvh, 100dvh - var(--tabbar-clearance) - env(safe-area-inset-top) - 1.5rem);
+  max-height: min(65dvh, 100dvh - var(--notice-bottom) - var(--notice-preview) - env(safe-area-inset-top) - .75rem);
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin
@@ -56,10 +59,6 @@
   box-shadow: none
 }
 
-body .main-content > .consent--push:last-child {
-  padding-bottom: .75rem
-}
-
 .consent__body {
   display: flex;
   align-items: center;
@@ -69,8 +68,8 @@ body .main-content > .consent--push:last-child {
 
 .consent__art {
   flex: none;
-  width: 3rem;
-  height: 3rem;
+  width: 2.375rem;
+  height: 2.375rem;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -79,9 +78,9 @@ body .main-content > .consent--push:last-child {
 }
 
 .consent .consent__title {
-  margin: 0 0 .125rem;
+  margin: 0 0 .0625rem;
   max-width: none;
-  font: 700 1.25rem/1.1 'League Spartan', sans-serif;
+  font: 700 1.125rem/1.1 'League Spartan', sans-serif;
   letter-spacing: -.015em;
   color: var(--color-text-primary)
 }
@@ -89,7 +88,7 @@ body .main-content > .consent--push:last-child {
 .consent .consent__body p,
 .consent[data-state=done] p {
   margin: 0;
-  font-size: .875rem;
+  font-size: .8125rem;
   line-height: 1.4;
   color: var(--color-text-secondary)
 }
@@ -122,26 +121,12 @@ body .main-content > .consent--push:last-child {
   line-height: 1.25
 }
 
+/* Reserve a title and two lines in floating cards. Larger text can wrap freely. */
+body > .consent:not([aria-hidden=true]) .consent__body {
+  min-height: 3.6rem
+}
+
 /* Identical weight, width and interaction for either analytics decision. */
-.consent--analytics {
-  padding: .5rem .75rem;
-  gap: .375rem
-}
-
-.consent--analytics .consent__art {
-  width: 2.375rem;
-  height: 2.375rem
-}
-
-.consent--analytics .consent__title {
-  margin-bottom: .0625rem;
-  font-size: 1.125rem
-}
-
-.consent--analytics .consent__body p {
-  font-size: .8125rem
-}
-
 .consent--analytics .action-link,
 .consent .action-link--ghost {
   border-color: var(--color-brand-strong);
@@ -256,7 +241,7 @@ body .main-content > .consent--push:last-child {
     gap: .5rem
   }
 
-  .consent--analytics .consent__title {
+  .consent .consent__title {
     font-size: 1.0625rem
   }
 
@@ -278,9 +263,9 @@ body .main-content > .consent--push:last-child {
 
 @media (min-width: 42em) {
   .consent:not(.settings__privacy *) {
+    --card-width: 40rem;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 1rem;
-    max-width: 40rem;
     padding-inline: 1rem .75rem
   }
 
@@ -304,6 +289,53 @@ body .main-content > .consent--push:last-child {
   .consent[data-state=done]:not(.settings__privacy *) {
     grid-template-columns: 1fr;
     max-width: 28rem
+  }
+}
+
+/* Keep only the next illustration and title below the cookie choice. */
+:root:has(body > .consent[aria-hidden=true]) {
+  --notice-preview: 2.5rem
+}
+
+body > .consent--analytics {
+  bottom: calc(var(--notice-bottom) + var(--notice-preview))
+}
+
+body > .consent[aria-hidden=true] {
+  z-index: 20;
+  inset-inline: calc(max(.75rem, env(safe-area-inset-left)) + .75rem) calc(max(.75rem, env(safe-area-inset-right)) + .75rem);
+  max-width: calc(var(--card-width) - 1.5rem);
+  height: calc(var(--notice-preview) + 1.5rem);
+  padding: 1.5rem 1rem 0;
+  background: var(--color-surface-2);
+  overflow: hidden
+}
+
+.consent[aria-hidden=true] .consent__body {
+  gap: .5rem
+}
+
+.consent[aria-hidden=true] .consent__art {
+  width: 1.5rem;
+  height: 1.5rem
+}
+
+.consent[aria-hidden=true] .consent__title {
+  margin: 0;
+  font-size: 1rem
+}
+
+.consent[aria-hidden=true] :is(p, .consent__actions, .install-card__close) {
+  display: none
+}
+
+@media (max-height: 28em), (max-width: 16em) {
+  :root:has(body > .consent[aria-hidden=true]) {
+    --notice-preview: .625rem
+  }
+
+  .consent[aria-hidden=true] .consent__body {
+    display: none
   }
 }
 
@@ -358,7 +390,7 @@ body .main-content > .consent--push:last-child {
     animation: cookie-turn var(--motion-slow) var(--ease-spring)
   }
 
-  .install-card .consent__art {
+  .install-card:not([aria-hidden=true]) .consent__art {
     animation: install-lift var(--motion-slow) var(--ease-spring)
   }
 
